@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preteem Tours & Travels | Bespoke Domestic & International Journeys</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for Admin Executive Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        ivory: '#F4EFE8',
+                        sand: '#EAE3D8',
+                        obsidian: '#101512',
+                        forest: '#17201A',
+                        terracotta: {
+                            DEFAULT: '#C27446',
+                            dark: '#A35C32',
+                            light: '#E5B495',
+                        },
+                        gold: {
+                            DEFAULT: '#C8965A',
+                            light: '#E3BF91',
+                            muted: '#A87942',
+                        }
+                    },
+                    boxShadow: {
+                        'editorial': '0 22px 50px -15px rgba(16, 21, 18, 0.12), 0 4px 14px -4px rgba(16, 21, 18, 0.05)',
+                        'editorial-lg': '0 30px 70px -18px rgba(16, 21, 18, 0.22), 0 8px 24px -6px rgba(16, 21, 18, 0.08)',
+                        'gold-glow': '0 12px 32px -6px rgba(200, 150, 90, 0.28)',
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 26s ease-in-out infinite alternate',
+                        'marquee': 'marquee 34s linear infinite',
+                        'fade-up': 'fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shake': 'shake 0.42s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1.0) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.12) translate(-1.5%, -1%)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tabular numerals for currency, durations, and KPI metrics */
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF8F5; }
+        ::-webkit-scrollbar-thumb { background: #C27446; border-radius: 9999px; }
+
+        /* Custom Range Slider for Journey Estimator */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.16);
+            height: 6px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #C8965A;
+            border: 3px solid #101512;
+            cursor: pointer;
+            box-shadow: 0 0 16px rgba(200, 150, 90, 0.55);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.14);
+        }
+
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Toggleable ER Diagram Primary & Foreign Key Chips */
+        body:not(.show-er-keys) .er-chip {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="show-er-keys font-sans text-obsidian bg-alabaster antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- =========================================================================
+         1. FLOATING GLASSMORPHIC PILL NAVIGATION BAR
+         ========================================================================= -->
+    <header class="fixed top-3 sm:top-4 left-0 right-0 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
+        <div id="navbar" class="max-w-7xl mx-auto pointer-events-auto bg-obsidian/90 backdrop-blur-xl border border-white/15 rounded-full px-3.5 sm:px-6 h-16 sm:h-[4.25rem] flex items-center justify-between shadow-editorial-lg ring-1 ring-inset ring-white/10 transition-all duration-300">
+            <!-- Bespoke PT Monogram Emblem & Brand -->
+            <a href="#home" onclick="ensureStorefrontView()" class="flex items-center gap-2.5 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full pr-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-terracotta to-gold p-[1.5px] shadow-gold-glow group-hover:rotate-6 transition-transform duration-300">
+                    <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center relative">
+                        <span class="font-serif text-sm sm:text-base font-bold tracking-tighter text-gold">PT</span>
+                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-terracotta border-2 border-obsidian"></span>
+                    </div>
+                </div>
+                <div class="leading-none">
+                    <span class="font-serif text-lg sm:text-2xl font-semibold text-white tracking-wide">Preteem</span>
+                    <span class="block text-[8px] sm:text-[9px] uppercase tracking-[0.26em] text-gold font-semibold mt-0.5">Tours & Travels</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links mapped to ER Entities -->
+            <nav id="desktop-storefront-links" class="hidden xl:flex items-center space-x-6">
+                <a href="#region-section" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Region</a>
+                <a href="#packages" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Packages</a>
+                <a href="#estimator" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Tailor Trip</a>
+                <a href="#my-bookings" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Bookings</a>
+                <a href="#reviews" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Reviews</a>
+                <a href="#email-section" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Email</a>
+            </nav>
+
+            <!-- Right Controls: ER Keys Toggle, Admin View Switcher, Unified Auth, Shortlist & Trips -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+
+                <!-- Admin Mode View Switcher (Visible ONLY when state.role === 'admin') -->
+                <button id="nav-admin-view-switch" onclick="toggleAdminStorefrontView()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-[11px] font-bold uppercase tracking-wider shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <i id="nav-view-switch-icon" data-lucide="store" class="w-3.5 h-3.5"></i>
+                    <span id="nav-view-switch-label">Customer View</span>
+                </button>
+
+                <!-- Unified Sign In / Sign Up Button OR Active Role Badge -->
+                <button id="nav-unified-auth-btn" onclick="openUnifiedAuthModal('signin')" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]">
+                    <i id="nav-auth-icon" data-lucide="user" class="w-3.5 h-3.5 text-gold shrink-0"></i>
+                    <span id="nav-auth-label" class="truncate">Sign In / Sign Up</span>
+                </button>
+
+                <!-- Sign Out Button (Visible when logged in as Customer or Admin) -->
+                <button id="nav-signout-btn" onclick="signOutUnified()" title="Sign Out" class="hidden items-center gap-1 px-3 py-2 rounded-full bg-rose-950/80 hover:bg-rose-700 border border-rose-500/40 text-rose-200 hover:text-white text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Sign Out</span>
+                </button>
+
+                <!-- Shortlist Drawer Trigger -->
+                <button onclick="openShortlistDrawer()" aria-label="Saved Shortlist" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-gold flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span id="shortlist-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+                </button>
+
+                <!-- Booked Packages Counter -->
+                <a id="nav-bookings-pill" href="#my-bookings" onclick="ensureStorefrontView()" aria-label="Customer Bookings" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    <span id="bookings-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-obsidian border border-gold text-gold text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+                </a>
+
+                <!-- Mobile Drawer Button -->
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Over Mobile Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm transition-opacity">
+        <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-obsidian text-white p-6 sm:p-7 flex flex-col justify-between border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300">
+            <div class="overflow-y-auto pr-1">
+                <div class="flex items-center justify-between pb-6 border-b border-white/10">
+                    <div>
+                        <span class="font-serif text-2xl italic text-gold block leading-none">Preteem</span>
+                        <span class="text-[9px] uppercase tracking-[0.26em] text-stone-400">Tours & Travels</span>
+                    </div>
+                    <button id="close-drawer-btn" aria-label="Close Menu" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <nav class="mt-6 space-y-1.5">
+                    <a href="#region-section" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">01. Region & Route (D-id)</a>
+                    <a href="#packages" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">02. Tour Packages (P-id)</a>
+                    <a href="#estimator" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">03. Tailor Your Journey</a>
+                    <a href="#my-bookings" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04. Customer Bookings (Book)</a>
+                    <a href="#reviews" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05. Package Reviews (Review-id)</a>
+                    <a href="#email-section" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">06. Send Email (E-id)</a>
+                </nav>
+            </div>
+            <div class="pt-5 border-t border-white/10 space-y-2.5">
+                <button onclick="toggleErKeys()" class="w-full py-2.5 rounded-full border border-gold/40 text-gold text-xs uppercase tracking-[0.16em] font-bold">
+                    Toggle ER Keys Display
+                </button>
+                <button id="mobile-admin-switch-btn" onclick="closeMobileDrawer(); toggleAdminStorefrontView();" class="hidden w-full py-2.5 rounded-full bg-emerald-900/70 border border-emerald-400/40 text-emerald-200 text-xs uppercase tracking-wider font-bold">
+                    Switch Storefront / Admin Dashboard
+                </button>
+                <button id="mobile-unified-auth-btn" onclick="closeMobileDrawer(); openUnifiedAuthModal('signin');" class="w-full py-3 rounded-full bg-terracotta text-white text-xs uppercase tracking-wider font-semibold">
+                    Sign In / Sign Up
+                </button>
+                <button id="mobile-signout-btn" onclick="closeMobileDrawer(); signOutUnified();" class="hidden w-full py-2.5 rounded-full bg-rose-950 border border-rose-500/40 text-rose-200 text-xs uppercase tracking-wider font-semibold">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         VIEW A: CUSTOMER STOREFRONT VIEW (#customer-storefront-view)
+         ========================================================================= -->
+    <div id="customer-storefront-view">
+
+        <!-- ==================== 2. FULL-BLEED EDITORIAL HERO & REGION ROUTE SELECTOR ==================== -->
+        <section id="home" class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
+            <!-- Ken Burns Animated Background Photography -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img
+                    src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=2200&q=85"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/101512/C8965A?text=Preteem+Tours+%26+Travels';"
+                    alt="Serene turquoise coastal sanctuary at golden hour"
+                    class="w-full h-full object-cover object-center animate-ken-burns opacity-75"
+                >
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/55 to-obsidian"></div>
+            </div>
+
+            <!-- Editorial Centerpiece -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto text-center">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold text-xs uppercase tracking-[0.24em] font-medium mb-6 animate-fade-up ring-1 ring-inset ring-white/10">
+                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                    <span>PRETEEM TOURS & TRAVELS</span>
+                    <span id="hero-customer-pill" class="er-chip px-2.5 py-0.5 rounded-full bg-terracotta/30 border border-gold/40 text-[10px] tracking-wider text-white font-mono">C-id: Guest</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
+                    Curated Regions, Bespoke <span class="italic font-normal text-gold">Packages</span> & Seamless Journeys
+                </h1>
+
+                <p class="text-sm sm:text-lg text-stone-200/90 max-w-2xl mx-auto mb-9 font-normal leading-relaxed animate-fade-up">
+                    Choose your departure source (<code class="text-gold text-xs">D-Source</code>), destination (<code class="text-gold text-xs">D-Destination</code>), and travel date (<code class="text-gold text-xs">D-Date</code>) to unlock tailored packages.
+                </p>
+
+                <!-- Floating 5-Column Glassmorphic Region Bar (Region Entity: D-id, D-Source, D-Destination, D-Date, C-id) -->
+                <div class="max-w-6xl mx-auto bg-obsidian/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-editorial-lg border border-white/15 ring-1 ring-inset ring-white/10 text-left animate-fade-up">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-gold">Choose Region & Route</span>
+                            <span class="er-chip px-2.5 py-0.5 rounded-md bg-white/10 text-gold text-[10px] font-mono">Entity: Region (D-id PK, C-id FK) → Choose → Package</span>
+                        </div>
+                        <span id="active-region-id-badge" class="er-chip text-[11px] font-mono text-stone-300">Active D-id: REG-201</span>
+                    </div>
+
+                    <form id="region-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
+                        <!-- D-Source -->
+                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-source" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Departure</span>
+                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Source</span>
+                            </label>
+                            <select id="d-source" class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
+                                <option value="Hubballi (HBX)" selected>Hubballi (HBX)</option>
+                                <option value="Bengaluru (BLR)">Bengaluru (BLR)</option>
+                                <option value="Mumbai (BOM)">Mumbai (BOM)</option>
+                                <option value="New Delhi (DEL)">New Delhi (DEL)</option>
+                                <option value="Goa (GOI)">Goa (GOI)</option>
+                            </select>
+                        </div>
+
+                        <!-- D-Destination -->
+                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-destination" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="compass" class="w-3.5 h-3.5"></i> Destination</span>
+                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Destination</span>
+                            </label>
+                            <select id="d-destination" class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
+                                <option value="Munnar & Alleppey, Kerala">Munnar & Alleppey, Kerala</option>
+                                <option value="Udaipur & Jaipur, Rajasthan">Udaipur & Jaipur, Rajasthan</option>
+                                <option value="Leh & Pangong, Ladakh">Leh & Pangong, Ladakh</option>
+                                <option value="Maldives Overwater Atolls">Maldives Overwater Atolls</option>
+                                <option value="Swiss Alps & Lucerne">Swiss Alps & Lucerne</option>
+                                <option value="Bali Ubud & Uluwatu">Bali Ubud & Uluwatu</option>
+                            </select>
+                        </div>
+
+                        <!-- D-Date -->
+                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-date" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Travel Date</span>
+                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Date</span>
+                            </label>
+                            <input type="date" id="d-date" required class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [color-scheme:dark] tabular-nums">
+                        </div>
+
+                        <!-- Customer C-id Display -->
+                        <div onclick="openUnifiedAuthModal('signin')" class="cursor-pointer bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5"></i> Account</span>
+                                <span class="er-chip font-mono text-[9px] text-stone-300">C-id / A-id</span>
+                            </div>
+                            <p id="region-customer-display" class="text-white font-medium text-sm truncate">Guest (Click to Sign In)</p>
+                        </div>
+
+                        <!-- Submit Choose Region CTA -->
+                        <button type="submit" class="w-full min-h-[58px] bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl shadow-lg shadow-terracotta/30 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                            <span>Choose Region</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Editorial Scroll Indicator -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400 border-t border-white/10">
+                <span class="uppercase tracking-[0.2em]">Customer • Region • Package • Review • Admin • Email</span>
+                <a href="#region-section" class="hidden sm:inline-flex items-center gap-2 text-gold hover:text-white transition-colors uppercase tracking-[0.2em]">
+                    <span>Explore Regions</span>
+                    <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
+                </a>
+                <span class="uppercase tracking-[0.2em]">Preteem Concierge 24/7</span>
+            </div>
+        </section>
+
+        <!-- ==================== CONTINUOUS EDITORIAL MARQUEE TICKER ==================== -->
+        <div class="bg-forest text-gold py-4 border-y border-white/10 overflow-hidden marquee-wrapper select-none">
+            <div class="flex whitespace-nowrap animate-marquee w-max">
+                <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium">
+                    <span>Customer Portal (C-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Region & Route Selection (D-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Curated Tour Packages (P-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Verified Package Reviews (Review-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Admin Management (A-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Direct Email Concierge (E-id)</span> <span class="text-terracotta">✦</span>
+                </div>
+                <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium" aria-hidden="true">
+                    <span>Customer Portal (C-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Region & Route Selection (D-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Curated Tour Packages (P-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Verified Package Reviews (Review-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Admin Management (A-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Direct Email Concierge (E-id)</span> <span class="text-terracotta">✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. REGION ENTITY SECTION (D-id, D-Source, D-Destination, D-Date, C-id -> Choose -> Package) ==================== -->
+        <section id="region-section" class="py-20 sm:py-28 bg-alabaster">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">01. Region & Route Atlas</span>
+                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Region (D-id PK, D-Source, D-Destination, D-Date, C-id FK)</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3 leading-tight">
+                            Choose Your <span class="italic font-normal text-terracotta">Region</span>
+                        </h2>
+                        <p class="text-stone-600 mt-2 max-w-2xl text-sm sm:text-base">
+                            Select any curated region route below to assign its <code class="text-terracotta font-semibold">D-id</code>, <code class="text-terracotta font-semibold">D-Source</code>, and <code class="text-terracotta font-semibold">D-Destination</code> to your session and filter matching Packages.
+                        </p>
+                    </div>
+
+                    <!-- Active Selected Region Summary Banner -->
+                    <div id="selected-region-banner" class="bg-obsidian text-white px-5 py-4 rounded-2xl border border-gold/40 shadow-editorial ring-1 ring-inset ring-white/10 flex flex-wrap items-center gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Selected Region Route</span>
+                                <span id="banner-d-id" class="er-chip px-2 py-0.5 rounded bg-terracotta text-white font-mono text-[10px] font-bold">D-id: REG-201</span>
+                            </div>
+                            <p id="banner-route-text" class="font-serif text-xl text-white mt-0.5">Hubballi (HBX) → Munnar & Alleppey, Kerala</p>
+                            <p id="banner-meta-text" class="text-[11px] text-stone-300 mt-0.5 tabular-nums">D-Date: <span id="banner-d-date"></span> • Linked ID: <span id="banner-c-id">Guest</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Bento Grid of Regions -->
+                <div id="regions-bento" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[320px] sm:auto-rows-[340px]">
+                    <!-- Dynamically rendered Region cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PACKAGE ENTITY SECTION (P-id, Tour-Type, Amount, C-id) ==================== -->
+        <section id="packages" class="py-20 sm:py-28 bg-ivory border-y border-obsidian/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">02. Curated Packages</span>
+                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Package (P-id PK, Tour-Type, Amount, C-id FK)</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3">
+                            Signature Tour <span class="italic font-normal text-terracotta">Packages</span>
+                        </h2>
+                        <p class="text-stone-600 mt-2 max-w-xl text-sm sm:text-base">
+                            Filter by <code class="text-terracotta font-semibold">Tour-Type</code>, save to your shortlist, or click <strong>Book Package</strong> to create a <code class="text-terracotta font-semibold">Customer ↔ Package</code> reservation.
+                        </p>
+                    </div>
+
+                    <!-- Tour-Type Filter Pills -->
+                    <div id="tour-type-filters" class="flex flex-wrap gap-2">
+                        <button data-tour-type="all" class="tour-filter-btn active px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-obsidian text-white shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">All Tour-Types</button>
+                        <button data-tour-type="Backwater Wellness" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Backwater Wellness</button>
+                        <button data-tour-type="Royal Heritage" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Royal Heritage</button>
+                        <button data-tour-type="Alpine Expedition" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Alpine Expedition</button>
+                        <button data-tour-type="Coastal Retreat" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Coastal Retreat</button>
+                        <button data-tour-type="International Luxe" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">International Luxe</button>
+                    </div>
+                </div>
+
+                <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4B. INTERACTIVE "TAILOR YOUR JOURNEY" BUDGET & DURATION ESTIMATOR ==================== -->
+        <section id="estimator" class="py-20 sm:py-28 bg-obsidian text-white relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/15 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">03. Bespoke Cost Estimator</span>
+                            <h2 class="font-serif text-4xl sm:text-5xl font-medium text-white mt-2 leading-tight">
+                                Tailor Your <span class="italic font-normal text-gold">Journey</span>
+                            </h2>
+                            <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-xl">
+                                Dial in your preferred <code class="text-gold">Tour-Type</code>, trip duration, and comfort tier to calculate an instant per-guest package estimate (<code class="text-gold">Amount</code>).
+                            </p>
+                        </div>
+
+                        <!-- Vibe / Tour-Type Selector -->
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">1. Select Journey Vibe (Tour-Type)</label>
+                            <div id="est-vibe-pills" class="flex flex-wrap gap-2">
+                                <button type="button" data-vibe="Backwater Wellness" data-base="6500" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-md transition-all">Backwater Wellness</button>
+                                <button type="button" data-vibe="Royal Heritage" data-base="8200" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Royal Heritage</button>
+                                <button type="button" data-vibe="Alpine Expedition" data-base="7800" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Alpine Expedition</button>
+                                <button type="button" data-vibe="Coastal Retreat" data-base="18500" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Coastal Retreat</button>
+                                <button type="button" data-vibe="International Luxe" data-base="21000" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">International Luxe</button>
+                            </div>
+                        </div>
+
+                        <!-- Duration Slider -->
+                        <div class="bg-forest/80 border border-white/10 rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="est-days-slider" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">2. Journey Duration</label>
+                                <span id="est-days-label" class="font-serif text-2xl font-bold text-white tabular-nums">6 Days / 5 Nights</span>
+                            </div>
+                            <input type="range" id="est-days-slider" min="3" max="18" value="6" class="w-full" oninput="recalcEstimator()">
+                        </div>
+
+                        <!-- Comfort Tier Selector -->
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">3. Hospitality Tier</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" data-tier="Signature Boutique" data-mult="1.0" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/15 border border-gold text-left transition-all">
+                                    <span class="block text-xs font-bold text-white">Signature Boutique</span>
+                                    <span class="text-[11px] text-stone-300">Handpicked 4★–5★ stays</span>
+                                </button>
+                                <button type="button" data-tier="Royal Luxury" data-mult="1.45" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
+                                    <span class="block text-xs font-bold text-white">Royal Luxury</span>
+                                    <span class="text-[11px] text-stone-300">Palaces, suites & private SUV</span>
+                                </button>
+                                <button type="button" data-tier="Private Elite" data-mult="1.95" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
+                                    <span class="block text-xs font-bold text-white">Private Elite</span>
+                                    <span class="text-[11px] text-stone-300">VIP concierge & priority transfers</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Quote Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-forest border border-gold/40 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10 space-y-6">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Estimated Package Amount</span>
+                                    <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Backwater Wellness • 6 Days</h3>
+                                </div>
+                                <span class="er-chip px-2.5 py-1 rounded bg-obsidian text-gold font-mono text-[10px]">Package.Amount</span>
+                            </div>
+
+                            <div>
+                                <p id="est-total-amount" class="font-serif text-4xl sm:text-5xl font-bold text-gold tabular-nums">₹39,000</p>
+                                <p id="est-per-day-note" class="text-xs text-stone-300 mt-1 tabular-nums">Approx. ₹6,500 / day per guest • Includes curated stay & transfers</p>
+                            </div>
+
+                            <ul class="space-y-2 text-xs text-stone-200 border-t border-white/10 pt-4">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Linked Region Route (<span id="est-linked-region" class="font-mono text-gold">REG-201</span>)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Dedicated Preteem Travel Coordinator</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Verified Partner Properties & 24/7 Support</li>
+                            </ul>
+
+                            <button type="button" onclick="bookEstimatedPackage()" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-gold-glow transition-all flex items-center justify-center gap-2">
+                                <span>Book This Custom Estimate</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. MY BOOKINGS (Customer C-id <-> Book <-> Package P-id & Region D-id) ==================== -->
+        <section id="my-bookings" class="py-20 sm:py-24 bg-alabaster border-b border-obsidian/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">04. Customer ↔ Package Ledger</span>
+                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Relationship: Customer (C-id) — Book — Package (P-id)</span>
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian mt-2">
+                            My Confirmed <span class="italic font-normal text-terracotta">Bookings</span>
+                        </h2>
+                    </div>
+                    <button onclick="openUnifiedAuthModal('signin')" class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors">
+                        Switch / Sign In Account
+                    </button>
+                </div>
+
+                <div id="bookings-ledger-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamically populated with booked packages -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. REVIEWS SECTION (Review-id, Rating, Comment, C-id -> For -> Package P-id) ==================== -->
+        <section id="reviews" class="py-20 sm:py-28 bg-forest text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Left: Write a Review Form -->
+                    <div class="lg:col-span-5 bg-obsidian/85 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.24em]">05. Submit Package Review</span>
+                            <span class="er-chip px-2 py-0.5 rounded bg-terracotta/30 border border-gold/30 text-gold text-[10px] font-mono">Review (Review-id PK, C-id FK) → For → Package</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-medium text-white mb-2">Share Your Journey</h3>
+                        <p class="text-xs text-stone-300 mb-6">Your review creates a tracked <code class="text-gold">Review-id</code> linked to your <code class="text-gold">C-id</code> and selected <code class="text-gold">P-id</code>.</p>
+
+                        <form id="review-form" class="space-y-4">
+                            <div>
+                                <label for="review-package-select" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Select Package (P-id) *</label>
+                                <select id="review-package-select" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm focus:outline-none focus:border-gold [&>option]:text-obsidian">
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Rating (1–5 Stars) *</label>
+                                <div id="star-rating-picker" class="flex items-center gap-2">
+                                    <button type="button" data-star="1" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">1★</button>
+                                    <button type="button" data-star="2" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">2★</button>
+                                    <button type="button" data-star="3" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">3★</button>
+                                    <button type="button" data-star="4" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">4★</button>
+                                    <button type="button" data-star="5" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">5★</button>
+                                </div>
+                                <input type="hidden" id="review-rating-value" value="5">
+                            </div>
+
+                            <div>
+                                <label for="review-comment" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Comment *</label>
+                                <textarea id="review-comment" rows="3" required placeholder="Describe your stay, private transfers, and Preteem concierge experience..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400 focus:outline-none focus:border-gold"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-all">
+                                Publish Review (Generate Review-id)
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Traveler Reviews List -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex flex-wrap items-end justify-between gap-4">
+                            <div>
+                                <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">Verified Chronicles</span>
+                                <h3 class="font-serif text-3xl sm:text-5xl font-medium mt-1">Guest Reviews</h3>
+                            </div>
+                            <span class="er-chip px-3 py-1.5 rounded-full bg-white/10 text-gold font-mono text-[11px]">
+                                Moderated by Admin (A-id)
+                            </span>
+                        </div>
+
+                        <div id="reviews-list-container" class="space-y-4">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. EMAIL ENTITY & CONCIERGE FOOTER (Email: E-id PK, E-Contact -> Send) ==================== -->
+        <footer id="email-section" class="bg-obsidian text-stone-300 pt-20 pb-12 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-white/10">
+                    <div class="lg:col-span-4 space-y-5">
+                        <a href="#home" class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-terracotta to-gold p-[1.5px]">
+                                <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+                                    <span class="font-serif text-base font-bold text-gold">PT</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="font-serif text-2xl font-semibold text-white">Preteem</span>
+                                <span class="block text-[9px] uppercase tracking-[0.28em] text-gold font-semibold -mt-0.5">Tours & Travels</span>
+                            </div>
+                        </a>
+                        <p class="text-sm text-stone-400 leading-relaxed">
+                            Tailor-made domestic & international journeys engineered with transparent package pricing, verified customer reviews, and 24/7 concierge support.
+                        </p>
+                        <div class="text-xs text-stone-400 space-y-1.5">
+                            <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0"></i> Hubballi Central Desk & MG Road Lounge, Karnataka</p>
+                            <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i> +91 98450 72190 / +91 836 225 4810</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em] mb-5">ER Schema Navigation</h4>
+                        <ul class="space-y-2.5 text-sm text-stone-400">
+                            <li><a href="#region-section" class="hover:text-gold transition-colors">Region & Routes (<code class="text-gold text-xs">D-id</code>)</a></li>
+                            <li><a href="#packages" class="hover:text-gold transition-colors">Tour Packages (<code class="text-gold text-xs">P-id</code>)</a></li>
+                            <li><a href="#estimator" class="hover:text-gold transition-colors">Journey Estimator</a></li>
+                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Customer Bookings (<code class="text-gold text-xs">C-id</code>)</a></li>
+                            <li><a href="#reviews" class="hover:text-gold transition-colors">Package Reviews (<code class="text-gold text-xs">Review-id</code>)</a></li>
+                            <li><button onclick="openUnifiedAuthModal('signin')" class="hover:text-gold transition-colors">Unified Sign In (<code class="text-gold text-xs">C-id / A-id</code>)</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Email Entity Form (E-id PK, E-Contact -> Relationship: Send) -->
+                    <div class="lg:col-span-5 bg-forest/80 border border-white/10 rounded-3xl p-6 shadow-editorial ring-1 ring-inset ring-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em]">Send Concierge Email</h4>
+                            <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Email (E-id PK, E-Contact) → Send</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mb-4">Submit your contact details (<code class="text-gold">E-Contact</code>) to generate a tracked <code class="text-gold">E-id</code> inquiry.</p>
+                        <form id="email-entity-form" class="space-y-3">
+                            <div>
+                                <input type="text" id="e-contact-input" required placeholder="E-Contact (Email address or WhatsApp number)" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <input type="text" id="e-message-input" required placeholder="Your custom itinerary or callback note..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.16em] transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>Send Email (Generate E-id)</span>
+                            </button>
+                        </form>
+                        <div id="sent-emails-log" class="mt-3 text-[11px] text-gold font-mono"></div>
+                    </div>
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+                    <p>&copy; 2026 Preteem Tours & Travels. All rights reserved.</p>
+                    <p>Mapped 1-to-1 with Tours & Travels ER Schema</p>
+                </div>
+            </div>
+        </footer>
+    </div> <!-- END #customer-storefront-view -->
+
+    <!-- =========================================================================
+         VIEW B: EMBEDDED ADMIN EXECUTIVE DASHBOARD (#admin-dashboard-view)
+         Strictly hidden & role-guarded until Admin signs in via #unified-auth-modal
+         ========================================================================= -->
+    <section id="admin-dashboard-view" class="hidden min-h-screen bg-alabaster pt-24 sm:pt-28 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <!-- Admin Executive Header Banner -->
+            <div class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-editorial-lg ring-1 ring-inset ring-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Authorized Admin Session
+                        </span>
+                        <span class="er-chip px-2.5 py-0.5 rounded bg-white/10 text-gold font-mono text-[10px]">
+                            Admin (A-id PK, A-name, A-email) → Manage → Review & Package
+                        </span>
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-medium text-white leading-tight">
+                        Preteem <span class="italic text-gold">Executive Command</span>
+                    </h1>
+                    <p id="admin-banner-identity" class="text-xs sm:text-sm text-stone-300 mt-1.5">
+                        Logged in as <strong class="text-gold">ADM-01</strong> • Vikramaditya Rao (admin@preteemtours.in)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="switchToStorefrontFromAdmin()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2">
+                        <i data-lucide="eye" class="w-4 h-4 text-gold"></i>
+                        <span>Preview Storefront</span>
+                    </button>
+                    <button onclick="exportBookingsCSV()" class="px-5 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider shadow-gold-glow transition-colors flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Export Ledger CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Executive KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Confirmed Revenue</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="indian-rupee" class="w-4 h-4"></i></span>
+                    </div>
+                    <p id="adm-kpi-revenue" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">₹0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">∑ Booked Package.Amount</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Active Packages</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="package" class="w-4 h-4"></i></span>
+                    </div>
+                    <p id="adm-kpi-packages" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Entity: Package (P-id PK)</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Customers & Bookings</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+                    </div>
+                    <p id="adm-kpi-cust-book" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0 / 0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Customer (C-id) ↔ Book ↔ P-id</span>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Pending Reviews</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="star" class="w-4 h-4"></i></span>
+                    </div>
+                    <p id="adm-kpi-pending-reviews" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Admin → Manage → Review</span>
+                </div>
+            </div>
+
+            <!-- Interactive Chart.js Analytics Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-obsidian">Booking Revenue Trajectory</h3>
+                            <p class="text-xs text-stone-500">Monthly confirmed package volume (INR ₹ in Lakhs)</p>
+                        </div>
+                        <span class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Customer — Book — Package</span>
+                    </div>
+                    <div class="h-64 relative">
+                        <canvas id="adminRevenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-obsidian">Portfolio by Tour-Type</h3>
+                            <p class="text-xs text-stone-500">Active packages grouped by category</p>
+                        </div>
+                        <span class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Package.Tour-Type</span>
+                    </div>
+                    <div class="h-64 relative">
+                        <canvas id="adminTourTypeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Workspace Management Tabs -->
+            <div class="bg-white rounded-3xl border border-obsidian/10 shadow-editorial overflow-hidden">
+                <div class="p-4 sm:p-6 bg-ivory border-b border-obsidian/10 flex flex-wrap items-center gap-2">
+                    <button onclick="switchAdminSubTab('overview')" data-admtab="overview" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider transition-all">
+                        01. ER Integrity Overview
+                    </button>
+                    <button onclick="switchAdminSubTab('packages')" data-admtab="packages" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        02. Packages (P-id)
+                    </button>
+                    <button onclick="switchAdminSubTab('reviews')" data-admtab="reviews" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        03. Reviews (Review-id)
+                    </button>
+                    <button onclick="switchAdminSubTab('bookings')" data-admtab="bookings" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        04. Customers & Bookings
+                    </button>
+                    <button onclick="switchAdminSubTab('regions-emails')" data-admtab="regions-emails" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        05. Regions (D-id) & Emails (E-id)
+                    </button>
+                </div>
+
+                <!-- Sub-Tab 1: Overview & ER Integrity -->
+                <div id="admtab-overview" class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-er-integrity-cards">
+                        <!-- Populated dynamically -->
+                    </div>
+                    <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-serif text-xl font-semibold text-obsidian">Live Storefront Synchronization</h4>
+                            <p class="text-xs text-stone-600 mt-0.5">Any package added/edited or review approved here updates the Customer Storefront immediately.</p>
+                        </div>
+                        <button onclick="switchAdminSubTab('packages')" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider self-start sm:self-auto transition-colors">
+                            Manage Packages →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab 2: Packages CRUD -->
+                <div id="admtab-packages" class="hidden p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Create / Edit Package Form -->
+                        <div class="lg:col-span-4 bg-ivory rounded-2xl p-5 border border-obsidian/10 h-fit">
+                            <h4 id="adm-pkg-form-title" class="font-serif text-2xl font-semibold text-obsidian mb-1">Add New Package</h4>
+                            <p class="text-xs text-stone-500 mb-4">Creates or updates a <code class="text-terracotta font-semibold">Package (P-id)</code> record.</p>
+                            <form id="admin-package-crud-form" class="space-y-3">
+                                <input type="hidden" id="adm-edit-pid" value="">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Package Title *</label>
+                                    <input type="text" id="adm-pkg-title" required placeholder="Coorg & Kabini Forest Retreat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Tour-Type *</label>
+                                    <select id="adm-pkg-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                                        <option value="Backwater Wellness">Backwater Wellness</option>
+                                        <option value="Royal Heritage">Royal Heritage</option>
+                                        <option value="Alpine Expedition">Alpine Expedition</option>
+                                        <option value="Coastal Retreat">Coastal Retreat</option>
+                                        <option value="International Luxe">International Luxe</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Amount (₹) *</label>
+                                        <input type="number" id="adm-pkg-amount" required min="5000" step="500" placeholder="32500" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm tabular-nums">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Region (D-id) *</label>
+                                        <select id="adm-pkg-did" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm"></select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Summary *</label>
+                                    <textarea id="adm-pkg-summary" rows="2" required placeholder="Boutique plantation stay & private transfers..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm"></textarea>
+                                </div>
+                                <div class="flex items-center gap-2 pt-1">
+                                    <button type="submit" id="adm-pkg-submit-btn" class="flex-1 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                                        Save Package
+                                    </button>
+                                    <button type="button" id="adm-pkg-cancel-edit" onclick="resetAdminPackageForm()" class="hidden px-4 py-3 rounded-full bg-white border border-obsidian/15 text-xs font-bold">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Packages Table -->
+                        <div class="lg:col-span-8 overflow-x-auto border border-obsidian/10 rounded-2xl">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
+                                        <th class="py-3.5 px-4">P-id</th>
+                                        <th class="py-3.5 px-4">Package & Tour-Type</th>
+                                        <th class="py-3.5 px-4">Region</th>
+                                        <th class="py-3.5 px-4">Amount</th>
+                                        <th class="py-3.5 px-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-packages-tbody" class="divide-y divide-obsidian/10 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab 3: Reviews Moderation -->
+                <div id="admtab-reviews" class="hidden p-6 sm:p-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-serif text-2xl font-semibold text-obsidian">Customer Reviews Moderation (<span id="adm-rev-total" class="tabular-nums">0</span>)</h4>
+                        <span class="er-chip font-mono text-xs text-terracotta">Admin (A-id) — Manage — Review (Review-id)</span>
+                    </div>
+                    <div id="adm-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Sub-Tab 4: Customers & Bookings -->
+                <div id="admtab-bookings" class="hidden p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h4 class="font-serif text-2xl font-semibold text-obsidian mb-3">Registered Customers (<code class="text-terracotta text-base">C-id</code>)</h4>
+                        <div id="adm-customers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                    <div class="overflow-x-auto border border-obsidian/10 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
+                                    <th class="py-3.5 px-4">Ref</th>
+                                    <th class="py-3.5 px-4">Customer (C-id)</th>
+                                    <th class="py-3.5 px-4">Package (P-id)</th>
+                                    <th class="py-3.5 px-4">Route (D-id)</th>
+                                    <th class="py-3.5 px-4">D-Date</th>
+                                    <th class="py-3.5 px-4 text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-bookings-tbody" class="divide-y divide-obsidian/10 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sub-Tab 5: Regions & Concierge Emails -->
+                <div id="admtab-regions-emails" class="hidden p-6 sm:p-8 space-y-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 bg-obsidian text-white rounded-2xl p-5 h-fit">
+                            <h4 class="font-serif text-xl font-semibold text-gold mb-1">Add Region Corridor</h4>
+                            <p class="text-xs text-stone-300 mb-4">Creates a new <code class="text-gold">Region (D-id)</code> route.</p>
+                            <form id="adm-add-region-form" class="space-y-3">
+                                <input type="text" id="adm-reg-source" required placeholder="D-Source (e.g., Hubballi HBX)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <input type="text" id="adm-reg-dest" required placeholder="D-Destination (e.g., Coorg Hills)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <input type="text" id="adm-reg-season" placeholder="Season (e.g., Oct – Mar • 23°C)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <button type="submit" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-wider">
+                                    Add Region (Generate D-id)
+                                </button>
+                            </form>
+                        </div>
+                        <div class="lg:col-span-8 space-y-4">
+                            <h4 class="font-serif text-xl font-semibold text-obsidian">Active Region Routes (<code class="text-terracotta text-sm">D-id</code>)</h4>
+                            <div id="adm-regions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                            <h4 class="font-serif text-xl font-semibold text-obsidian pt-4">Concierge Emails (<code class="text-terracotta text-sm">E-id</code>)</h4>
+                            <div id="adm-emails-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         SHORTLIST SLIDE-OVER DRAWER (Saved Packages)
+         ========================================================================= -->
+    <div id="shortlist-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-sm">
+        <aside id="shortlist-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-alabaster text-obsidian p-6 sm:p-7 flex flex-col justify-between shadow-2xl border-l border-obsidian/10 transform translate-x-full transition-transform duration-300">
+            <div class="overflow-y-auto pr-1 space-y-5">
+                <div class="flex items-center justify-between pb-4 border-b border-obsidian/10">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">Saved Curations</span>
+                        <h3 class="font-serif text-3xl font-semibold text-obsidian">Journey Shortlist</h3>
+                    </div>
+                    <button onclick="closeShortlistDrawer()" aria-label="Close Shortlist" class="w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="shortlist-items-container" class="space-y-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+            <div class="pt-4 border-t border-obsidian/10">
+                <button onclick="closeShortlistDrawer()" class="w-full py-3 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider">
+                    Continue Exploring
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- =========================================================================
+         UNIFIED SIGN IN / SIGN UP MODAL (Single Entry Point for Customer & Admin)
+         Customer (C-id, C-name, C-email) | Admin (A-id, A-name, A-email)
+         ========================================================================= -->
+    <div id="unified-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
+        <div id="unified-auth-card" class="bg-alabaster text-obsidian rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
+            <button onclick="closeUnifiedAuthModal()" aria-label="Close Auth Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-5 pr-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Unified Portal</span>
+                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer (C-id) • Admin (A-id)</span>
+                </div>
+                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Sign In / Sign Up</h3>
+                <p class="text-xs text-stone-500 mt-0.5">One portal for Travelers & Preteem Administrators.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-ivory border border-obsidian/10 mb-5">
+                <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="py-2 rounded-full bg-obsidian text-white text-xs uppercase tracking-wider font-bold transition-all">Sign In</button>
+                <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-full text-obsidian text-xs uppercase tracking-wider font-bold transition-all">New Customer</button>
+            </div>
+
+            <!-- Inline Auth Error Banner -->
+            <div id="unified-auth-error" class="hidden mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                <span id="unified-auth-error-text">Invalid credentials.</span>
+            </div>
+
+            <!-- UNIFIED SIGN IN FORM (Smart Role Detection: Admin vs Customer) -->
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email or Account ID (C-id / A-id) *</label>
+                    <input type="text" id="signin-login" required placeholder="aarav@preteemguest.in or ADM-01" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password *</label>
+                    <input type="password" id="signin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors shadow-lg">
+                    Sign In
+                </button>
+
+                <!-- Quick-Fill Demo Pills for Testing Both Roles -->
+                <div class="pt-3 border-t border-obsidian/10 space-y-2">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-stone-400 block">Quick-Fill Demo Credentials</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="fillUnifiedDemo('customer')" class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-terracotta">Customer Demo</span>
+                            <span class="font-mono text-[11px]">CUST-1042 • Aarav</span>
+                        </button>
+                        <button type="button" onclick="fillUnifiedDemo('admin')" class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">Admin Demo</span>
+                            <span class="font-mono text-[11px]">ADM-01 • Director</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- NEW CUSTOMER SIGN UP FORM (C-name, C-email, Login, Password -> Generates C-id) -->
+            <form id="signup-form" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Full Name (C-name) *</label>
+                    <input type="text" id="signup-cname" required placeholder="Priya Deshpande" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email (C-email / Cemail) *</label>
+                    <input type="email" id="signup-cemail" required placeholder="priya@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Username (Login) *</label>
+                    <input type="text" id="signup-login" required placeholder="priya_travels" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password *</label>
+                    <input type="password" id="signup-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors">
+                    Create Customer Account (Generate C-id)
+                </button>
+            </form>
+
+            <!-- Active Session Box inside Modal -->
+            <div id="active-session-box" class="hidden mt-5 pt-4 border-t border-obsidian/10 flex items-center justify-between gap-2">
+                <div class="text-xs">
+                    <span class="text-stone-500 block">Currently Signed In:</span>
+                    <strong id="modal-active-identity" class="text-obsidian"></strong>
+                </div>
+                <button type="button" onclick="signOutUnified()" class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         BOOK PACKAGE MODAL (Relationship: Customer C-id <-> Book <-> Package P-id)
+         ========================================================================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
+        <div class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
+            <button onclick="closeBookingModal()" aria-label="Close Booking Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-5 pr-8">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Confirm Reservation</span>
+                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer (C-id) — Book — Package (P-id)</span>
+                </div>
+                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Book Tour Package</h3>
+            </div>
+
+            <div class="bg-obsidian text-white p-4 rounded-2xl mb-5 space-y-1 border border-gold/25">
+                <div class="flex items-center justify-between gap-2">
+                    <span id="book-modal-pkg" class="font-serif text-lg text-gold"></span>
+                    <span id="book-modal-amount" class="font-serif text-xl font-bold text-white tabular-nums shrink-0"></span>
+                </div>
+                <p id="book-modal-region" class="text-xs text-stone-300"></p>
+            </div>
+
+            <form id="booking-form" class="space-y-4">
+                <input type="hidden" id="book-pkg-id">
+                <input type="hidden" id="book-custom-amount" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer ID (C-id)</label>
+                        <input type="text" id="book-cid" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-xs font-mono font-bold text-terracotta">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Departure Date (D-Date) *</label>
+                        <input type="date" id="book-ddate" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs tabular-nums">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer Name (C-name) *</label>
+                    <input type="text" id="book-cname" required placeholder="Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer Email (C-email) *</label>
+                    <input type="email" id="book-cemail" required placeholder="aarav@preteemguest.in" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-colors">
+                    Confirm Package Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full bg-obsidian text-white p-4 rounded-2xl shadow-editorial-lg border border-gold/40 flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-full bg-terracotta/20 text-gold flex items-center justify-center shrink-0 mt-0.5 font-serif font-bold text-sm">
+            PT
+        </div>
+        <div class="flex-1">
+            <h4 class="font-serif text-base italic text-gold">Preteem Concierge</h4>
+            <p id="toast-message" class="text-xs text-stone-200 mt-0.5 leading-relaxed"></p>
+        </div>
+        <button onclick="hideToast()" aria-label="Dismiss Notification" class="text-stone-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- ==================== UNIFIED ROLE-BASED ER JAVASCRIPT ==================== -->
+    <script>
+        const UNIFIED_STORAGE_KEY = 'preteem_unified_er_v3';
+        const SESSION_ROLE_KEY = 'preteem_active_session_v3';
+
+        // AUTHORIZED ADMIN DIRECTORY (Admin: A-id PK, A-name, A-email + Security Passcode)
+        const AUTHORIZED_ADMINS = [
+            {
+                aId: 'ADM-01',
+                aName: 'Vikramaditya Rao',
+                aEmail: 'admin@preteemtours.in',
+                passcode: 'PRETEEM@2026'
+            },
+            {
+                aId: 'ADM-02',
+                aName: 'Ananya Kulkarni',
+                aEmail: 'curator@preteemtours.in',
+                passcode: 'ADMIN#101'
+            }
+        ];
+
+        // DEFAULT ER ENTITY STORE
+        const defaultStore = {
+            customers: [
+                { cId: 'CUST-1001', cName: 'Siddharth Deshmukh', cEmail: 'siddharth@deshmukh.in', login: 'siddharth', password: 'user123' },
+                { cId: 'CUST-1002', cName: 'Dr. Rajesh Kulkarni', cEmail: 'rkulkarni@hospital.org', login: 'rajesh', password: 'user123' },
+                { cId: 'CUST-1003', cName: 'Ananya Rao', cEmail: 'ananya.rao@studio.co', login: 'ananya', password: 'user123' },
+                { cId: 'CUST-1042', cName: 'Aarav Sharma', cEmail: 'aarav@preteemguest.in', login: 'aarav', password: 'preteem2026' }
+            ],
+            regions: [
+                {
+                    dId: 'REG-201',
+                    dSource: 'Hubballi (HBX)',
+                    dDestination: 'Munnar & Alleppey, Kerala',
+                    dDate: '2026-12-26',
+                    cId: 'CUST-1001',
+                    season: 'Sep – Mar • 25°C',
+                    bentoSpan: 'lg:col-span-7 md:col-span-2',
+                    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85',
+                    description: 'Misty cardamom tea plantations in Munnar paired with overnight luxury teakwood houseboats in Alleppey.'
+                },
+                {
+                    dId: 'REG-202',
+                    dSource: 'Bengaluru (BLR)',
+                    dDestination: 'Udaipur & Jaipur, Rajasthan',
+                    dDate: '2027-01-14',
+                    cId: 'CUST-1002',
+                    season: 'Oct – Mar • 24°C',
+                    bentoSpan: 'lg:col-span-5 md:col-span-1',
+                    image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=85',
+                    description: 'Lake Pichola marble palaces, Amber Fort ramparts, and royal courtyard hospitality.'
+                },
+                {
+                    dId: 'REG-203',
+                    dSource: 'New Delhi (DEL)',
+                    dDestination: 'Leh & Pangong, Ladakh',
+                    dDate: '2027-05-18',
+                    cId: 'CUST-1003',
+                    season: 'May – Sep • 16°C',
+                    bentoSpan: 'lg:col-span-4 md:col-span-1',
+                    image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=85',
+                    description: 'High-altitude Himalayan passes, Nubra Valley dunes, and turquoise Pangong Tso glamping.'
+                },
+                {
+                    dId: 'REG-204',
+                    dSource: 'Mumbai (BOM)',
+                    dDestination: 'Maldives Overwater Atolls',
+                    dDate: '2027-02-08',
+                    cId: 'CUST-1042',
+                    season: 'Nov – Apr • 29°C',
+                    bentoSpan: 'lg:col-span-4 md:col-span-1',
+                    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85',
+                    description: 'Private overwater pool villas, seaplane transfers, and sunset dolphin lagoon cruises.'
+                },
+                {
+                    dId: 'REG-205',
+                    dSource: 'Mumbai (BOM)',
+                    dDestination: 'Swiss Alps & Lucerne',
+                    dDate: '2027-04-12',
+                    cId: 'CUST-1003',
+                    season: 'Year-Round • 14°C',
+                    bentoSpan: 'lg:col-span-4 md:col-span-1',
+                    image: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=900&q=85',
+                    description: 'First-class scenic Swiss rail passes, Jungfraujoch summit, and Lake Lucerne promenades.'
+                }
+            ],
+            packages: [
+                {
+                    pId: 'PKG-501',
+                    title: 'Kerala Hills & Backwater Sanctuary',
+                    tourType: 'Backwater Wellness',
+                    amount: 38500,
+                    dId: 'REG-201',
+                    cId: 'CUST-1001',
+                    duration: '6 Days / 5 Nights',
+                    image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Colonial tea estate resort in Munnar plus private air-conditioned houseboat cruise in Alleppey.'
+                },
+                {
+                    pId: 'PKG-502',
+                    title: 'Royal Rajputana Palace Circuit',
+                    tourType: 'Royal Heritage',
+                    amount: 54000,
+                    dId: 'REG-202',
+                    cId: 'CUST-1002',
+                    duration: '7 Days / 6 Nights',
+                    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Heritage palace stays across Udaipur & Jaipur with private chauffeured SUV and sunset lake boat.'
+                },
+                {
+                    pId: 'PKG-503',
+                    title: 'Ladakh & Pangong High-Pass Trail',
+                    tourType: 'Alpine Expedition',
+                    amount: 46900,
+                    dId: 'REG-203',
+                    cId: 'CUST-1003',
+                    duration: '6 Days / 5 Nights',
+                    image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Expedition 4x4 across Khardung La, Nubra desert camp, and heated lakefront cottages at Pangong.'
+                },
+                {
+                    pId: 'PKG-504',
+                    title: 'Maldives Baa Atoll Overwater Escape',
+                    tourType: 'Coastal Retreat',
+                    amount: 118000,
+                    dId: 'REG-204',
+                    cId: 'CUST-1042',
+                    duration: '5 Days / 4 Nights',
+                    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Overwater pool villa with floating breakfast, speedboat transfers, and candlelit beach dinner.'
+                },
+                {
+                    pId: 'PKG-505',
+                    title: 'Swiss Glacier Express & Lucerne Luxe',
+                    tourType: 'International Luxe',
+                    amount: 165000,
+                    dId: 'REG-205',
+                    cId: 'CUST-1003',
+                    duration: '8 Days / 7 Nights',
+                    image: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'First-class Swiss rail pass, Jungfraujoch excursion, and 4-star lakefront boutique hotels.'
+                }
+            ],
+            bookings: [
+                {
+                    bookingRef: 'BK-9011',
+                    cId: 'CUST-1001',
+                    cName: 'Siddharth Deshmukh',
+                    pId: 'PKG-501',
+                    pkgTitle: 'Kerala Hills & Backwater Sanctuary',
+                    tourType: 'Backwater Wellness',
+                    amount: 38500,
+                    dId: 'REG-201',
+                    route: 'Hubballi (HBX) → Munnar & Alleppey, Kerala',
+                    dDate: '2026-12-26'
+                },
+                {
+                    bookingRef: 'BK-9012',
+                    cId: 'CUST-1002',
+                    cName: 'Dr. Rajesh Kulkarni',
+                    pId: 'PKG-502',
+                    pkgTitle: 'Royal Rajputana Palace Circuit',
+                    tourType: 'Royal Heritage',
+                    amount: 54000,
+                    dId: 'REG-202',
+                    route: 'Bengaluru (BLR) → Udaipur & Jaipur, Rajasthan',
+                    dDate: '2027-01-14'
+                }
+            ],
+            reviews: [
+                {
+                    reviewId: 'REV-801',
+                    pId: 'PKG-501',
+                    cId: 'CUST-1001',
+                    cName: 'Siddharth & Neha Deshmukh',
+                    rating: 5,
+                    comment: 'Preteem arranged our Hubballi-to-Kerala flight, Munnar tea estate stay, and private Alleppey houseboat effortlessly.',
+                    verifiedByAdmin: true,
+                    verifiedAdminId: 'ADM-01'
+                },
+                {
+                    reviewId: 'REV-802',
+                    pId: 'PKG-502',
+                    cId: 'CUST-1002',
+                    cName: 'Dr. Rajesh Kulkarni',
+                    rating: 5,
+                    comment: 'Every palace hotel in Udaipur and Jaipur had extraordinary character and punctual chauffeured transfers.',
+                    verifiedByAdmin: true,
+                    verifiedAdminId: 'ADM-01'
+                },
+                {
+                    reviewId: 'REV-803',
+                    pId: 'PKG-504',
+                    cId: 'CUST-1042',
+                    cName: 'Aarav Sharma',
+                    rating: 5,
+                    comment: 'Overwater villa in Baa Atoll was unforgettable—seaplane transfer and sunset dinner were handled seamlessly.',
+                    verifiedByAdmin: false,
+                    verifiedAdminId: null
+                }
+            ],
+            emails: [
+                {
+                    eId: 'EML-901',
+                    cId: 'CUST-1042',
+                    eContact: 'aarav@preteemguest.in',
+                    message: 'Requesting honeymoon floral decoration & private yacht transfer quote for February.',
+                    status: 'Open'
+                }
+            ]
+        };
+
+        // UNIFIED SESSION STATE
+        const state = {
+            role: 'guest', // 'guest' | 'customer' | 'admin'
+            customer: null, // { cId, cName, cEmail, login }
+            admin: null,    // { aId, aName, aEmail }
+            activeView: 'storefront' // 'storefront' | 'admin'
+        };
+
+        let store = loadStore();
+        let shortlistIds = loadShortlist();
+        let activeRegion = {
+            dId: 'REG-201',
+            dSource: 'Hubballi (HBX)',
+            dDestination: 'Munnar & Alleppey, Kerala',
+            dDate: ''
+        };
+        let activeTourTypeFilter = 'all';
+        let estimatorConfig = {
+            vibe: 'Backwater Wellness',
+            baseRate: 6500,
+            days: 6,
+            tier: 'Signature Boutique',
+            mult: 1.0,
+            totalAmount: 39000
+        };
+        let adminRevChart = null;
+        let adminTypeChart = null;
+
+        function loadStore() {
+            try {
+                const saved = localStorage.getItem(UNIFIED_STORAGE_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (_) {}
+            localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(defaultStore));
+            return JSON.parse(JSON.stringify(defaultStore));
+        }
+
+        function saveStore() {
+            localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(store));
+        }
+
+        function loadShortlist() {
+            try {
+                const raw = localStorage.getItem('preteem_shortlist_v1');
+                return raw ? JSON.parse(raw) : ['PKG-501'];
+            } catch (_) {
+                return ['PKG-501'];
+            }
+        }
+
+        function saveShortlist() {
+            localStorage.setItem('preteem_shortlist_v1', JSON.stringify(shortlistIds));
+        }
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const defaultDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+            const dDateInput = document.getElementById('d-date');
+            dDateInput.min = today;
+            dDateInput.value = defaultDate;
+            activeRegion.dDate = defaultDate;
+            document.getElementById('book-ddate').min = today;
+
+            // Restore active session if valid
+            try {
+                const rawSess = sessionStorage.getItem(SESSION_ROLE_KEY);
+                if (rawSess) {
+                    const parsed = JSON.parse(rawSess);
+                    if (parsed.role === 'admin' && parsed.admin) {
+                        const validAdm = AUTHORIZED_ADMINS.find(a => a.aId === parsed.admin.aId && a.aEmail === parsed.admin.aEmail);
+                        if (validAdm) {
+                            state.role = 'admin';
+                            state.admin = { aId: validAdm.aId, aName: validAdm.aName, aEmail: validAdm.aEmail };
+                            state.activeView = parsed.activeView || 'admin';
+                        }
+                    } else if (parsed.role === 'customer' && parsed.customer) {
+                        state.role = 'customer';
+                        state.customer = parsed.customer;
+                        state.activeView = 'storefront';
+                    }
+                }
+            } catch (_) {
+                sessionStorage.removeItem(SESSION_ROLE_KEY);
+            }
+
+            recalcEstimator();
+            syncAllUI();
+            lucide.createIcons();
+        });
+
+        function persistSession() {
+            if (state.role === 'guest') {
+                sessionStorage.removeItem(SESSION_ROLE_KEY);
+            } else {
+                sessionStorage.setItem(SESSION_ROLE_KEY, JSON.stringify(state));
+            }
+        }
+
+        // MASTER UI SYNCHRONIZER
+        function syncAllUI() {
+            // Strict Guard: Never allow admin view unless role === 'admin'
+            if (state.role !== 'admin') {
+                state.activeView = 'storefront';
+            }
+
+            const storefrontEl = document.getElementById('customer-storefront-view');
+            const adminDashEl = document.getElementById('admin-dashboard-view');
+
+            if (state.role === 'admin' && state.activeView === 'admin') {
+                storefrontEl.classList.add('hidden');
+                adminDashEl.classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                adminDashEl.classList.add('hidden');
+                storefrontEl.classList.remove('hidden');
+                if (adminRevChart) { adminRevChart.destroy(); adminRevChart = null; }
+                if (adminTypeChart) { adminTypeChart.destroy(); adminTypeChart = null; }
+            }
+
+            syncNavbarAndHero();
+            updateRegionBanner();
+            renderRegionsBento();
+            renderPackagesGrid();
+            renderShortlistDrawer();
+            populateReviewPackageDropdown();
+            renderReviewsList();
+            renderBookingsLedger();
+            lucide.createIcons();
+        }
+
+        function syncNavbarAndHero() {
+            const authBtn = document.getElementById('nav-unified-auth-btn');
+            const authIcon = document.getElementById('nav-auth-icon');
+            const authLabel = document.getElementById('nav-auth-label');
+            const signoutBtn = document.getElementById('nav-signout-btn');
+            const viewSwitchBtn = document.getElementById('nav-admin-view-switch');
+            const switchLabel = document.getElementById('nav-view-switch-label');
+            const switchIcon = document.getElementById('nav-view-switch-icon');
+
+            const mobileAuthBtn = document.getElementById('mobile-unified-auth-btn');
+            const mobileSignoutBtn = document.getElementById('mobile-signout-btn');
+            const mobileSwitchBtn = document.getElementById('mobile-admin-switch-btn');
+
+            const heroPill = document.getElementById('hero-customer-pill');
+            const regionCustDisplay = document.getElementById('region-customer-display');
+
+            authBtn.className = 'inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]';
+
+            if (state.role === 'admin' && state.admin) {
+                authBtn.classList.add('bg-emerald-950/85', 'border-emerald-400/50', 'text-emerald-200');
+                authIcon.setAttribute('data-lucide', 'shield-check');
+                authIcon.className = 'w-3.5 h-3.5 text-emerald-400 shrink-0';
+                authLabel.textContent = `${state.admin.aId} • ${state.admin.aName}`;
+
+                signoutBtn.classList.remove('hidden');
+                signoutBtn.classList.add('inline-flex');
+
+                viewSwitchBtn.classList.remove('hidden');
+                viewSwitchBtn.classList.add('inline-flex');
+                if (state.activeView === 'admin') {
+                    switchLabel.textContent = 'Customer View';
+                    switchIcon.setAttribute('data-lucide', 'store');
+                } else {
+                    switchLabel.textContent = 'Admin Dashboard';
+                    switchIcon.setAttribute('data-lucide', 'layout-dashboard');
+                }
+
+                mobileAuthBtn.textContent = `${state.admin.aId} (Admin)`;
+                mobileSwitchBtn.classList.remove('hidden');
+                mobileSignoutBtn.classList.remove('hidden');
+
+                heroPill.textContent = `A-id: ${state.admin.aId} (${state.admin.aName})`;
+                regionCustDisplay.textContent = `Admin: ${state.admin.aId}`;
+            } else if (state.role === 'customer' && state.customer) {
+                authBtn.classList.add('bg-white/15', 'border-gold/40', 'text-white');
+                authIcon.setAttribute('data-lucide', 'user-check');
+                authIcon.className = 'w-3.5 h-3.5 text-gold shrink-0';
+                authLabel.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+
+                signoutBtn.classList.remove('hidden');
+                signoutBtn.classList.add('inline-flex');
+
+                viewSwitchBtn.classList.add('hidden');
+                viewSwitchBtn.classList.remove('inline-flex');
+
+                mobileAuthBtn.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+                mobileSwitchBtn.classList.add('hidden');
+                mobileSignoutBtn.classList.remove('hidden');
+
+                heroPill.textContent = `C-id: ${state.customer.cId} (${state.customer.cName})`;
+                regionCustDisplay.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+            } else {
+                authBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'border-white/15', 'text-white');
+                authIcon.setAttribute('data-lucide', 'user');
+                authIcon.className = 'w-3.5 h-3.5 text-gold shrink-0';
+                authLabel.textContent = 'Sign In / Sign Up';
+
+                signoutBtn.classList.add('hidden');
+                signoutBtn.classList.remove('inline-flex');
+
+                viewSwitchBtn.classList.add('hidden');
+                viewSwitchBtn.classList.remove('inline-flex');
+
+                mobileAuthBtn.textContent = 'Sign In / Sign Up';
+                mobileSwitchBtn.classList.add('hidden');
+                mobileSignoutBtn.classList.add('hidden');
+
+                heroPill.textContent = 'C-id: Guest';
+                regionCustDisplay.textContent = 'Guest (Click to Sign In)';
+            }
+
+            const relevantBookings = state.role === 'customer' && state.customer
+                ? store.bookings.filter(b => b.cId === state.customer.cId)
+                : store.bookings;
+            document.getElementById('bookings-badge').textContent = relevantBookings.length;
+            document.getElementById('shortlist-badge').textContent = shortlistIds.length;
+        }
+
+        function toggleAdminStorefrontView() {
+            if (state.role !== 'admin') return;
+            state.activeView = state.activeView === 'admin' ? 'storefront' : 'admin';
+            persistSession();
+            syncAllUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToStorefrontFromAdmin() {
+            if (state.role !== 'admin') return;
+            state.activeView = 'storefront';
+            persistSession();
+            syncAllUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Viewing Customer Storefront as Admin. Click "Admin Dashboard" in navbar to return.');
+        }
+
+        function ensureStorefrontView() {
+            if (state.role === 'admin' && state.activeView === 'admin') {
+                state.activeView = 'storefront';
+                persistSession();
+                syncAllUI();
+            }
+        }
+
+        function toggleErKeys() {
+            document.body.classList.toggle('show-er-keys');
+            const isOn = document.body.classList.contains('show-er-keys');
+            document.getElementById('er-toggle-label').textContent = isOn ? 'ER Keys: ON' : 'ER Keys: OFF';
+            showToast(isOn ? 'ER Diagram Primary & Foreign Key chips enabled.' : 'ER Key chips hidden for clean view.');
+        }
+
+        // ==================== UNIFIED SIGN IN / SIGN UP MODAL LOGIC ====================
+        const unifiedAuthModal = document.getElementById('unified-auth-modal');
+
+        function openUnifiedAuthModal(tab = 'signin') {
+            document.getElementById('unified-auth-error').classList.add('hidden');
+            switchAuthTab(tab);
+
+            const activeBox = document.getElementById('active-session-box');
+            if (state.role === 'admin' && state.admin) {
+                activeBox.classList.remove('hidden');
+                document.getElementById('modal-active-identity').textContent = `${state.admin.aId} • ${state.admin.aName} (Admin)`;
+            } else if (state.role === 'customer' && state.customer) {
+                activeBox.classList.remove('hidden');
+                document.getElementById('modal-active-identity').textContent = `${state.customer.cId} • ${state.customer.cName} (Customer)`;
+            } else {
+                activeBox.classList.add('hidden');
+            }
+
+            unifiedAuthModal.classList.remove('hidden');
+            unifiedAuthModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeUnifiedAuthModal() {
+            unifiedAuthModal.classList.add('hidden');
+            unifiedAuthModal.classList.remove('flex');
+        }
+
+        function switchAuthTab(tab) {
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            const tabSignin = document.getElementById('tab-signin');
+            const tabSignup = document.getElementById('tab-signup');
+            document.getElementById('unified-auth-error').classList.add('hidden');
+
+            if (tab === 'signin') {
+                signinForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabSignin.classList.add('bg-obsidian', 'text-white');
+                tabSignup.classList.remove('bg-obsidian', 'text-white');
+            } else {
+                signupForm.classList.remove('hidden');
+                signinForm.classList.add('hidden');
+                tabSignup.classList.add('bg-obsidian', 'text-white');
+                tabSignin.classList.remove('bg-obsidian', 'text-white');
+            }
+        }
+
+        function fillUnifiedDemo(roleType) {
+            document.getElementById('unified-auth-error').classList.add('hidden');
+            if (roleType === 'admin') {
+                document.getElementById('signin-login').value = 'ADM-01';
+                document.getElementById('signin-password').value = 'PRETEEM@2026';
+            } else {
+                document.getElementById('signin-login').value = 'aarav@preteemguest.in';
+                document.getElementById('signin-password').value = 'preteem2026';
+            }
+        }
+
+        // SMART ROLE DETECTION ON UNIFIED SIGN IN
+        document.getElementById('signin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const identifier = document.getElementById('signin-login').value.trim();
+            const password = document.getElementById('signin-password').value;
+            const errorBox = document.getElementById('unified-auth-error');
+            const errorText = document.getElementById('unified-auth-error-text');
+            const authCard = document.getElementById('unified-auth-card');
+
+            const matchedAdminRecord = AUTHORIZED_ADMINS.find(
+                a => a.aId.toLowerCase() === identifier.toLowerCase() || a.aEmail.toLowerCase() === identifier.toLowerCase()
+            );
+            const looksLikeAdminAttempt = matchedAdminRecord ||
+                identifier.toLowerCase().endsWith('@preteemtours.in') ||
+                identifier.toUpperCase().startsWith('ADM-');
+
+            if (looksLikeAdminAttempt) {
+                if (!matchedAdminRecord || matchedAdminRecord.passcode !== password) {
+                    errorText.textContent = 'Invalid Admin security credentials. Access denied.';
+                    errorBox.classList.remove('hidden');
+                    authCard.classList.remove('animate-shake');
+                    void authCard.offsetWidth;
+                    authCard.classList.add('animate-shake');
+                    return;
+                }
+
+                state.role = 'admin';
+                state.customer = null;
+                state.admin = {
+                    aId: matchedAdminRecord.aId,
+                    aName: matchedAdminRecord.aName,
+                    aEmail: matchedAdminRecord.aEmail
+                };
+                state.activeView = 'admin';
+                persistSession();
+                e.target.reset();
+                closeUnifiedAuthModal();
+                syncAllUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(`Welcome, ${state.admin.aName} (${state.admin.aId}). Executive Admin Dashboard unlocked.`);
+                return;
+            }
+
+            let matchedCustomer = store.customers.find(
+                c => c.cId.toLowerCase() === identifier.toLowerCase() ||
+                     c.cEmail.toLowerCase() === identifier.toLowerCase() ||
+                     (c.login && c.login.toLowerCase() === identifier.toLowerCase())
+            );
+
+            if (matchedCustomer) {
+                if (matchedCustomer.password && matchedCustomer.password !== password) {
+                    errorText.textContent = 'Incorrect Customer password. Please try again.';
+                    errorBox.classList.remove('hidden');
+                    authCard.classList.remove('animate-shake');
+                    void authCard.offsetWidth;
+                    authCard.classList.add('animate-shake');
+                    return;
+                }
+            } else {
+                const derivedName = identifier.includes('@')
+                    ? identifier.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+                    : identifier.replace(/\b\w/g, l => l.toUpperCase());
+                matchedCustomer = {
+                    cId: `CUST-${Math.floor(1050 + Math.random() * 8900)}`,
+                    cName: derivedName || 'Preteem Traveler',
+                    cEmail: identifier.includes('@') ? identifier : `${identifier.toLowerCase()}@preteemguest.in`,
+                    login: identifier,
+                    password
+                };
+                store.customers.push(matchedCustomer);
+                saveStore();
+            }
+
+            state.role = 'customer';
+            state.admin = null;
+            state.customer = {
+                cId: matchedCustomer.cId,
+                cName: matchedCustomer.cName,
+                cEmail: matchedCustomer.cEmail,
+                login: matchedCustomer.login
+            };
+            state.activeView = 'storefront';
+            persistSession();
+            e.target.reset();
+            closeUnifiedAuthModal();
+            syncAllUI();
+            showToast(`Signed in as Customer ${state.customer.cName} (${state.customer.cId}).`);
+        });
+
+        // NEW CUSTOMER SIGN UP
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cName = document.getElementById('signup-cname').value.trim();
+            const cEmail = document.getElementById('signup-cemail').value.trim();
+            const login = document.getElementById('signup-login').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (cEmail.toLowerCase().endsWith('@preteemtours.in')) {
+                const errorBox = document.getElementById('unified-auth-error');
+                document.getElementById('unified-auth-error-text').textContent = 'Reserved domain (@preteemtours.in). Use Sign In for Admin access.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const newCId = `CUST-${Math.floor(1050 + Math.random() * 8900)}`;
+            const newCustomer = { cId: newCId, cName, cEmail, login, password };
+            store.customers.push(newCustomer);
+            saveStore();
+
+            state.role = 'customer';
+            state.admin = null;
+            state.customer = newCustomer;
+            state.activeView = 'storefront';
+            persistSession();
+            e.target.reset();
+            closeUnifiedAuthModal();
+            syncAllUI();
+            showToast(`Account created! Assigned Customer ID: ${newCId} (${cName}).`);
+        });
+
+        function signOutUnified() {
+            const prevLabel = state.role === 'admin' && state.admin
+                ? `${state.admin.aId} (Admin)`
+                : state.role === 'customer' && state.customer
+                    ? `${state.customer.cId}`
+                    : 'Session';
+
+            state.role = 'guest';
+            state.customer = null;
+            state.admin = null;
+            state.activeView = 'storefront';
+            persistSession();
+            closeUnifiedAuthModal();
+            syncAllUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`${prevLabel} signed out. Returned to public storefront.`);
+        }
+
+        // ==================== REGION & PACKAGE STOREFRONT LOGIC ====================
+        document.getElementById('region-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dSource = document.getElementById('d-source').value;
+            const dDestination = document.getElementById('d-destination').value;
+            const dDate = document.getElementById('d-date').value;
+
+            const matchedReg = store.regions.find(r => r.dDestination === dDestination) || store.regions[0];
+            activeRegion = { dId: matchedReg.dId, dSource, dDestination, dDate };
+
+            updateRegionBanner();
+            renderRegionsBento();
+            document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Region Chosen (${activeRegion.dId}): ${dSource} → ${dDestination} on ${dDate}.`);
+        });
+
+        function selectRegionCard(dId) {
+            const reg = store.regions.find(r => r.dId === dId);
+            if (!reg) return;
+            const currentSource = document.getElementById('d-source').value || reg.dSource;
+            const currentDate = document.getElementById('d-date').value;
+
+            const destSelect = document.getElementById('d-destination');
+            if ([...destSelect.options].some(o => o.value === reg.dDestination)) {
+                destSelect.value = reg.dDestination;
+            }
+            activeRegion = { dId: reg.dId, dSource: currentSource, dDestination: reg.dDestination, dDate: currentDate };
+            updateRegionBanner();
+            renderRegionsBento();
+            showToast(`Selected Region ${reg.dId}: ${currentSource} → ${reg.dDestination}.`);
+        }
+
+        function updateRegionBanner() {
+            const cIdText = state.role === 'customer' && state.customer
+                ? state.customer.cId
+                : state.role === 'admin' && state.admin
+                    ? state.admin.aId
+                    : 'Guest';
+            document.getElementById('active-region-id-badge').textContent = `Active D-id: ${activeRegion.dId}`;
+            document.getElementById('banner-d-id').textContent = `D-id: ${activeRegion.dId}`;
+            document.getElementById('banner-route-text').textContent = `${activeRegion.dSource} → ${activeRegion.dDestination}`;
+            document.getElementById('banner-d-date').textContent = activeRegion.dDate;
+            document.getElementById('banner-c-id').textContent = cIdText;
+        }
+
+        function renderRegionsBento() {
+            const grid = document.getElementById('regions-bento');
+            const activeIdLabel = state.role === 'customer' && state.customer ? state.customer.cId : 'Guest';
+            grid.innerHTML = store.regions.map((reg, idx) => {
+                const isSelected = activeRegion.dId === reg.dId;
+                const spanClass = reg.bentoSpan || (idx === 0 ? 'lg:col-span-7 md:col-span-2' : 'lg:col-span-4 md:col-span-1');
+                const imgUrl = reg.image || 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85';
+                return `
+                    <article onclick="selectRegionCard('${reg.dId}')" class="${spanClass} cursor-pointer relative rounded-3xl overflow-hidden group shadow-editorial hover:shadow-editorial-lg transition-all duration-500 border-2 ${isSelected ? 'border-terracotta ring-4 ring-terracotta/20' : 'border-obsidian/10'} bg-obsidian">
+                        <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/101512/C8965A?text=Preteem+Region';" alt="${reg.dDestination}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/35 to-transparent"></div>
+
+                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                            <span class="er-chip px-3 py-1 rounded-full bg-obsidian/85 border border-gold/40 text-gold font-mono text-[10px] font-bold">
+                                D-id: ${reg.dId} • C-id: ${activeIdLabel}
+                            </span>
+                            <span class="px-3 py-1 rounded-full ${isSelected ? 'bg-terracotta text-white' : 'bg-white/15 text-white'} backdrop-blur-md text-[10px] uppercase tracking-wider font-bold">
+                                ${isSelected ? '✓ Active Region' : (reg.season || 'Oct – Mar')}
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+                                D-Source: ${reg.dSource} → D-Destination
+                            </p>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">${reg.dDestination}</h3>
+                            <p class="text-xs text-stone-300 mt-1 line-clamp-2">${reg.description || 'Curated regional circuit with private transfers.'}</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderPackagesGrid() {
+            const grid = document.getElementById('packages-grid');
+            const filtered = activeTourTypeFilter === 'all'
+                ? store.packages
+                : store.packages.filter(p => p.tourType === activeTourTypeFilter);
+
+            const activeCustId = state.role === 'customer' && state.customer ? state.customer.cId : 'Guest';
+
+            grid.innerHTML = filtered.map(pkg => {
+                const linkedReg = store.regions.find(r => r.dId === pkg.dId) || store.regions[0];
+                const imgUrl = pkg.image || 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85';
+                const isSaved = shortlistIds.includes(pkg.pId);
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-500 flex flex-col group">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/17201A/C8965A?text=Preteem+Package';" alt="${pkg.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+                            <span class="er-chip absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/90 border border-gold/40 text-gold font-mono text-[10px] font-bold">
+                                P-id: ${pkg.pId} • C-id: ${activeCustId}
+                            </span>
+                            <div class="absolute top-4 right-4 flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">
+                                    ${pkg.tourType}
+                                </span>
+                                <button type="button" onclick="toggleShortlist('${pkg.pId}')" aria-label="Save Package to Shortlist" class="w-8 h-8 rounded-full bg-obsidian/80 hover:bg-obsidian border border-white/20 flex items-center justify-center text-gold transition-colors">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isSaved ? 'fill-terracotta text-terracotta' : ''}"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-5 right-5 text-white flex items-center justify-between text-xs tabular-nums">
+                                <span>${pkg.duration || '5 Days / 4 Nights'}</span>
+                                <span class="er-chip font-mono text-gold">Region: ${pkg.dId}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="text-[11px] text-stone-500 font-medium mb-1">
+                                    Route: ${activeRegion.dSource} → <strong class="text-obsidian">${linkedReg ? linkedReg.dDestination : activeRegion.dDestination}</strong>
+                                </div>
+                                <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">${pkg.title}</h3>
+                                <p class="text-stone-600 text-sm leading-relaxed mb-5">${pkg.summary}</p>
+                            </div>
+
+                            <div class="pt-4 border-t border-obsidian/10 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Amount</span>
+                                    <span class="font-serif text-2xl sm:text-3xl font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</span>
+                                </div>
+                                <button onclick="openBookingModal('${pkg.pId}')" class="px-5 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.15em] font-bold transition-colors shadow-md">
+                                    Book Package
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('.tour-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tour-filter-btn').forEach(b => {
+                    b.classList.remove('bg-obsidian', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-obsidian');
+                });
+                btn.classList.remove('bg-white', 'text-obsidian');
+                btn.classList.add('bg-obsidian', 'text-white', 'shadow-md');
+                activeTourTypeFilter = btn.dataset.tourType;
+                renderPackagesGrid();
+                lucide.createIcons();
+            });
+        });
+
+        // SHORTLIST DRAWER
+        function toggleShortlist(pId) {
+            if (shortlistIds.includes(pId)) {
+                shortlistIds = shortlistIds.filter(id => id !== pId);
+                showToast(`Removed ${pId} from your shortlist.`);
+            } else {
+                shortlistIds.push(pId);
+                showToast(`Saved ${pId} to your shortlist.`);
+            }
+            saveShortlist();
+            syncAllUI();
+        }
+
+        function openShortlistDrawer() {
+            renderShortlistDrawer();
+            const backdrop = document.getElementById('shortlist-drawer-backdrop');
+            const drawer = document.getElementById('shortlist-drawer');
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+            lucide.createIcons();
+        }
+
+        function closeShortlistDrawer() {
+            const backdrop = document.getElementById('shortlist-drawer-backdrop');
+            const drawer = document.getElementById('shortlist-drawer');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => backdrop.classList.add('hidden'), 280);
+        }
+
+        function renderShortlistDrawer() {
+            const container = document.getElementById('shortlist-items-container');
+            const savedPkgs = store.packages.filter(p => shortlistIds.includes(p.pId));
+            if (savedPkgs.length === 0) {
+                container.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-obsidian/10 text-center text-xs text-stone-500">No packages shortlisted yet. Tap the heart icon on any tour package.</div>`;
+                return;
+            }
+            container.innerHTML = savedPkgs.map(pkg => `
+                <div class="p-4 rounded-2xl bg-white border border-obsidian/10 shadow-sm flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="er-chip font-mono text-[10px] font-bold text-terracotta">${pkg.pId} • ${pkg.tourType}</span>
+                        <h4 class="font-serif text-lg font-semibold text-obsidian truncate">${pkg.title}</h4>
+                        <p class="font-serif text-base font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="closeShortlistDrawer(); openBookingModal('${pkg.pId}');" class="px-3 py-1.5 rounded-xl bg-terracotta text-white text-[10px] font-bold uppercase">Book</button>
+                        <button onclick="toggleShortlist('${pkg.pId}')" class="px-3 py-1.5 rounded-xl bg-ivory text-stone-600 text-[10px] font-bold">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // INTERACTIVE "TAILOR YOUR JOURNEY" ESTIMATOR
+        document.querySelectorAll('.est-vibe-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.est-vibe-btn').forEach(b => {
+                    b.classList.remove('bg-terracotta', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white/10', 'text-stone-200');
+                });
+                btn.classList.remove('bg-white/10', 'text-stone-200');
+                btn.classList.add('bg-terracotta', 'text-white', 'shadow-md');
+                estimatorConfig.vibe = btn.dataset.vibe;
+                estimatorConfig.baseRate = Number(btn.dataset.base);
+                recalcEstimator();
+            });
+        });
+
+        function selectEstTier(btn) {
+            document.querySelectorAll('.est-tier-btn').forEach(b => {
+                b.classList.remove('bg-white/15', 'border-gold');
+                b.classList.add('bg-white/5', 'border-white/10');
+            });
+            btn.classList.remove('bg-white/5', 'border-white/10');
+            btn.classList.add('bg-white/15', 'border-gold');
+            estimatorConfig.tier = btn.dataset.tier;
+            estimatorConfig.mult = Number(btn.dataset.mult);
+            recalcEstimator();
+        }
+
+        function recalcEstimator() {
+            const days = Number(document.getElementById('est-days-slider').value);
+            estimatorConfig.days = days;
+            const nights = Math.max(2, days - 1);
+            const perDay = Math.round(estimatorConfig.baseRate * estimatorConfig.mult);
+            const total = perDay * days;
+            estimatorConfig.totalAmount = total;
+
+            document.getElementById('est-days-label').textContent = `${days} Days / ${nights} Nights`;
+            document.getElementById('est-summary-title').textContent = `${estimatorConfig.vibe} • ${days} Days`;
+            document.getElementById('est-total-amount').textContent = `₹${total.toLocaleString('en-IN')}`;
+            document.getElementById('est-per-day-note').textContent = `Approx. ₹${perDay.toLocaleString('en-IN')} / day (${estimatorConfig.tier}) • Includes stay & transfers`;
+            document.getElementById('est-linked-region').textContent = activeRegion.dId;
+        }
+
+        function bookEstimatedPackage() {
+            const matchingPkg = store.packages.find(p => p.tourType === estimatorConfig.vibe) || store.packages[0];
+            openBookingModal(matchingPkg.pId, estimatorConfig.totalAmount, `${estimatorConfig.vibe} (${estimatorConfig.days} Days • ${estimatorConfig.tier})`);
+        }
+
+        // BOOK PACKAGE MODAL
+        const bookingModal = document.getElementById('booking-modal');
+
+        function openBookingModal(pId, customAmount = null, customLabel = null) {
+            if (state.role !== 'customer' || !state.customer) {
+                openUnifiedAuthModal('signin');
+                showToast('Please sign in or create a Customer account (C-id) to book a package.');
+                return;
+            }
+
+            const pkg = store.packages.find(p => p.pId === pId);
+            if (!pkg) return;
+
+            const finalAmount = customAmount ? Number(customAmount) : Number(pkg.amount);
+            const linkedReg = store.regions.find(r => r.dId === pkg.dId) || activeRegion;
+
+            document.getElementById('book-pkg-id').value = pkg.pId;
+            document.getElementById('book-custom-amount').value = customAmount ? String(finalAmount) : '';
+            document.getElementById('book-modal-pkg').textContent = customLabel
+                ? `${pkg.pId} • ${customLabel}`
+                : `${pkg.pId} • ${pkg.title} (${pkg.tourType})`;
+            document.getElementById('book-modal-amount').textContent = `₹${finalAmount.toLocaleString('en-IN')}`;
+            document.getElementById('book-modal-region').textContent = `${linkedReg.dId} • ${activeRegion.dSource} → ${linkedReg.dDestination}`;
+
+            document.getElementById('book-cid').value = state.customer.cId;
+            document.getElementById('book-ddate').value = activeRegion.dDate;
+            document.getElementById('book-cname').value = state.customer.cName;
+            document.getElementById('book-cemail').value = state.customer.cEmail;
+
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pId = document.getElementById('book-pkg-id').value;
+            const customAmtRaw = document.getElementById('book-custom-amount').value;
+            const cId = document.getElementById('book-cid').value;
+            const cName = document.getElementById('book-cname').value.trim();
+            const dDate = document.getElementById('book-ddate').value;
+
+            const pkg = store.packages.find(p => p.pId === pId);
+            const linkedReg = store.regions.find(r => r.dId === pkg.dId) || activeRegion;
+            const finalAmt = customAmtRaw ? Number(customAmtRaw) : Number(pkg.amount);
+
+            const bookingRecord = {
+                bookingRef: `BK-${Math.floor(1000 + Math.random() * 9000)}`,
+                cId,
+                cName,
+                pId: pkg.pId,
+                pkgTitle: pkg.title,
+                tourType: pkg.tourType,
+                amount: finalAmt,
+                dId: linkedReg.dId,
+                route: `${activeRegion.dSource} → ${linkedReg.dDestination}`,
+                dDate
+            };
+
+            store.bookings.unshift(bookingRecord);
+            saveStore();
+            syncAllUI();
+            closeBookingModal();
+            showToast(`Booking Confirmed! ${cId} booked ${pkg.pId} (₹${finalAmt.toLocaleString('en-IN')}) for ${dDate}.`);
+        });
+
+        function renderBookingsLedger() {
+            const container = document.getElementById('bookings-ledger-container');
+            const list = state.role === 'customer' && state.customer
+                ? store.bookings.filter(b => b.cId === state.customer.cId)
+                : store.bookings;
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-ivory border border-obsidian/10 rounded-3xl p-8 text-center">
+                        <p class="font-serif text-2xl text-obsidian">No Packages Booked Yet</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">Sign in as a Customer and click <strong>Book Package</strong> on any tour above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(b => `
+                <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="er-chip px-2.5 py-1 rounded-full bg-obsidian text-gold font-mono text-[10px] font-bold">
+                            C-id: ${b.cId} ↔ P-id: ${b.pId}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Booked</span>
+                    </div>
+                    <h4 class="font-serif text-2xl font-semibold text-obsidian">${b.pkgTitle}</h4>
+                    <p class="text-xs text-stone-600"><strong>Region (${b.dId}):</strong> ${b.route}</p>
+                    <p class="text-xs text-stone-600 tabular-nums"><strong>D-Date:</strong> ${b.dDate} • <strong>Tour-Type:</strong> ${b.tourType}</p>
+                    <div class="pt-3 border-t border-obsidian/10 flex items-center justify-between">
+                        <span class="text-xs text-stone-500">Customer: ${b.cName}</span>
+                        <span class="font-serif text-xl font-bold text-terracotta tabular-nums">₹${Number(b.amount).toLocaleString('en-IN')}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // REVIEWS SECTION
+        function populateReviewPackageDropdown() {
+            const select = document.getElementById('review-package-select');
+            select.innerHTML = store.packages.map(p => `
+                <option value="${p.pId}">${p.pId} — ${p.title} (${p.tourType})</option>
+            `).join('');
+        }
+
+        document.querySelectorAll('.star-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const val = parseInt(btn.dataset.star, 10);
+                document.getElementById('review-rating-value').value = val;
+                document.querySelectorAll('.star-btn').forEach(b => {
+                    const s = parseInt(b.dataset.star, 10);
+                    b.classList.toggle('bg-terracotta', s <= val);
+                    b.classList.toggle('text-white', s <= val);
+                    b.classList.toggle('bg-white/10', s > val);
+                    b.classList.toggle('text-stone-400', s > val);
+                });
+            });
+        });
+
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pId = document.getElementById('review-package-select').value;
+            const rating = parseInt(document.getElementById('review-rating-value').value, 10);
+            const comment = document.getElementById('review-comment').value.trim();
+            if (!comment) return;
+
+            const newReview = {
+                reviewId: `REV-${Math.floor(804 + Math.random() * 190)}`,
+                pId,
+                cId: state.role === 'customer' && state.customer ? state.customer.cId : 'CUST-GUEST',
+                cName: state.role === 'customer' && state.customer ? state.customer.cName : 'Verified Preteem Guest',
+                rating,
+                comment,
+                verifiedByAdmin: false,
+                verifiedAdminId: null
+            };
+
+            store.reviews.unshift(newReview);
+            saveStore();
+            document.getElementById('review-comment').value = '';
+            renderReviewsList();
+            showToast(`Review Published (${newReview.reviewId}) for Package ${pId}!`);
+        });
+
+        function renderReviewsList() {
+            const container = document.getElementById('reviews-list-container');
+            container.innerHTML = store.reviews.map(rev => {
+                const pkg = store.packages.find(p => p.pId === rev.pId);
+                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                const verifierId = rev.verifiedAdminId || 'ADM-01';
+                return `
+                    <div class="bg-obsidian/80 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="er-chip px-2.5 py-0.5 rounded bg-terracotta/30 border border-gold/40 text-gold font-mono text-[10px] font-bold">
+                                    Review-id: ${rev.reviewId} → For → ${rev.pId}
+                                </span>
+                                <span class="text-gold text-sm tracking-wider">${stars}</span>
+                            </div>
+                            <span class="text-[11px] ${rev.verifiedByAdmin ? 'text-emerald-400' : 'text-stone-400'}">
+                                ${rev.verifiedByAdmin ? `✓ Verified by Admin (${verifierId})` : 'Pending Admin Verification'}
+                            </span>
+                        </div>
+                        <p class="font-serif text-lg italic text-stone-100">“${rev.comment}”</p>
+                        <div class="flex items-center justify-between text-xs text-stone-400 pt-1">
+                            <span>By <strong>${rev.cName}</strong> (<code class="text-gold">${rev.cId}</code>)</span>
+                            <span>Package: ${pkg ? pkg.title : rev.pId}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // EMAIL ENTITY FORM
+        document.getElementById('email-entity-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const eContact = document.getElementById('e-contact-input').value.trim();
+            const message = document.getElementById('e-message-input').value.trim();
+            const eId = `EML-${Math.floor(902 + Math.random() * 95)}`;
+
+            store.emails.unshift({
+                eId,
+                cId: state.role === 'customer' && state.customer ? state.customer.cId : 'Guest',
+                eContact,
+                message,
+                status: 'Open'
+            });
+            saveStore();
+            document.getElementById('sent-emails-log').textContent = `Last Sent: ${eId} → E-Contact: ${eContact}`;
+            e.target.reset();
+            showToast(`Email Sent! Tracked under ${eId} for E-Contact: ${eContact}.`);
+        });
+
+        // ==================== EMBEDDED ADMIN DASHBOARD (Strictly Role-Guarded) ====================
+        function assertAdminRole() {
+            if (state.role !== 'admin' || !state.admin) {
+                showToast('Unauthorized: Admin authentication required.');
+                return false;
+            }
+            return true;
+        }
+
+        function renderAdminDashboard() {
+            if (!assertAdminRole()) return;
+
+            document.getElementById('admin-banner-identity').innerHTML =
+                `Logged in as <strong class="text-gold">${state.admin.aId}</strong> • ${state.admin.aName} (${state.admin.aEmail})`;
+
+            const totalRev = store.bookings.reduce((s, b) => s + Number(b.amount || 0), 0);
+            const pendingReviews = store.reviews.filter(r => !r.verifiedByAdmin).length;
+
+            document.getElementById('adm-kpi-revenue').textContent = `₹${totalRev.toLocaleString('en-IN')}`;
+            document.getElementById('adm-kpi-packages').textContent = store.packages.length;
+            document.getElementById('adm-kpi-cust-book').textContent = `${store.customers.length} / ${store.bookings.length}`;
+            document.getElementById('adm-kpi-pending-reviews').textContent = pendingReviews;
+
+            document.getElementById('admin-er-integrity-cards').innerHTML = [
+                { rel: 'Admin → Manage → Review', val: `${store.reviews.length} Reviews`, sub: `${pendingReviews} pending approval` },
+                { rel: 'Customer → Book → Package', val: `${store.bookings.length} Bookings`, sub: `${store.customers.length} active C-id accounts` },
+                { rel: 'Region → Choose → Package', val: `${store.regions.length} Corridors`, sub: `${store.packages.length} active P-id packages` },
+                { rel: 'Customer → Send → Email', val: `${store.emails.length} Inquiries`, sub: `${store.emails.filter(e => e.status === 'Open').length} open E-id threads` }
+            ].map(item => `
+                <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+                    <span class="font-mono text-[10px] text-terracotta font-bold block">${item.rel}</span>
+                    <p class="font-serif text-2xl font-semibold text-obsidian mt-1 tabular-nums">${item.val}</p>
+                    <p class="text-xs text-stone-500 mt-0.5">${item.sub}</p>
+                </div>
+            `).join('');
+
+            renderAdminCharts();
+            renderAdminPackagesTab();
+            renderAdminReviewsTab();
+            renderAdminBookingsTab();
+            renderAdminRegionsAndEmailsTab();
+        }
+
+        function renderAdminCharts() {
+            const revCanvas = document.getElementById('adminRevenueChart');
+            const typeCanvas = document.getElementById('adminTourTypeChart');
+            if (!revCanvas || !typeCanvas || typeof Chart === 'undefined') return;
+
+            if (adminRevChart) adminRevChart.destroy();
+            if (adminTypeChart) adminTypeChart.destroy();
+
+            const liveLakhs = +(store.bookings.reduce((s, b) => s + Number(b.amount || 0), 0) / 100000).toFixed(2);
+
+            adminRevChart = new Chart(revCanvas, {
+                type: 'line',
+                data: {
+                    labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec (Live)'],
+                    datasets: [{
+                        label: 'Revenue (₹ Lakhs)',
+                        data: [1.4, 1.85, 2.1, 2.4, 2.75, liveLakhs],
+                        borderColor: '#C27446',
+                        backgroundColor: 'rgba(194, 116, 70, 0.14)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#101512',
+                        pointBorderColor: '#C8965A',
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.35
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(16,21,18,0.06)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const typeMap = {};
+            store.packages.forEach(p => { typeMap[p.tourType] = (typeMap[p.tourType] || 0) + 1; });
+
+            adminTypeChart = new Chart(typeCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(typeMap),
+                    datasets: [{
+                        data: Object.values(typeMap),
+                        backgroundColor: ['#101512', '#C27446', '#C8965A', '#2E4035', '#8C532E'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function switchAdminSubTab(tabKey) {
+            if (!assertAdminRole()) return;
+            const keys = ['overview', 'packages', 'reviews', 'bookings', 'regions-emails'];
+            keys.forEach(k => {
+                document.getElementById(`admtab-${k}`).classList.toggle('hidden', k !== tabKey);
+            });
+            document.querySelectorAll('.adm-subtab-btn').forEach(btn => {
+                const active = btn.dataset.admtab === tabKey;
+                btn.classList.toggle('bg-obsidian', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-white', !active);
+                btn.classList.toggle('text-obsidian', !active);
+            });
+        }
+
+        function renderAdminPackagesTab() {
+            const didSelect = document.getElementById('adm-pkg-did');
+            didSelect.innerHTML = store.regions.map(r => `<option value="${r.dId}">${r.dId} (${r.dDestination})</option>`).join('');
+
+            const tbody = document.getElementById('adm-packages-tbody');
+            tbody.innerHTML = store.packages.map(pkg => `
+                <tr class="hover:bg-alabaster/70">
+                    <td class="py-3.5 px-4 font-mono text-xs font-bold text-terracotta">${pkg.pId}</td>
+                    <td class="py-3.5 px-4">
+                        <p class="font-serif text-base font-semibold text-obsidian">${pkg.title}</p>
+                        <span class="text-[11px] text-stone-500">${pkg.tourType}</span>
+                    </td>
+                    <td class="py-3.5 px-4 font-mono text-xs">${pkg.dId}</td>
+                    <td class="py-3.5 px-4 font-serif text-base font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</td>
+                    <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+                        <button onclick="editAdminPackage('${pkg.pId}')" class="px-3 py-1 rounded-lg bg-ivory hover:bg-obsidian text-obsidian hover:text-white text-xs font-semibold">Edit</button>
+                        <button onclick="deleteAdminPackage('${pkg.pId}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('admin-package-crud-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!assertAdminRole()) return;
+
+            const editId = document.getElementById('adm-edit-pid').value;
+            const title = document.getElementById('adm-pkg-title').value.trim();
+            const tourType = document.getElementById('adm-pkg-type').value;
+            const amount = Number(document.getElementById('adm-pkg-amount').value);
+            const dId = document.getElementById('adm-pkg-did').value;
+            const summary = document.getElementById('adm-pkg-summary').value.trim();
+
+            if (editId) {
+                const target = store.packages.find(p => p.pId === editId);
+                if (target) Object.assign(target, { title, tourType, amount, dId, summary });
+                showToast(`Admin (${state.admin.aId}) updated Package ${editId}.`);
+            } else {
+                const newPId = `PKG-${Math.floor(506 + Math.random() * 490)}`;
+                store.packages.unshift({
+                    pId: newPId,
+                    title,
+                    tourType,
+                    amount,
+                    dId,
+                    cId: store.customers[0]?.cId || 'CUST-1001',
+                    duration: '5 Days / 4 Nights',
+                    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85',
+                    summary
+                });
+                showToast(`Admin (${state.admin.aId}) created Package ${newPId}: ${title}.`);
+            }
+
+            saveStore();
+            resetAdminPackageForm();
+            syncAllUI();
+        });
+
+        function editAdminPackage(pId) {
+            if (!assertAdminRole()) return;
+            const pkg = store.packages.find(p => p.pId === pId);
+            if (!pkg) return;
+
+            document.getElementById('adm-edit-pid').value = pkg.pId;
+            document.getElementById('adm-pkg-form-title').textContent = `Edit ${pkg.pId}`;
+            document.getElementById('adm-pkg-title').value = pkg.title;
+            document.getElementById('adm-pkg-type').value = pkg.tourType;
+            document.getElementById('adm-pkg-amount').value = pkg.amount;
+            document.getElementById('adm-pkg-did').value = pkg.dId;
+            document.getElementById('adm-pkg-summary').value = pkg.summary;
+            document.getElementById('adm-pkg-cancel-edit').classList.remove('hidden');
+        }
+
+        function resetAdminPackageForm() {
+            document.getElementById('adm-edit-pid').value = '';
+            document.getElementById('adm-pkg-form-title').textContent = 'Add New Package';
+            document.getElementById('admin-package-crud-form').reset();
+            document.getElementById('adm-pkg-cancel-edit').classList.add('hidden');
+        }
+
+        function deleteAdminPackage(pId) {
+            if (!assertAdminRole()) return;
+            store.packages = store.packages.filter(p => p.pId !== pId);
+            saveStore();
+            syncAllUI();
+            showToast(`Admin (${state.admin.aId}) removed Package ${pId}.`);
+        }
+
+        function renderAdminReviewsTab() {
+            document.getElementById('adm-rev-total').textContent = store.reviews.length;
+            const grid = document.getElementById('adm-reviews-grid');
+            grid.innerHTML = store.reviews.map(rev => `
+                <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="font-bold text-terracotta">${rev.reviewId} → ${rev.pId}</span>
+                            <span class="text-amber-600 font-bold">${rev.rating}★</span>
+                        </div>
+                        <p class="font-serif text-lg italic text-obsidian mt-1">“${rev.comment}”</p>
+                        <span class="text-[11px] text-stone-500">Customer: ${rev.cName} (${rev.cId})</span>
+                    </div>
+                    <div class="pt-3 border-t border-obsidian/10 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold ${rev.verifiedByAdmin ? 'text-emerald-700' : 'text-amber-700'}">
+                            ${rev.verifiedByAdmin ? `✓ Verified (${rev.verifiedAdminId || state.admin.aId})` : 'Pending Verification'}
+                        </span>
+                        <div class="space-x-1.5">
+                            <button onclick="adminToggleVerifyReview('${rev.reviewId}')" class="px-3 py-1 rounded-lg text-xs font-bold ${rev.verifiedByAdmin ? 'bg-amber-100 text-amber-800' : 'bg-emerald-600 text-white'}">
+                                ${rev.verifiedByAdmin ? 'Unverify' : 'Approve'}
+                            </button>
+                            <button onclick="adminDeleteReview('${rev.reviewId}')" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-600 hover:text-white">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function adminToggleVerifyReview(reviewId) {
+            if (!assertAdminRole()) return;
+            const rev = store.reviews.find(r => r.reviewId === reviewId);
+            if (!rev) return;
+            rev.verifiedByAdmin = !rev.verifiedByAdmin;
+            rev.verifiedAdminId = rev.verifiedByAdmin ? state.admin.aId : null;
+            saveStore();
+            syncAllUI();
+            showToast(`Admin (${state.admin.aId}) updated review ${reviewId}.`);
+        }
+
+        function adminDeleteReview(reviewId) {
+            if (!assertAdminRole()) return;
+            store.reviews = store.reviews.filter(r => r.reviewId !== reviewId);
+            saveStore();
+            syncAllUI();
+            showToast(`Admin (${state.admin.aId}) deleted review ${reviewId}.`);
+        }
+
+        function renderAdminBookingsTab() {
+            document.getElementById('adm-customers-grid').innerHTML = store.customers.map(c => `
+                <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
+                    <span class="font-mono text-xs font-bold text-terracotta">${c.cId}</span>
+                    <p class="font-serif text-lg font-semibold text-obsidian">${c.cName}</p>
+                    <p class="text-xs text-stone-500 truncate">${c.cEmail}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('adm-bookings-tbody').innerHTML = store.bookings.map(b => `
+                <tr>
+                    <td class="py-3.5 px-4 font-mono text-xs font-bold">${b.bookingRef}</td>
+                    <td class="py-3.5 px-4 text-xs"><strong class="text-terracotta font-mono">${b.cId}</strong> • ${b.cName}</td>
+                    <td class="py-3.5 px-4 text-xs"><strong class="font-mono">${b.pId}</strong> • ${b.pkgTitle}</td>
+                    <td class="py-3.5 px-4 text-xs">${b.dId} (${b.route})</td>
+                    <td class="py-3.5 px-4 text-xs tabular-nums">${b.dDate}</td>
+                    <td class="py-3.5 px-4 text-right font-serif text-base font-bold text-terracotta tabular-nums">₹${Number(b.amount).toLocaleString('en-IN')}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportBookingsCSV() {
+            if (!assertAdminRole()) return;
+            const headers = ['BookingRef', 'C-id', 'CustomerName', 'P-id', 'PackageTitle', 'D-id', 'Route', 'D-Date', 'AmountINR'];
+            const rows = store.bookings.map(b => [
+                b.bookingRef, b.cId, `"${b.cName}"`, b.pId, `"${b.pkgTitle}"`, b.dId, `"${b.route}"`, b.dDate, b.amount
+            ].join(','));
+            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Preteem_Bookings_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Exported ${store.bookings.length} booking records to CSV.`);
+        }
+
+        function renderAdminRegionsAndEmailsTab() {
+            document.getElementById('adm-regions-list').innerHTML = store.regions.map(r => `
+                <div class="p-3.5 rounded-2xl bg-alabaster border border-obsidian/10">
+                    <span class="font-mono text-xs font-bold text-terracotta">${r.dId}</span>
+                    <p class="font-serif text-base font-semibold text-obsidian">${r.dSource} → ${r.dDestination}</p>
+                    <span class="text-[11px] text-stone-500">${r.season || 'Year-Round'}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('adm-emails-list').innerHTML = store.emails.map(em => `
+                <div class="p-3.5 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-mono">
+                            <span class="font-bold text-terracotta">${em.eId}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${em.status === 'Open' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${em.status}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-obsidian mt-1">${em.eContact}</p>
+                        <p class="text-xs text-stone-600 mt-0.5">${em.message}</p>
+                    </div>
+                    <button onclick="adminToggleEmail('${em.eId}')" class="self-end px-3 py-1 rounded-lg bg-obsidian text-white text-[10px] font-bold uppercase">
+                        ${em.status === 'Open' ? 'Mark Resolved' : 'Reopen'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('adm-add-region-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!assertAdminRole()) return;
+            const dSource = document.getElementById('adm-reg-source').value.trim();
+            const dDestination = document.getElementById('adm-reg-dest').value.trim();
+            const season = document.getElementById('adm-reg-season').value.trim() || 'Oct – Mar • 23°C';
+            const newDId = `REG-${Math.floor(206 + Math.random() * 790)}`;
+
+            store.regions.unshift({
+                dId: newDId,
+                dSource,
+                dDestination,
+                dDate: activeRegion.dDate,
+                cId: store.customers[0]?.cId || 'CUST-1001',
+                season,
+                bentoSpan: 'lg:col-span-4 md:col-span-1',
+                image: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85',
+                description: `Admin-curated regional route connecting ${dSource} to ${dDestination}.`
+            });
+            saveStore();
+            e.target.reset();
+            syncAllUI();
+            showToast(`Admin (${state.admin.aId}) added Region Corridor ${newDId}.`);
+        });
+
+        function adminToggleEmail(eId) {
+            if (!assertAdminRole()) return;
+            const em = store.emails.find(x => x.eId === eId);
+            if (!em) return;
+            em.status = em.status === 'Open' ? 'Resolved' : 'Open';
+            saveStore();
+            syncAllUI();
+            showToast(`Email ${eId} marked as ${em.status}.`);
+        }
+
+        // MOBILE DRAWER & MODAL BACKDROP LISTENERS
+        const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+        const drawerPanel = document.getElementById('mobile-drawer');
+        const shortlistBackdrop = document.getElementById('shortlist-drawer-backdrop');
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            drawerBackdrop.classList.remove('hidden');
+            requestAnimationFrame(() => drawerPanel.classList.remove('translate-x-full'));
+        });
+
+        function closeMobileDrawer() {
+            drawerPanel.classList.add('translate-x-full');
+            setTimeout(() => drawerBackdrop.classList.add('hidden'), 280);
+        }
+
+        document.getElementById('close-drawer-btn').addEventListener('click', closeMobileDrawer);
+        drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) closeMobileDrawer(); });
+        shortlistBackdrop.addEventListener('click', (e) => { if (e.target === shortlistBackdrop) closeShortlistDrawer(); });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+        window.addEventListener('click', (e) => {
+            if (e.target === unifiedAuthModal) closeUnifiedAuthModal();
+            if (e.target === bookingModal) closeBookingModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeUnifiedAuthModal();
+                closeBookingModal();
+                closeShortlistDrawer();
+                closeMobileDrawer();
+            }
+        });
+
+        // TOAST NOTIFICATION
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 6000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+    </script>
+</body>
+</html>
