@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,9 @@
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Chart.js for Admin Executive Dashboard -->
@@ -77,11 +80,23 @@
     </script>
     <style>
         /* Tabular numerals for currency, durations, and KPI metrics */
-        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
 
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #FAF8F5; }
-        ::-webkit-scrollbar-thumb { background: #C27446; border-radius: 9999px; }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C27446;
+            border-radius: 9999px;
+        }
 
         /* Custom Range Slider for Journey Estimator */
         input[type="range"] {
@@ -90,6 +105,7 @@
             height: 6px;
             border-radius: 999px;
         }
+
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: 22px;
@@ -101,6 +117,7 @@
             box-shadow: 0 0 16px rgba(200, 150, 90, 0.55);
             transition: transform 0.15s ease;
         }
+
         input[type="range"]::-webkit-slider-thumb:hover {
             transform: scale(1.14);
         }
@@ -115,72 +132,96 @@
         }
     </style>
 </head>
-<body class="show-er-keys font-sans text-obsidian bg-alabaster antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+<body
+    class="show-er-keys font-sans text-obsidian bg-alabaster antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
 
     <!-- =========================================================================
          1. FLOATING GLASSMORPHIC PILL NAVIGATION BAR
          ========================================================================= -->
     <header class="fixed top-3 sm:top-4 left-0 right-0 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
-        <div id="navbar" class="max-w-7xl mx-auto pointer-events-auto bg-obsidian/90 backdrop-blur-xl border border-white/15 rounded-full px-3.5 sm:px-6 h-16 sm:h-[4.25rem] flex items-center justify-between shadow-editorial-lg ring-1 ring-inset ring-white/10 transition-all duration-300">
+        <div id="navbar"
+            class="max-w-7xl mx-auto pointer-events-auto bg-obsidian/90 backdrop-blur-xl border border-white/15 rounded-full px-3.5 sm:px-6 h-16 sm:h-[4.25rem] flex items-center justify-between shadow-editorial-lg ring-1 ring-inset ring-white/10 transition-all duration-300">
             <!-- Bespoke PT Monogram Emblem & Brand -->
-            <a href="#home" onclick="ensureStorefrontView()" class="flex items-center gap-2.5 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full pr-1">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-terracotta to-gold p-[1.5px] shadow-gold-glow group-hover:rotate-6 transition-transform duration-300">
+            <a href="#home" onclick="ensureStorefrontView()"
+                class="flex items-center gap-2.5 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-full pr-1">
+                <div
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-terracotta to-gold p-[1.5px] shadow-gold-glow group-hover:rotate-6 transition-transform duration-300">
                     <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center relative">
                         <span class="font-serif text-sm sm:text-base font-bold tracking-tighter text-gold">PT</span>
-                        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-terracotta border-2 border-obsidian"></span>
+                        <span
+                            class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-terracotta border-2 border-obsidian"></span>
                     </div>
                 </div>
                 <div class="leading-none">
                     <span class="font-serif text-lg sm:text-2xl font-semibold text-white tracking-wide">Preteem</span>
-                    <span class="block text-[8px] sm:text-[9px] uppercase tracking-[0.26em] text-gold font-semibold mt-0.5">Tours & Travels</span>
+                    <span
+                        class="block text-[8px] sm:text-[9px] uppercase tracking-[0.26em] text-gold font-semibold mt-0.5">Tours
+                        & Travels</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Links mapped to ER Entities -->
             <nav id="desktop-storefront-links" class="hidden xl:flex items-center space-x-6">
-                <a href="#region-section" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Region</a>
-                <a href="#packages" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Packages</a>
-                <a href="#estimator" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Tailor Trip</a>
-                <a href="#my-bookings" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Bookings</a>
-                <a href="#reviews" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Reviews</a>
-                <a href="#email-section" onclick="ensureStorefrontView()" class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Email</a>
+                <a href="#region-section" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Region</a>
+                <a href="#packages" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Packages</a>
+                <a href="#estimator" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Tailor
+                    Trip</a>
+                <a href="#my-bookings" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Bookings</a>
+                <a href="#reviews" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Reviews</a>
+                <a href="#email-section" onclick="ensureStorefrontView()"
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Email</a>
             </nav>
 
             <!-- Right Controls: ER Keys Toggle, Admin View Switcher, Unified Auth, Shortlist & Trips -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
 
                 <!-- Admin Mode View Switcher (Visible ONLY when state.role === 'admin') -->
-                <button id="nav-admin-view-switch" onclick="toggleAdminStorefrontView()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-[11px] font-bold uppercase tracking-wider shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button id="nav-admin-view-switch" onclick="toggleAdminStorefrontView()"
+                    class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-[11px] font-bold uppercase tracking-wider shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i id="nav-view-switch-icon" data-lucide="store" class="w-3.5 h-3.5"></i>
                     <span id="nav-view-switch-label">Customer View</span>
                 </button>
 
                 <!-- Unified Sign In / Sign Up Button OR Active Role Badge -->
-                <button id="nav-unified-auth-btn" onclick="openUnifiedAuthModal('signin')" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]">
+                <button id="nav-unified-auth-btn" onclick="openUnifiedAuthModal('signin')"
+                    class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]">
                     <i id="nav-auth-icon" data-lucide="user" class="w-3.5 h-3.5 text-gold shrink-0"></i>
                     <span id="nav-auth-label" class="truncate">Sign In / Sign Up</span>
                 </button>
 
                 <!-- Sign Out Button (Visible when logged in as Customer or Admin) -->
-                <button id="nav-signout-btn" onclick="signOutUnified()" title="Sign Out" class="hidden items-center gap-1 px-3 py-2 rounded-full bg-rose-950/80 hover:bg-rose-700 border border-rose-500/40 text-rose-200 hover:text-white text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
+                <button id="nav-signout-btn" onclick="signOutUnified()" title="Sign Out"
+                    class="hidden items-center gap-1 px-3 py-2 rounded-full bg-rose-950/80 hover:bg-rose-700 border border-rose-500/40 text-rose-200 hover:text-white text-[11px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400">
                     <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Sign Out</span>
                 </button>
 
                 <!-- Shortlist Drawer Trigger -->
-                <button onclick="openShortlistDrawer()" aria-label="Saved Shortlist" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-gold flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button onclick="openShortlistDrawer()" aria-label="Saved Shortlist"
+                    class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-gold flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i data-lucide="heart" class="w-4 h-4"></i>
-                    <span id="shortlist-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+                    <span id="shortlist-badge"
+                        class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
                 </button>
 
                 <!-- Booked Packages Counter -->
-                <a id="nav-bookings-pill" href="#my-bookings" onclick="ensureStorefrontView()" aria-label="Customer Bookings" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <a id="nav-bookings-pill" href="#my-bookings" onclick="ensureStorefrontView()"
+                    aria-label="Customer Bookings"
+                    class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i data-lucide="briefcase" class="w-4 h-4"></i>
-                    <span id="bookings-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-obsidian border border-gold text-gold text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+                    <span id="bookings-badge"
+                        class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-obsidian border border-gold text-gold text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
                 </a>
 
                 <!-- Mobile Drawer Button -->
-                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu"
+                    class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -188,38 +229,53 @@
     </header>
 
     <!-- Slide-Over Mobile Navigation Drawer -->
-    <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm transition-opacity">
-        <div id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-obsidian text-white p-6 sm:p-7 flex flex-col justify-between border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300">
+    <div id="mobile-drawer-backdrop"
+        class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm transition-opacity">
+        <div id="mobile-drawer"
+            class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-obsidian text-white p-6 sm:p-7 flex flex-col justify-between border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300">
             <div class="overflow-y-auto pr-1">
                 <div class="flex items-center justify-between pb-6 border-b border-white/10">
                     <div>
                         <span class="font-serif text-2xl italic text-gold block leading-none">Preteem</span>
                         <span class="text-[9px] uppercase tracking-[0.26em] text-stone-400">Tours & Travels</span>
                     </div>
-                    <button id="close-drawer-btn" aria-label="Close Menu" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <button id="close-drawer-btn" aria-label="Close Menu"
+                        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
                 <nav class="mt-6 space-y-1.5">
-                    <a href="#region-section" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">01. Region & Route (D-id)</a>
-                    <a href="#packages" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">02. Tour Packages (P-id)</a>
-                    <a href="#estimator" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">03. Tailor Your Journey</a>
-                    <a href="#my-bookings" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04. Customer Bookings (Book)</a>
-                    <a href="#reviews" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05. Package Reviews (Review-id)</a>
-                    <a href="#email-section" onclick="ensureStorefrontView()" class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">06. Send Email (E-id)</a>
+                    <a href="#region-section" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">01.
+                        Region & Route</a>
+                    <a href="#packages" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">02.
+                        Tour Packages</a>
+                    <a href="#estimator" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">03.
+                        Tailor Your Journey</a>
+                    <a href="#my-bookings" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04.
+                        Customer Bookings</a>
+                    <a href="#reviews" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05.
+                        Package Reviews</a>
+                    <a href="#email-section" onclick="ensureStorefrontView()"
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">06.
+                        Send Email</a>
                 </nav>
             </div>
             <div class="pt-5 border-t border-white/10 space-y-2.5">
-                <button onclick="toggleErKeys()" class="w-full py-2.5 rounded-full border border-gold/40 text-gold text-xs uppercase tracking-[0.16em] font-bold">
-                    Toggle ER Keys Display
-                </button>
-                <button id="mobile-admin-switch-btn" onclick="closeMobileDrawer(); toggleAdminStorefrontView();" class="hidden w-full py-2.5 rounded-full bg-emerald-900/70 border border-emerald-400/40 text-emerald-200 text-xs uppercase tracking-wider font-bold">
+                <button id="mobile-admin-switch-btn" onclick="closeMobileDrawer(); toggleAdminStorefrontView();"
+                    class="hidden w-full py-2.5 rounded-full bg-emerald-900/70 border border-emerald-400/40 text-emerald-200 text-xs uppercase tracking-wider font-bold">
                     Switch Storefront / Admin Dashboard
                 </button>
-                <button id="mobile-unified-auth-btn" onclick="closeMobileDrawer(); openUnifiedAuthModal('signin');" class="w-full py-3 rounded-full bg-terracotta text-white text-xs uppercase tracking-wider font-semibold">
+                <button id="mobile-unified-auth-btn" onclick="closeMobileDrawer(); openUnifiedAuthModal('signin');"
+                    class="w-full py-3 rounded-full bg-terracotta text-white text-xs uppercase tracking-wider font-semibold">
                     Sign In / Sign Up
                 </button>
-                <button id="mobile-signout-btn" onclick="closeMobileDrawer(); signOutUnified();" class="hidden w-full py-2.5 rounded-full bg-rose-950 border border-rose-500/40 text-rose-200 text-xs uppercase tracking-wider font-semibold">
+                <button id="mobile-signout-btn" onclick="closeMobileDrawer(); signOutUnified();"
+                    class="hidden w-full py-2.5 rounded-full bg-rose-950 border border-rose-500/40 text-rose-200 text-xs uppercase tracking-wider font-semibold">
                     Sign Out
                 </button>
             </div>
@@ -232,67 +288,76 @@
     <div id="customer-storefront-view">
 
         <!-- ==================== 2. FULL-BLEED EDITORIAL HERO & REGION ROUTE SELECTOR ==================== -->
-        <section id="home" class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
+        <section id="home"
+            class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
             <!-- Ken Burns Animated Background Photography -->
             <div class="absolute inset-0 z-0 overflow-hidden">
-                <img
-                    src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=2200&q=85"
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=2200&q=85"
                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/101512/C8965A?text=Preteem+Tours+%26+Travels';"
                     alt="Serene turquoise coastal sanctuary at golden hour"
-                    class="w-full h-full object-cover object-center animate-ken-burns opacity-75"
-                >
+                    class="w-full h-full object-cover object-center animate-ken-burns opacity-75">
                 <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/55 to-obsidian"></div>
             </div>
 
             <!-- Editorial Centerpiece -->
             <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto text-center">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold text-xs uppercase tracking-[0.24em] font-medium mb-6 animate-fade-up ring-1 ring-inset ring-white/10">
+                <div
+                    class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold text-xs uppercase tracking-[0.24em] font-medium mb-6 animate-fade-up ring-1 ring-inset ring-white/10">
                     <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
                     <span>PRETEEM TOURS & TRAVELS</span>
-                    <span id="hero-customer-pill" class="er-chip px-2.5 py-0.5 rounded-full bg-terracotta/30 border border-gold/40 text-[10px] tracking-wider text-white font-mono">C-id: Guest</span>
                 </div>
 
-                <h1 class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
-                    Curated Regions, Bespoke <span class="italic font-normal text-gold">Packages</span> & Seamless Journeys
+                <h1
+                    class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
+                    Curated Regions, Bespoke <span class="italic font-normal text-gold">Packages</span> & Seamless
+                    Journeys
                 </h1>
 
-                <p class="text-sm sm:text-lg text-stone-200/90 max-w-2xl mx-auto mb-9 font-normal leading-relaxed animate-fade-up">
-                    Choose your departure source (<code class="text-gold text-xs">D-Source</code>), destination (<code class="text-gold text-xs">D-Destination</code>), and travel date (<code class="text-gold text-xs">D-Date</code>) to unlock tailored packages.
+                <p
+                    class="text-sm sm:text-lg text-stone-200/90 max-w-2xl mx-auto mb-9 font-normal leading-relaxed animate-fade-up">
+                    Choose your departure source, destination, and travel date to unlock tailored packages.
                 </p>
 
                 <!-- Floating 5-Column Glassmorphic Region Bar (Region Entity: D-id, D-Source, D-Destination, D-Date, C-id) -->
-                <div class="max-w-6xl mx-auto bg-obsidian/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-editorial-lg border border-white/15 ring-1 ring-inset ring-white/10 text-left animate-fade-up">
+                <div
+                    class="max-w-6xl mx-auto bg-obsidian/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-editorial-lg border border-white/15 ring-1 ring-inset ring-white/10 text-left animate-fade-up">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-gold">Choose Region & Route</span>
-                            <span class="er-chip px-2.5 py-0.5 rounded-md bg-white/10 text-gold text-[10px] font-mono">Entity: Region (D-id PK, C-id FK) → Choose → Package</span>
+                            <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-gold">Choose Region &
+                                Route</span>
                         </div>
-                        <span id="active-region-id-badge" class="er-chip text-[11px] font-mono text-stone-300">Active D-id: REG-201</span>
                     </div>
 
-                    <form id="region-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
+                    <form id="region-search-form"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
                         <!-- D-Source -->
-                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-source" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Departure</span>
-                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Source</span>
+                        <div
+                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-source"
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="map-pin"
+                                        class="w-3.5 h-3.5"></i> Departure</span>
                             </label>
-                            <select id="d-source" class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
-                                <option value="Hubballi (HBX)" selected>Hubballi (HBX)</option>
-                                <option value="Bengaluru (BLR)">Bengaluru (BLR)</option>
-                                <option value="Mumbai (BOM)">Mumbai (BOM)</option>
-                                <option value="New Delhi (DEL)">New Delhi (DEL)</option>
-                                <option value="Goa (GOI)">Goa (GOI)</option>
+                            <select id="d-source"
+                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
+                                <option value="Hubballi (HBX)" selected>Hubballi</option>
+                                <option value="Bengaluru (BLR)">Bengaluru</option>
+                                <option value="Mumbai (BOM)">Mumbai</option>
+                                <option value="New Delhi (DEL)">New Delhi</option>
+                                <option value="Goa (GOI)">Goa</option>
                             </select>
                         </div>
 
                         <!-- D-Destination -->
-                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-destination" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="compass" class="w-3.5 h-3.5"></i> Destination</span>
-                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Destination</span>
+                        <div
+                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-destination"
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="compass"
+                                        class="w-3.5 h-3.5"></i> Destination</span>
                             </label>
-                            <select id="d-destination" class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
+                            <select id="d-destination"
+                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
                                 <option value="Munnar & Alleppey, Kerala">Munnar & Alleppey, Kerala</option>
                                 <option value="Udaipur & Jaipur, Rajasthan">Udaipur & Jaipur, Rajasthan</option>
                                 <option value="Leh & Pangong, Ladakh">Leh & Pangong, Ladakh</option>
@@ -303,25 +368,32 @@
                         </div>
 
                         <!-- D-Date -->
-                        <div class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-date" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Travel Date</span>
-                                <span class="er-chip font-mono text-[9px] text-stone-300">D-Date</span>
+                        <div
+                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <label for="d-date"
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="calendar"
+                                        class="w-3.5 h-3.5"></i> Travel Date</span>
                             </label>
-                            <input type="date" id="d-date" required class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [color-scheme:dark] tabular-nums">
+                            <input type="date" id="d-date" required
+                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [color-scheme:dark] tabular-nums">
                         </div>
 
                         <!-- Customer C-id Display -->
-                        <div onclick="openUnifiedAuthModal('signin')" class="cursor-pointer bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5"></i> Account</span>
-                                <span class="er-chip font-mono text-[9px] text-stone-300">C-id / A-id</span>
+                        <div onclick="openUnifiedAuthModal('signin')"
+                            class="cursor-pointer bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
+                            <div
+                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
+                                <span class="flex items-center gap-1.5"><i data-lucide="user-check"
+                                        class="w-3.5 h-3.5"></i> Account</span>
                             </div>
-                            <p id="region-customer-display" class="text-white font-medium text-sm truncate">Guest (Click to Sign In)</p>
+                            <p id="region-customer-display" class="text-white font-medium text-sm truncate">Guest (Click
+                                to Sign In)</p>
                         </div>
 
                         <!-- Submit Choose Region CTA -->
-                        <button type="submit" class="w-full min-h-[58px] bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl shadow-lg shadow-terracotta/30 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                        <button type="submit"
+                            class="w-full min-h-[58px] bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl shadow-lg shadow-terracotta/30 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                             <span>Choose Region</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
@@ -330,9 +402,11 @@
             </div>
 
             <!-- Bottom Editorial Scroll Indicator -->
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400 border-t border-white/10">
+            <div
+                class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400 border-t border-white/10">
                 <span class="uppercase tracking-[0.2em]">Customer • Region • Package • Review • Admin • Email</span>
-                <a href="#region-section" class="hidden sm:inline-flex items-center gap-2 text-gold hover:text-white transition-colors uppercase tracking-[0.2em]">
+                <a href="#region-section"
+                    class="hidden sm:inline-flex items-center gap-2 text-gold hover:text-white transition-colors uppercase tracking-[0.2em]">
                     <span>Explore Regions</span>
                     <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
                 </a>
@@ -344,20 +418,21 @@
         <div class="bg-forest text-gold py-4 border-y border-white/10 overflow-hidden marquee-wrapper select-none">
             <div class="flex whitespace-nowrap animate-marquee w-max">
                 <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium">
-                    <span>Customer Portal (C-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Region & Route Selection (D-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Curated Tour Packages (P-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Verified Package Reviews (Review-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Admin Management (A-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Direct Email Concierge (E-id)</span> <span class="text-terracotta">✦</span>
+                    <span>Customer Portal</span> <span class="text-terracotta">✦</span>
+                    <span>Region & Route Selection</span> <span class="text-terracotta">✦</span>
+                    <span>Curated Tour Packages </span> <span class="text-terracotta">✦</span>
+                    <span>Verified Package Reviews </span> <span class="text-terracotta">✦</span>
+                    <span>Admin Management </span> <span class="text-terracotta">✦</span>
+                    <span>Direct Email Concierge </span> <span class="text-terracotta">✦</span>
                 </div>
-                <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium" aria-hidden="true">
-                    <span>Customer Portal (C-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Region & Route Selection (D-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Curated Tour Packages (P-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Verified Package Reviews (Review-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Admin Management (A-id)</span> <span class="text-terracotta">✦</span>
-                    <span>Direct Email Concierge (E-id)</span> <span class="text-terracotta">✦</span>
+                <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium"
+                    aria-hidden="true">
+                    <span>Customer Portal </span> <span class="text-terracotta">✦</span>
+                    <span>Region & Route Selection </span> <span class="text-terracotta">✦</span>
+                    <span>Curated Tour Packages </span> <span class="text-terracotta">✦</span>
+                    <span>Verified Package Reviews </span> <span class="text-terracotta">✦</span>
+                    <span>Admin Management </span> <span class="text-terracotta">✦</span>
+                    <span>Direct Email Concierge </span> <span class="text-terracotta">✦</span>
                 </div>
             </div>
         </div>
@@ -368,32 +443,40 @@
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">01. Region & Route Atlas</span>
-                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Region (D-id PK, D-Source, D-Destination, D-Date, C-id FK)</span>
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">01. Region &
+                                Route Atlas</span>
                         </div>
                         <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3 leading-tight">
                             Choose Your <span class="italic font-normal text-terracotta">Region</span>
                         </h2>
                         <p class="text-stone-600 mt-2 max-w-2xl text-sm sm:text-base">
-                            Select any curated region route below to assign its <code class="text-terracotta font-semibold">D-id</code>, <code class="text-terracotta font-semibold">D-Source</code>, and <code class="text-terracotta font-semibold">D-Destination</code> to your session and filter matching Packages.
+                            Select any curated region route below to assign,<code
+                                class="text-terracotta font-semibold">Source</code>, and <code
+                                class="text-terracotta font-semibold">Destination</code> to your session and filter
+                            matching Packages.
                         </p>
                     </div>
 
                     <!-- Active Selected Region Summary Banner -->
-                    <div id="selected-region-banner" class="bg-obsidian text-white px-5 py-4 rounded-2xl border border-gold/40 shadow-editorial ring-1 ring-inset ring-white/10 flex flex-wrap items-center gap-4">
+                    <div id="selected-region-banner"
+                        class="bg-obsidian text-white px-5 py-4 rounded-2xl border border-gold/40 shadow-editorial ring-1 ring-inset ring-white/10 flex flex-wrap items-center gap-4">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Selected Region Route</span>
-                                <span id="banner-d-id" class="er-chip px-2 py-0.5 rounded bg-terracotta text-white font-mono text-[10px] font-bold">D-id: REG-201</span>
+                                <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Selected Region
+                                    Route</span>
+                                    
                             </div>
-                            <p id="banner-route-text" class="font-serif text-xl text-white mt-0.5">Hubballi (HBX) → Munnar & Alleppey, Kerala</p>
-                            <p id="banner-meta-text" class="text-[11px] text-stone-300 mt-0.5 tabular-nums">D-Date: <span id="banner-d-date"></span> • Linked ID: <span id="banner-c-id">Guest</span></p>
+                            <p id="banner-route-text" class="font-serif text-xl text-white mt-0.5">Hubballi (HBX) →
+                                Munnar & Alleppey, Kerala</p>
+                            <p id="banner-meta-text" class="text-[11px] text-stone-300 mt-0.5 tabular-nums">D-Date:
+                                <span id="banner-d-date"></span> • Linked ID: <span id="banner-c-id">Guest</span></p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Asymmetric Bento Grid of Regions -->
-                <div id="regions-bento" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[320px] sm:auto-rows-[340px]">
+                <div id="regions-bento"
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[320px] sm:auto-rows-[340px]">
                     <!-- Dynamically rendered Region cards -->
                 </div>
             </div>
@@ -405,25 +488,39 @@
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">02. Curated Packages</span>
-                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Package (P-id PK, Tour-Type, Amount, C-id FK)</span>
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">02. Curated
+                                Packages</span>
                         </div>
                         <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3">
                             Signature Tour <span class="italic font-normal text-terracotta">Packages</span>
                         </h2>
                         <p class="text-stone-600 mt-2 max-w-xl text-sm sm:text-base">
-                            Filter by <code class="text-terracotta font-semibold">Tour-Type</code>, save to your shortlist, or click <strong>Book Package</strong> to create a <code class="text-terracotta font-semibold">Customer ↔ Package</code> reservation.
+                            Filter by <code class="text-terracotta font-semibold">Tour-Type</code>, save to your
+                            shortlist, or click <strong>Book Package</strong> to create a <code
+                                class="text-terracotta font-semibold">Customer ↔ Package</code> reservation.
                         </p>
                     </div>
 
                     <!-- Tour-Type Filter Pills -->
                     <div id="tour-type-filters" class="flex flex-wrap gap-2">
-                        <button data-tour-type="all" class="tour-filter-btn active px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-obsidian text-white shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">All Tour-Types</button>
-                        <button data-tour-type="Backwater Wellness" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Backwater Wellness</button>
-                        <button data-tour-type="Royal Heritage" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Royal Heritage</button>
-                        <button data-tour-type="Alpine Expedition" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Alpine Expedition</button>
-                        <button data-tour-type="Coastal Retreat" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Coastal Retreat</button>
-                        <button data-tour-type="International Luxe" class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">International Luxe</button>
+                        <button data-tour-type="all"
+                            class="tour-filter-btn active px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-obsidian text-white shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">All
+                            Tour-Types</button>
+                        <button data-tour-type="Backwater Wellness"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Backwater
+                            Wellness</button>
+                        <button data-tour-type="Royal Heritage"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Royal
+                            Heritage</button>
+                        <button data-tour-type="Alpine Expedition"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Alpine
+                            Expedition</button>
+                        <button data-tour-type="Coastal Retreat"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Coastal
+                            Retreat</button>
+                        <button data-tour-type="International Luxe"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">International
+                            Luxe</button>
                     </div>
                 </div>
 
@@ -435,56 +532,85 @@
 
         <!-- ==================== 4B. INTERACTIVE "TAILOR YOUR JOURNEY" BUDGET & DURATION ESTIMATOR ==================== -->
         <section id="estimator" class="py-20 sm:py-28 bg-obsidian text-white relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/15 blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+            <div
+                class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/15 blur-3xl pointer-events-none">
+            </div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none">
+            </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6">
                         <div>
-                            <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">03. Bespoke Cost Estimator</span>
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">03. Bespoke Cost
+                                Estimator</span>
                             <h2 class="font-serif text-4xl sm:text-5xl font-medium text-white mt-2 leading-tight">
                                 Tailor Your <span class="italic font-normal text-gold">Journey</span>
                             </h2>
                             <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-xl">
-                                Dial in your preferred <code class="text-gold">Tour-Type</code>, trip duration, and comfort tier to calculate an instant per-guest package estimate (<code class="text-gold">Amount</code>).
+                                Dial in your preferred <code class="text-gold">Tour-Type</code>, trip duration, and
+                                comfort tier to calculate an instant per-guest package estimate (<code
+                                    class="text-gold">Amount</code>).
                             </p>
                         </div>
 
                         <!-- Vibe / Tour-Type Selector -->
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">1. Select Journey Vibe (Tour-Type)</label>
+                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">1.
+                                Select Journey Vibe (Tour-Type)</label>
                             <div id="est-vibe-pills" class="flex flex-wrap gap-2">
-                                <button type="button" data-vibe="Backwater Wellness" data-base="6500" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-md transition-all">Backwater Wellness</button>
-                                <button type="button" data-vibe="Royal Heritage" data-base="8200" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Royal Heritage</button>
-                                <button type="button" data-vibe="Alpine Expedition" data-base="7800" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Alpine Expedition</button>
-                                <button type="button" data-vibe="Coastal Retreat" data-base="18500" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Coastal Retreat</button>
-                                <button type="button" data-vibe="International Luxe" data-base="21000" class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">International Luxe</button>
+                                <button type="button" data-vibe="Backwater Wellness" data-base="6500"
+                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-md transition-all">Backwater
+                                    Wellness</button>
+                                <button type="button" data-vibe="Royal Heritage" data-base="8200"
+                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Royal
+                                    Heritage</button>
+                                <button type="button" data-vibe="Alpine Expedition" data-base="7800"
+                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Alpine
+                                    Expedition</button>
+                                <button type="button" data-vibe="Coastal Retreat" data-base="18500"
+                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Coastal
+                                    Retreat</button>
+                                <button type="button" data-vibe="International Luxe" data-base="21000"
+                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">International
+                                    Luxe</button>
                             </div>
                         </div>
 
                         <!-- Duration Slider -->
                         <div class="bg-forest/80 border border-white/10 rounded-2xl p-5">
                             <div class="flex items-center justify-between mb-2">
-                                <label for="est-days-slider" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">2. Journey Duration</label>
-                                <span id="est-days-label" class="font-serif text-2xl font-bold text-white tabular-nums">6 Days / 5 Nights</span>
+                                <label for="est-days-slider"
+                                    class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">2. Journey
+                                    Duration</label>
+                                <span id="est-days-label"
+                                    class="font-serif text-2xl font-bold text-white tabular-nums">6 Days / 5
+                                    Nights</span>
                             </div>
-                            <input type="range" id="est-days-slider" min="3" max="18" value="6" class="w-full" oninput="recalcEstimator()">
+                            <input type="range" id="est-days-slider" min="3" max="18" value="6" class="w-full"
+                                oninput="recalcEstimator()">
                         </div>
 
                         <!-- Comfort Tier Selector -->
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">3. Hospitality Tier</label>
+                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">3.
+                                Hospitality Tier</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <button type="button" data-tier="Signature Boutique" data-mult="1.0" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/15 border border-gold text-left transition-all">
+                                <button type="button" data-tier="Signature Boutique" data-mult="1.0"
+                                    onclick="selectEstTier(this)"
+                                    class="est-tier-btn p-3.5 rounded-2xl bg-white/15 border border-gold text-left transition-all">
                                     <span class="block text-xs font-bold text-white">Signature Boutique</span>
                                     <span class="text-[11px] text-stone-300">Handpicked 4★–5★ stays</span>
                                 </button>
-                                <button type="button" data-tier="Royal Luxury" data-mult="1.45" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
+                                <button type="button" data-tier="Royal Luxury" data-mult="1.45"
+                                    onclick="selectEstTier(this)"
+                                    class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
                                     <span class="block text-xs font-bold text-white">Royal Luxury</span>
                                     <span class="text-[11px] text-stone-300">Palaces, suites & private SUV</span>
                                 </button>
-                                <button type="button" data-tier="Private Elite" data-mult="1.95" onclick="selectEstTier(this)" class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
+                                <button type="button" data-tier="Private Elite" data-mult="1.95"
+                                    onclick="selectEstTier(this)"
+                                    class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
                                     <span class="block text-xs font-bold text-white">Private Elite</span>
                                     <span class="text-[11px] text-stone-300">VIP concierge & priority transfers</span>
                                 </button>
@@ -494,27 +620,37 @@
 
                     <!-- Live Quote Card -->
                     <div class="lg:col-span-5">
-                        <div class="bg-forest border border-gold/40 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10 space-y-6">
+                        <div
+                            class="bg-forest border border-gold/40 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10 space-y-6">
                             <div class="flex items-center justify-between border-b border-white/10 pb-4">
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Estimated Package Amount</span>
-                                    <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Backwater Wellness • 6 Days</h3>
+                                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Estimated
+                                        Package Amount</span>
+                                    <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Backwater
+                                        Wellness • 6 Days</h3>
                                 </div>
-                                <span class="er-chip px-2.5 py-1 rounded bg-obsidian text-gold font-mono text-[10px]">Package.Amount</span>
                             </div>
 
                             <div>
-                                <p id="est-total-amount" class="font-serif text-4xl sm:text-5xl font-bold text-gold tabular-nums">₹39,000</p>
-                                <p id="est-per-day-note" class="text-xs text-stone-300 mt-1 tabular-nums">Approx. ₹6,500 / day per guest • Includes curated stay & transfers</p>
+                                <p id="est-total-amount"
+                                    class="font-serif text-4xl sm:text-5xl font-bold text-gold tabular-nums">₹39,000</p>
+                                <p id="est-per-day-note" class="text-xs text-stone-300 mt-1 tabular-nums">Approx. ₹6,500
+                                    / day per guest • Includes curated stay & transfers</p>
                             </div>
 
                             <ul class="space-y-2 text-xs text-stone-200 border-t border-white/10 pt-4">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Linked Region Route (<span id="est-linked-region" class="font-mono text-gold">REG-201</span>)</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Dedicated Preteem Travel Coordinator</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i> Verified Partner Properties & 24/7 Support</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check"
+                                        class="w-4 h-4 text-gold shrink-0"></i> Linked Region Route </li>
+                                <li class="flex items-center gap-2"><i data-lucide="check"
+                                        class="w-4 h-4 text-gold shrink-0"></i> Dedicated Preteem Travel Coordinator
+                                </li>
+                                <li class="flex items-center gap-2"><i data-lucide="check"
+                                        class="w-4 h-4 text-gold shrink-0"></i> Verified Partner Properties & 24/7
+                                    Support</li>
                             </ul>
 
-                            <button type="button" onclick="bookEstimatedPackage()" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-gold-glow transition-all flex items-center justify-center gap-2">
+                            <button type="button" onclick="bookEstimatedPackage()"
+                                class="w-full py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-gold-glow transition-all flex items-center justify-center gap-2">
                                 <span>Book This Custom Estimate</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
@@ -530,14 +666,15 @@
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">04. Customer ↔ Package Ledger</span>
-                            <span class="er-chip px-2.5 py-0.5 rounded-full bg-obsidian text-gold text-[10px] font-mono">Relationship: Customer (C-id) — Book — Package (P-id)</span>
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">04. Customer ↔
+                                Package Ledger</span>
                         </div>
                         <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian mt-2">
                             My Confirmed <span class="italic font-normal text-terracotta">Bookings</span>
                         </h2>
                     </div>
-                    <button onclick="openUnifiedAuthModal('signin')" class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors">
+                    <button onclick="openUnifiedAuthModal('signin')"
+                        class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors">
                         Switch / Sign In Account
                     </button>
                 </div>
@@ -553,41 +690,57 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                     <!-- Left: Write a Review Form -->
-                    <div class="lg:col-span-5 bg-obsidian/85 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10">
+                    <div
+                        class="lg:col-span-5 bg-obsidian/85 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10">
                         <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span class="text-gold font-bold text-xs uppercase tracking-[0.24em]">05. Submit Package Review</span>
-                            <span class="er-chip px-2 py-0.5 rounded bg-terracotta/30 border border-gold/30 text-gold text-[10px] font-mono">Review (Review-id PK, C-id FK) → For → Package</span>
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.24em]">05. Submit Package
+                                Review</span>
                         </div>
                         <h3 class="font-serif text-3xl font-medium text-white mb-2">Share Your Journey</h3>
-                        <p class="text-xs text-stone-300 mb-6">Your review creates a tracked <code class="text-gold">Review-id</code> linked to your <code class="text-gold">C-id</code> and selected <code class="text-gold">P-id</code>.</p>
+                        
 
                         <form id="review-form" class="space-y-4">
                             <div>
-                                <label for="review-package-select" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Select Package (P-id) *</label>
-                                <select id="review-package-select" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm focus:outline-none focus:border-gold [&>option]:text-obsidian">
+                                <label for="review-package-select"
+                                    class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Select
+                                    Package *</label>
+                                <select id="review-package-select" required
+                                    class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm focus:outline-none focus:border-gold [&>option]:text-obsidian">
                                     <!-- Populated via JS -->
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Rating (1–5 Stars) *</label>
+                                <label
+                                    class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Rating
+                                    (1–5 Stars) *</label>
                                 <div id="star-rating-picker" class="flex items-center gap-2">
-                                    <button type="button" data-star="1" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">1★</button>
-                                    <button type="button" data-star="2" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">2★</button>
-                                    <button type="button" data-star="3" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">3★</button>
-                                    <button type="button" data-star="4" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">4★</button>
-                                    <button type="button" data-star="5" class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">5★</button>
+                                    <button type="button" data-star="1"
+                                        class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">1★</button>
+                                    <button type="button" data-star="2"
+                                        class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">2★</button>
+                                    <button type="button" data-star="3"
+                                        class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">3★</button>
+                                    <button type="button" data-star="4"
+                                        class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">4★</button>
+                                    <button type="button" data-star="5"
+                                        class="star-btn w-10 h-10 rounded-xl bg-terracotta text-white font-bold text-sm transition-transform hover:scale-105">5★</button>
                                 </div>
                                 <input type="hidden" id="review-rating-value" value="5">
                             </div>
 
                             <div>
-                                <label for="review-comment" class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Comment *</label>
-                                <textarea id="review-comment" rows="3" required placeholder="Describe your stay, private transfers, and Preteem concierge experience..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400 focus:outline-none focus:border-gold"></textarea>
+                                <label for="review-comment"
+                                    class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Comment
+                                    *</label>
+                                <textarea id="review-comment" rows="3" required
+                                    placeholder="Describe your stay, private transfers, and Preteem concierge experience..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400 focus:outline-none focus:border-gold"></textarea>
                             </div>
 
-                            <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-all">
-                                Publish Review (Generate Review-id)
+                            <button type="submit"
+                                class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-all">
+                                Publish Review 
                             </button>
                         </form>
                     </div>
@@ -596,12 +749,11 @@
                     <div class="lg:col-span-7 space-y-6">
                         <div class="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">Verified Chronicles</span>
+                                <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">Verified
+                                    Chronicles</span>
                                 <h3 class="font-serif text-3xl sm:text-5xl font-medium mt-1">Guest Reviews</h3>
                             </div>
-                            <span class="er-chip px-3 py-1.5 rounded-full bg-white/10 text-gold font-mono text-[11px]">
-                                Moderated by Admin (A-id)
-                            </span>
+
                         </div>
 
                         <div id="reviews-list-container" class="space-y-4">
@@ -615,7 +767,8 @@
         <!-- ==================== 7. EMAIL ENTITY & CONCIERGE FOOTER (Email: E-id PK, E-Contact -> Send) ==================== -->
         <footer id="email-section" class="bg-obsidian text-stone-300 pt-20 pb-12 border-t border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-white/10">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-white/10">
                     <div class="lg:col-span-4 space-y-5">
                         <a href="#home" class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-br from-terracotta to-gold p-[1.5px]">
@@ -625,47 +778,64 @@
                             </div>
                             <div>
                                 <span class="font-serif text-2xl font-semibold text-white">Preteem</span>
-                                <span class="block text-[9px] uppercase tracking-[0.28em] text-gold font-semibold -mt-0.5">Tours & Travels</span>
+                                <span
+                                    class="block text-[9px] uppercase tracking-[0.28em] text-gold font-semibold -mt-0.5">Tours
+                                    & Travels</span>
                             </div>
                         </a>
                         <p class="text-sm text-stone-400 leading-relaxed">
-                            Tailor-made domestic & international journeys engineered with transparent package pricing, verified customer reviews, and 24/7 concierge support.
+                            Tailor-made domestic & international journeys engineered with transparent package pricing,
+                            verified customer reviews, and 24/7 concierge support.
                         </p>
                         <div class="text-xs text-stone-400 space-y-1.5">
-                            <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0"></i> Hubballi Central Desk & MG Road Lounge, Karnataka</p>
-                            <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i> +91 98450 72190 / +91 836 225 4810</p>
+                            <p class="flex items-center gap-2"><i data-lucide="map-pin"
+                                    class="w-4 h-4 text-gold shrink-0"></i> Hubballi Central Desk & MG Road Lounge,
+                                Karnataka</p>
+                            <p class="flex items-center gap-2"><i data-lucide="phone"
+                                    class="w-4 h-4 text-gold shrink-0"></i> +91 98450 72190 / +91 836 225 4810</p>
                         </div>
                     </div>
 
                     <div class="lg:col-span-3">
-                        <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em] mb-5">ER Schema Navigation</h4>
+                        <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em] mb-5">ER Schema
+                            Navigation</h4>
                         <ul class="space-y-2.5 text-sm text-stone-400">
-                            <li><a href="#region-section" class="hover:text-gold transition-colors">Region & Routes (<code class="text-gold text-xs">D-id</code>)</a></li>
-                            <li><a href="#packages" class="hover:text-gold transition-colors">Tour Packages (<code class="text-gold text-xs">P-id</code>)</a></li>
-                            <li><a href="#estimator" class="hover:text-gold transition-colors">Journey Estimator</a></li>
-                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Customer Bookings (<code class="text-gold text-xs">C-id</code>)</a></li>
-                            <li><a href="#reviews" class="hover:text-gold transition-colors">Package Reviews (<code class="text-gold text-xs">Review-id</code>)</a></li>
-                            <li><button onclick="openUnifiedAuthModal('signin')" class="hover:text-gold transition-colors">Unified Sign In (<code class="text-gold text-xs">C-id / A-id</code>)</button></li>
+                            <li><a href="#region-section" class="hover:text-gold transition-colors">Region & Routes
+                                    </a></li>
+                            <li><a href="#packages" class="hover:text-gold transition-colors">Tour Packages </a></li>
+                            <li><a href="#estimator" class="hover:text-gold transition-colors">Journey Estimator</a>
+                            </li>
+                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Customer Bookings
+                                    </a></li>
+                            <li><a href="#reviews" class="hover:text-gold transition-colors">Package Reviews </a></li>
+                            <li><button onclick="openUnifiedAuthModal('signin')"
+                                    class="hover:text-gold transition-colors">Unified Sign In </button></li>
                         </ul>
                     </div>
 
                     <!-- Email Entity Form (E-id PK, E-Contact -> Relationship: Send) -->
-                    <div class="lg:col-span-5 bg-forest/80 border border-white/10 rounded-3xl p-6 shadow-editorial ring-1 ring-inset ring-white/10">
+                    <div
+                        class="lg:col-span-5 bg-forest/80 border border-white/10 rounded-3xl p-6 shadow-editorial ring-1 ring-inset ring-white/10">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em]">Send Concierge Email</h4>
-                            <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Email (E-id PK, E-Contact) → Send</span>
+                            <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em]">Send Concierge Email
+                            </h4>
                         </div>
-                        <p class="text-xs text-stone-400 mb-4">Submit your contact details (<code class="text-gold">E-Contact</code>) to generate a tracked <code class="text-gold">E-id</code> inquiry.</p>
+                        <p class="text-xs text-stone-400 mb-4">Submit your contact details to generate a tracked inquiry.</p>
                         <form id="email-entity-form" class="space-y-3">
                             <div>
-                                <input type="text" id="e-contact-input" required placeholder="E-Contact (Email address or WhatsApp number)" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
+                                <input type="text" id="e-contact-input" required
+                                    placeholder="E-Contact (Email address or WhatsApp number)"
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
                             </div>
                             <div>
-                                <input type="text" id="e-message-input" required placeholder="Your custom itinerary or callback note..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
+                                <input type="text" id="e-message-input" required
+                                    placeholder="Your custom itinerary or callback note..."
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/15 text-white text-sm placeholder:text-stone-500 focus:outline-none focus:border-gold">
                             </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.16em] transition-colors flex items-center justify-center gap-2">
+                            <button type="submit"
+                                class="w-full py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.16em] transition-colors flex items-center justify-center gap-2">
                                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                                <span>Send Email (Generate E-id)</span>
+                                <span>Send Email</span>
                             </button>
                         </form>
                         <div id="sent-emails-log" class="mt-3 text-[11px] text-gold font-mono"></div>
@@ -688,30 +858,33 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
             <!-- Admin Executive Header Banner -->
-            <div class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-editorial-lg ring-1 ring-inset ring-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div
+                class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-editorial-lg ring-1 ring-inset ring-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div>
                     <div class="flex flex-wrap items-center gap-2 mb-2.5">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Authorized Admin Session
                         </span>
-                        <span class="er-chip px-2.5 py-0.5 rounded bg-white/10 text-gold font-mono text-[10px]">
-                            Admin (A-id PK, A-name, A-email) → Manage → Review & Package
-                        </span>
+                        
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl font-medium text-white leading-tight">
                         Preteem <span class="italic text-gold">Executive Command</span>
                     </h1>
                     <p id="admin-banner-identity" class="text-xs sm:text-sm text-stone-300 mt-1.5">
-                        Logged in as <strong class="text-gold">ADM-01</strong> • Vikramaditya Rao (admin@preteemtours.in)
+                        Logged in as <strong class="text-gold">ADM-01</strong> • Vikramaditya Rao
+                        (admin@preteemtours.in)
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="switchToStorefrontFromAdmin()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2">
+                    <button onclick="switchToStorefrontFromAdmin()"
+                        class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2">
                         <i data-lucide="eye" class="w-4 h-4 text-gold"></i>
                         <span>Preview Storefront</span>
                     </button>
-                    <button onclick="exportBookingsCSV()" class="px-5 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider shadow-gold-glow transition-colors flex items-center gap-2">
+                    <button onclick="exportBookingsCSV()"
+                        class="px-5 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider shadow-gold-glow transition-colors flex items-center gap-2">
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span>Export Ledger CSV</span>
                     </button>
@@ -722,38 +895,52 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Confirmed Revenue</span>
-                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="indian-rupee" class="w-4 h-4"></i></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Confirmed
+                            Revenue</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i
+                                data-lucide="indian-rupee" class="w-4 h-4"></i></span>
                     </div>
-                    <p id="adm-kpi-revenue" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">₹0</p>
-                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">∑ Booked Package.Amount</span>
+                    <p id="adm-kpi-revenue"
+                        class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">₹0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">∑ Booked
+                        Package.Amount</span>
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Active Packages</span>
-                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="package" class="w-4 h-4"></i></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Active
+                            Packages</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i
+                                data-lucide="package" class="w-4 h-4"></i></span>
                     </div>
-                    <p id="adm-kpi-packages" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
-                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Entity: Package (P-id PK)</span>
+                    <p id="adm-kpi-packages"
+                        class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
+                    
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Customers & Bookings</span>
-                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Customers &
+                            Bookings</span>
+                        <span class="w-9 h-9 rounded-xl bg-ivory text-terracotta flex items-center justify-center"><i
+                                data-lucide="users" class="w-4 h-4"></i></span>
                     </div>
-                    <p id="adm-kpi-cust-book" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0 / 0</p>
-                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Customer (C-id) ↔ Book ↔ P-id</span>
+                    <p id="adm-kpi-cust-book"
+                        class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0 / 0</p>
+                    
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Pending Reviews</span>
-                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="star" class="w-4 h-4"></i></span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-stone-500">Pending
+                            Reviews</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i
+                                data-lucide="star" class="w-4 h-4"></i></span>
                     </div>
-                    <p id="adm-kpi-pending-reviews" class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
-                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Admin → Manage → Review</span>
+                    <p id="adm-kpi-pending-reviews"
+                        class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
+                    <span class="er-chip font-mono text-[10px] text-terracotta mt-2 block">Admin → Manage →
+                        Review</span>
                 </div>
             </div>
 
@@ -765,7 +952,9 @@
                             <h3 class="font-serif text-2xl font-semibold text-obsidian">Booking Revenue Trajectory</h3>
                             <p class="text-xs text-stone-500">Monthly confirmed package volume (INR ₹ in Lakhs)</p>
                         </div>
-                        <span class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Customer — Book — Package</span>
+                        <span
+                            class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Customer
+                            — Book — Package</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="adminRevenueChart"></canvas>
@@ -778,7 +967,8 @@
                             <h3 class="font-serif text-2xl font-semibold text-obsidian">Portfolio by Tour-Type</h3>
                             <p class="text-xs text-stone-500">Active packages grouped by category</p>
                         </div>
-                        <span class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Package.Tour-Type</span>
+                        <span
+                            class="er-chip px-2.5 py-1 rounded-full bg-ivory text-obsidian font-mono text-[10px]">Package.Tour-Type</span>
                     </div>
                     <div class="h-64 relative">
                         <canvas id="adminTourTypeChart"></canvas>
@@ -789,20 +979,25 @@
             <!-- Admin Workspace Management Tabs -->
             <div class="bg-white rounded-3xl border border-obsidian/10 shadow-editorial overflow-hidden">
                 <div class="p-4 sm:p-6 bg-ivory border-b border-obsidian/10 flex flex-wrap items-center gap-2">
-                    <button onclick="switchAdminSubTab('overview')" data-admtab="overview" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider transition-all">
+                    <button onclick="switchAdminSubTab('overview')" data-admtab="overview"
+                        class="adm-subtab-btn px-4 py-2.5 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider transition-all">
                         01. ER Integrity Overview
                     </button>
-                    <button onclick="switchAdminSubTab('packages')" data-admtab="packages" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        02. Packages (P-id)
+                    <button onclick="switchAdminSubTab('packages')" data-admtab="packages"
+                        class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        02. Packages 
                     </button>
-                    <button onclick="switchAdminSubTab('reviews')" data-admtab="reviews" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        03. Reviews (Review-id)
+                    <button onclick="switchAdminSubTab('reviews')" data-admtab="reviews"
+                        class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        03. Reviews 
                     </button>
-                    <button onclick="switchAdminSubTab('bookings')" data-admtab="bookings" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                    <button onclick="switchAdminSubTab('bookings')" data-admtab="bookings"
+                        class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
                         04. Customers & Bookings
                     </button>
-                    <button onclick="switchAdminSubTab('regions-emails')" data-admtab="regions-emails" class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        05. Regions (D-id) & Emails (E-id)
+                    <button onclick="switchAdminSubTab('regions-emails')" data-admtab="regions-emails"
+                        class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
+                        05. Regions  & Emails 
                     </button>
                 </div>
 
@@ -811,12 +1006,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="admin-er-integrity-cards">
                         <!-- Populated dynamically -->
                     </div>
-                    <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div
+                        class="p-5 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h4 class="font-serif text-xl font-semibold text-obsidian">Live Storefront Synchronization</h4>
-                            <p class="text-xs text-stone-600 mt-0.5">Any package added/edited or review approved here updates the Customer Storefront immediately.</p>
+                            <h4 class="font-serif text-xl font-semibold text-obsidian">Live Storefront Synchronization
+                            </h4>
+                            <p class="text-xs text-stone-600 mt-0.5">Any package added/edited or review approved here
+                                updates the Customer Storefront immediately.</p>
                         </div>
-                        <button onclick="switchAdminSubTab('packages')" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider self-start sm:self-auto transition-colors">
+                        <button onclick="switchAdminSubTab('packages')"
+                            class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-bold uppercase tracking-wider self-start sm:self-auto transition-colors">
                             Manage Packages →
                         </button>
                     </div>
@@ -827,17 +1026,26 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <!-- Create / Edit Package Form -->
                         <div class="lg:col-span-4 bg-ivory rounded-2xl p-5 border border-obsidian/10 h-fit">
-                            <h4 id="adm-pkg-form-title" class="font-serif text-2xl font-semibold text-obsidian mb-1">Add New Package</h4>
-                            <p class="text-xs text-stone-500 mb-4">Creates or updates a <code class="text-terracotta font-semibold">Package (P-id)</code> record.</p>
+                            <h4 id="adm-pkg-form-title" class="font-serif text-2xl font-semibold text-obsidian mb-1">Add
+                                New Package</h4>
+                            <p class="text-xs text-stone-500 mb-4">Creates or updates a <code
+                                    class="text-terracotta font-semibold">Package </code> record.</p>
                             <form id="admin-package-crud-form" class="space-y-3">
                                 <input type="hidden" id="adm-edit-pid" value="">
                                 <div>
-                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Package Title *</label>
-                                    <input type="text" id="adm-pkg-title" required placeholder="Coorg & Kabini Forest Retreat" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                                    <label
+                                        class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Package
+                                        Title *</label>
+                                    <input type="text" id="adm-pkg-title" required
+                                        placeholder="Coorg & Kabini Forest Retreat"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Tour-Type *</label>
-                                    <select id="adm-pkg-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                                    <label
+                                        class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Tour-Type
+                                        *</label>
+                                    <select id="adm-pkg-type"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                                         <option value="Backwater Wellness">Backwater Wellness</option>
                                         <option value="Royal Heritage">Royal Heritage</option>
                                         <option value="Alpine Expedition">Alpine Expedition</option>
@@ -847,23 +1055,36 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <div>
-                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Amount (₹) *</label>
-                                        <input type="number" id="adm-pkg-amount" required min="5000" step="500" placeholder="32500" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm tabular-nums">
+                                        <label
+                                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Amount
+                                            (₹) *</label>
+                                        <input type="number" id="adm-pkg-amount" required min="5000" step="500"
+                                            placeholder="32500"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm tabular-nums">
                                     </div>
                                     <div>
-                                        <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Region (D-id) *</label>
-                                        <select id="adm-pkg-did" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm"></select>
+                                        <label
+                                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Region
+                                             *</label>
+                                        <select id="adm-pkg-did"
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm"></select>
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Summary *</label>
-                                    <textarea id="adm-pkg-summary" rows="2" required placeholder="Boutique plantation stay & private transfers..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm"></textarea>
+                                    <label
+                                        class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Summary
+                                        *</label>
+                                    <textarea id="adm-pkg-summary" rows="2" required
+                                        placeholder="Boutique plantation stay & private transfers..."
+                                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm"></textarea>
                                 </div>
                                 <div class="flex items-center gap-2 pt-1">
-                                    <button type="submit" id="adm-pkg-submit-btn" class="flex-1 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                                    <button type="submit" id="adm-pkg-submit-btn"
+                                        class="flex-1 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-wider transition-colors">
                                         Save Package
                                     </button>
-                                    <button type="button" id="adm-pkg-cancel-edit" onclick="resetAdminPackageForm()" class="hidden px-4 py-3 rounded-full bg-white border border-obsidian/15 text-xs font-bold">
+                                    <button type="button" id="adm-pkg-cancel-edit" onclick="resetAdminPackageForm()"
+                                        class="hidden px-4 py-3 rounded-full bg-white border border-obsidian/15 text-xs font-bold">
                                         Cancel
                                     </button>
                                 </div>
@@ -874,7 +1095,8 @@
                         <div class="lg:col-span-8 overflow-x-auto border border-obsidian/10 rounded-2xl">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
+                                    <tr
+                                        class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
                                         <th class="py-3.5 px-4">P-id</th>
                                         <th class="py-3.5 px-4">Package & Tour-Type</th>
                                         <th class="py-3.5 px-4">Region</th>
@@ -891,8 +1113,10 @@
                 <!-- Sub-Tab 3: Reviews Moderation -->
                 <div id="admtab-reviews" class="hidden p-6 sm:p-8 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h4 class="font-serif text-2xl font-semibold text-obsidian">Customer Reviews Moderation (<span id="adm-rev-total" class="tabular-nums">0</span>)</h4>
-                        <span class="er-chip font-mono text-xs text-terracotta">Admin (A-id) — Manage — Review (Review-id)</span>
+                        <h4 class="font-serif text-2xl font-semibold text-obsidian">Customer Reviews Moderation (<span
+                                id="adm-rev-total" class="tabular-nums">0</span>)</h4>
+                        <span class="er-chip font-mono text-xs text-terracotta">Admin  — Manage — Review
+                            </span>
                     </div>
                     <div id="adm-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
@@ -900,17 +1124,18 @@
                 <!-- Sub-Tab 4: Customers & Bookings -->
                 <div id="admtab-bookings" class="hidden p-6 sm:p-8 space-y-6">
                     <div>
-                        <h4 class="font-serif text-2xl font-semibold text-obsidian mb-3">Registered Customers (<code class="text-terracotta text-base">C-id</code>)</h4>
+                        <h4 class="font-serif text-2xl font-semibold text-obsidian mb-3">Registered Customers </h4>
                         <div id="adm-customers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
                     </div>
                     <div class="overflow-x-auto border border-obsidian/10 rounded-2xl">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
+                                <tr
+                                    class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
                                     <th class="py-3.5 px-4">Ref</th>
-                                    <th class="py-3.5 px-4">Customer (C-id)</th>
-                                    <th class="py-3.5 px-4">Package (P-id)</th>
-                                    <th class="py-3.5 px-4">Route (D-id)</th>
+                                    <th class="py-3.5 px-4">Customer </th>
+                                    <th class="py-3.5 px-4">Package </th>
+                                    <th class="py-3.5 px-4">Route (</th>
                                     <th class="py-3.5 px-4">D-Date</th>
                                     <th class="py-3.5 px-4 text-right">Amount</th>
                                 </tr>
@@ -925,21 +1150,28 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4 bg-obsidian text-white rounded-2xl p-5 h-fit">
                             <h4 class="font-serif text-xl font-semibold text-gold mb-1">Add Region Corridor</h4>
-                            <p class="text-xs text-stone-300 mb-4">Creates a new <code class="text-gold">Region (D-id)</code> route.</p>
+                            <p class="text-xs text-stone-300 mb-4">Creates a new <code
+                                    class="text-gold">Region </code> route.</p>
                             <form id="adm-add-region-form" class="space-y-3">
-                                <input type="text" id="adm-reg-source" required placeholder="D-Source (e.g., Hubballi HBX)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
-                                <input type="text" id="adm-reg-dest" required placeholder="D-Destination (e.g., Coorg Hills)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
-                                <input type="text" id="adm-reg-season" placeholder="Season (e.g., Oct – Mar • 23°C)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
-                                <button type="submit" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-wider">
-                                    Add Region (Generate D-id)
+                                <input type="text" id="adm-reg-source" required
+                                    placeholder="D-Source (e.g., Hubballi HBX)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <input type="text" id="adm-reg-dest" required
+                                    placeholder="D-Destination (e.g., Coorg Hills)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <input type="text" id="adm-reg-season" placeholder="Season (e.g., Oct – Mar • 23°C)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
+                                <button type="submit"
+                                    class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-wider">
+                                    Add Region 
                                 </button>
                             </form>
                         </div>
                         <div class="lg:col-span-8 space-y-4">
-                            <h4 class="font-serif text-xl font-semibold text-obsidian">Active Region Routes (<code class="text-terracotta text-sm">D-id</code>)</h4>
+                            <h4 class="font-serif text-xl font-semibold text-obsidian">Active Region Routes </h4>
                             <div id="adm-regions-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-                            <h4 class="font-serif text-xl font-semibold text-obsidian pt-4">Concierge Emails (<code class="text-terracotta text-sm">E-id</code>)</h4>
+                            <h4 class="font-serif text-xl font-semibold text-obsidian pt-4">Concierge Emails </h4>
                             <div id="adm-emails-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                         </div>
                     </div>
@@ -952,14 +1184,17 @@
          SHORTLIST SLIDE-OVER DRAWER (Saved Packages)
          ========================================================================= -->
     <div id="shortlist-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-sm">
-        <aside id="shortlist-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-alabaster text-obsidian p-6 sm:p-7 flex flex-col justify-between shadow-2xl border-l border-obsidian/10 transform translate-x-full transition-transform duration-300">
+        <aside id="shortlist-drawer"
+            class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-alabaster text-obsidian p-6 sm:p-7 flex flex-col justify-between shadow-2xl border-l border-obsidian/10 transform translate-x-full transition-transform duration-300">
             <div class="overflow-y-auto pr-1 space-y-5">
                 <div class="flex items-center justify-between pb-4 border-b border-obsidian/10">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">Saved Curations</span>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-terracotta">Saved
+                            Curations</span>
                         <h3 class="font-serif text-3xl font-semibold text-obsidian">Journey Shortlist</h3>
                     </div>
-                    <button onclick="closeShortlistDrawer()" aria-label="Close Shortlist" class="w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors">
+                    <button onclick="closeShortlistDrawer()" aria-label="Close Shortlist"
+                        class="w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -968,7 +1203,8 @@
                 </div>
             </div>
             <div class="pt-4 border-t border-obsidian/10">
-                <button onclick="closeShortlistDrawer()" class="w-full py-3 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider">
+                <button onclick="closeShortlistDrawer()"
+                    class="w-full py-3 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider">
                     Continue Exploring
                 </button>
             </div>
@@ -979,16 +1215,20 @@
          UNIFIED SIGN IN / SIGN UP MODAL (Single Entry Point for Customer & Admin)
          Customer (C-id, C-name, C-email) | Admin (A-id, A-name, A-email)
          ========================================================================= -->
-    <div id="unified-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-        <div id="unified-auth-card" class="bg-alabaster text-obsidian rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
-            <button onclick="closeUnifiedAuthModal()" aria-label="Close Auth Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
+    <div id="unified-auth-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
+        <div id="unified-auth-card"
+            class="bg-alabaster text-obsidian rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
+            <button onclick="closeUnifiedAuthModal()" aria-label="Close Auth Modal"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
             <div class="mb-5 pr-8">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Unified Portal</span>
-                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer (C-id) • Admin (A-id)</span>
+                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer
+                         • Admin </span>
                 </div>
                 <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Sign In / Sign Up</h3>
                 <p class="text-xs text-stone-500 mt-0.5">One portal for Travelers & Preteem Administrators.</p>
@@ -996,12 +1236,17 @@
 
             <!-- Tabs -->
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-full bg-ivory border border-obsidian/10 mb-5">
-                <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="py-2 rounded-full bg-obsidian text-white text-xs uppercase tracking-wider font-bold transition-all">Sign In</button>
-                <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-full text-obsidian text-xs uppercase tracking-wider font-bold transition-all">New Customer</button>
+                <button type="button" id="tab-signin" onclick="switchAuthTab('signin')"
+                    class="py-2 rounded-full bg-obsidian text-white text-xs uppercase tracking-wider font-bold transition-all">Sign
+                    In</button>
+                <button type="button" id="tab-signup" onclick="switchAuthTab('signup')"
+                    class="py-2 rounded-full text-obsidian text-xs uppercase tracking-wider font-bold transition-all">New
+                    Customer</button>
             </div>
 
             <!-- Inline Auth Error Banner -->
-            <div id="unified-auth-error" class="hidden mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
+            <div id="unified-auth-error"
+                class="hidden mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
                 <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
                 <span id="unified-auth-error-text">Invalid credentials.</span>
             </div>
@@ -1009,27 +1254,37 @@
             <!-- UNIFIED SIGN IN FORM (Smart Role Detection: Admin vs Customer) -->
             <form id="signin-form" class="space-y-4">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email or Account ID (C-id / A-id) *</label>
-                    <input type="text" id="signin-login" required placeholder="aarav@preteemguest.in or ADM-01" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email or
+                        Account ID *</label>
+                    <input type="text" id="signin-login" required placeholder="aarav@preteemguest.in or ADM-01"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password *</label>
-                    <input type="password" id="signin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password
+                        *</label>
+                    <input type="password" id="signin-password" required placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors shadow-lg">
+                <button type="submit"
+                    class="w-full py-3.5 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors shadow-lg">
                     Sign In
                 </button>
 
                 <!-- Quick-Fill Demo Pills for Testing Both Roles -->
                 <div class="pt-3 border-t border-obsidian/10 space-y-2">
-                    <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-stone-400 block">Quick-Fill Demo Credentials</span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-stone-400 block">Quick-Fill Demo
+                        Credentials</span>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button type="button" onclick="fillUnifiedDemo('customer')" class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-terracotta">Customer Demo</span>
+                        <button type="button" onclick="fillUnifiedDemo('customer')"
+                            class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-terracotta">Customer
+                                Demo</span>
                             <span class="font-mono text-[11px]">CUST-1042 • Aarav</span>
                         </button>
-                        <button type="button" onclick="fillUnifiedDemo('admin')" class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
-                            <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">Admin Demo</span>
+                        <button type="button" onclick="fillUnifiedDemo('admin')"
+                            class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">Admin
+                                Demo</span>
                             <span class="font-mono text-[11px]">ADM-01 • Director</span>
                         </button>
                     </div>
@@ -1039,33 +1294,44 @@
             <!-- NEW CUSTOMER SIGN UP FORM (C-name, C-email, Login, Password -> Generates C-id) -->
             <form id="signup-form" class="hidden space-y-3.5">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Full Name (C-name) *</label>
-                    <input type="text" id="signup-cname" required placeholder="Priya Deshpande" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Full Name
+                        *</label>
+                    <input type="text" id="signup-cname" required placeholder="Priya Deshpande"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email (C-email / Cemail) *</label>
-                    <input type="email" id="signup-cemail" required placeholder="priya@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Email
+                         *</label>
+                    <input type="email" id="signup-cemail" required placeholder="priya@example.com"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Username (Login) *</label>
-                    <input type="text" id="signup-login" required placeholder="priya_travels" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Username
+                        (Login) *</label>
+                    <input type="text" id="signup-login" required placeholder="priya_travels"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password *</label>
-                    <input type="password" id="signup-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password
+                        *</label>
+                    <input type="password" id="signup-password" required placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors">
-                    Create Customer Account (Generate C-id)
+                <button type="submit"
+                    class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors">
+                    Create Customer Account 
                 </button>
             </form>
 
             <!-- Active Session Box inside Modal -->
-            <div id="active-session-box" class="hidden mt-5 pt-4 border-t border-obsidian/10 flex items-center justify-between gap-2">
+            <div id="active-session-box"
+                class="hidden mt-5 pt-4 border-t border-obsidian/10 flex items-center justify-between gap-2">
                 <div class="text-xs">
                     <span class="text-stone-500 block">Currently Signed In:</span>
                     <strong id="modal-active-identity" class="text-obsidian"></strong>
                 </div>
-                <button type="button" onclick="signOutUnified()" class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">
+                <button type="button" onclick="signOutUnified()"
+                    class="px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">
                     Sign Out
                 </button>
             </div>
@@ -1075,16 +1341,21 @@
     <!-- =========================================================================
          BOOK PACKAGE MODAL (Relationship: Customer C-id <-> Book <-> Package P-id)
          ========================================================================= -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-        <div class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
-            <button onclick="closeBookingModal()" aria-label="Close Booking Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
+    <div id="booking-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
+        <div
+            class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
+            <button onclick="closeBookingModal()" aria-label="Close Booking Modal"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
             <div class="mb-5 pr-8">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Confirm Reservation</span>
-                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer (C-id) — Book — Package (P-id)</span>
+                    <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Confirm
+                        Reservation</span>
+                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer
+                         — Book — Package </span>
                 </div>
                 <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Book Tour Package</h3>
             </div>
@@ -1092,7 +1363,8 @@
             <div class="bg-obsidian text-white p-4 rounded-2xl mb-5 space-y-1 border border-gold/25">
                 <div class="flex items-center justify-between gap-2">
                     <span id="book-modal-pkg" class="font-serif text-lg text-gold"></span>
-                    <span id="book-modal-amount" class="font-serif text-xl font-bold text-white tabular-nums shrink-0"></span>
+                    <span id="book-modal-amount"
+                        class="font-serif text-xl font-bold text-white tabular-nums shrink-0"></span>
                 </div>
                 <p id="book-modal-region" class="text-xs text-stone-300"></p>
             </div>
@@ -1102,23 +1374,34 @@
                 <input type="hidden" id="book-custom-amount" value="">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer ID (C-id)</label>
-                        <input type="text" id="book-cid" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-xs font-mono font-bold text-terracotta">
+                        <label
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
+                            ID </label>
+                        <input type="text" id="book-cid" readonly
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-stone-200 text-xs font-mono font-bold text-terracotta">
                     </div>
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Departure Date (D-Date) *</label>
-                        <input type="date" id="book-ddate" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs tabular-nums">
+                        <label
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Departure
+                            Date  *</label>
+                        <input type="date" id="book-ddate" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs tabular-nums">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer Name (C-name) *</label>
-                    <input type="text" id="book-cname" required placeholder="Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
+                        Name  *</label>
+                    <input type="text" id="book-cname" required placeholder="Aarav Sharma"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer Email (C-email) *</label>
-                    <input type="email" id="book-cemail" required placeholder="aarav@preteemguest.in" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
+                        Email  *</label>
+                    <input type="email" id="book-cemail" required placeholder="aarav@preteemguest.in"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-colors">
+                <button type="submit"
+                    class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-colors">
                     Confirm Package Booking
                 </button>
             </form>
@@ -1126,8 +1409,10 @@
     </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full bg-obsidian text-white p-4 rounded-2xl shadow-editorial-lg border border-gold/40 flex items-start gap-3.5">
-        <div class="w-9 h-9 rounded-full bg-terracotta/20 text-gold flex items-center justify-center shrink-0 mt-0.5 font-serif font-bold text-sm">
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full bg-obsidian text-white p-4 rounded-2xl shadow-editorial-lg border border-gold/40 flex items-start gap-3.5">
+        <div
+            class="w-9 h-9 rounded-full bg-terracotta/20 text-gold flex items-center justify-center shrink-0 mt-0.5 font-serif font-bold text-sm">
             PT
         </div>
         <div class="flex-1">
@@ -1383,7 +1668,7 @@
             try {
                 const saved = localStorage.getItem(UNIFIED_STORAGE_KEY);
                 if (saved) return JSON.parse(saved);
-            } catch (_) {}
+            } catch (_) { }
             localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(defaultStore));
             return JSON.parse(JSON.stringify(defaultStore));
         }
@@ -1707,8 +1992,8 @@
 
             let matchedCustomer = store.customers.find(
                 c => c.cId.toLowerCase() === identifier.toLowerCase() ||
-                     c.cEmail.toLowerCase() === identifier.toLowerCase() ||
-                     (c.login && c.login.toLowerCase() === identifier.toLowerCase())
+                    c.cEmail.toLowerCase() === identifier.toLowerCase() ||
+                    (c.login && c.login.toLowerCase() === identifier.toLowerCase())
             );
 
             if (matchedCustomer) {
@@ -2658,4 +2943,5 @@
         }
     </script>
 </body>
+
 </html>
