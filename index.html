@@ -410,7 +410,7 @@
                                     
                             </div>
                             <p id="banner-route-text" class="font-serif text-xl text-white mt-0.5">Hubballi (HBX) →
-                                Munnar & Alleppey, Kerala</p>
+                                Maharashtra</p>
                         </div>
                     </div>
                 </div>
@@ -612,7 +612,7 @@
         </section>
 
         <!-- ==================== 6. REVIEWS SECTION (Review-id, Rating, Comment, C-id -> For -> Package P-id) ==================== -->
-        <section id="reviews" class="py-20 sm:py-28 bg-forest text-white relative overflow-hidden">
+        <section id="reviews" class="py-20 sm:py-28 bg-alabaster text-obsidian relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                     <!-- Left: Write a Review Form -->
@@ -675,7 +675,7 @@
                     <div class="lg:col-span-7 space-y-6">
                         <div class="flex flex-wrap items-end justify-between gap-4">
                             <div>
-                                <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">Verified
+                                <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">Verified
                                     Chronicles</span>
                                 <h3 class="font-serif text-3xl sm:text-5xl font-medium mt-1">Road Trip Reviews</h3>
                             </div>
@@ -1182,8 +1182,15 @@
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password
                         *</label>
-                    <input type="password" id="signin-password" required placeholder="••••••••"
-                        class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <div class="relative">
+                        <input type="password" id="signin-password" required placeholder="••••••••"
+                            class="w-full px-4 py-3 pr-12 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                        <button type="button" onclick="togglePasswordVisibility('signin-password', this)"
+                            aria-label="Show password" aria-pressed="false"
+                            class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-stone-500 hover:text-terracotta transition-colors">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
                 <button type="submit"
                     class="w-full py-3.5 rounded-full bg-obsidian hover:bg-terracotta text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors shadow-lg">
@@ -1234,8 +1241,15 @@
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Password
                         *</label>
-                    <input type="password" id="signup-password" required placeholder="••••••••"
-                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                    <div class="relative">
+                        <input type="password" id="signup-password" required placeholder="••••••••"
+                            class="w-full px-4 py-2.5 pr-12 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
+                        <button type="button" onclick="togglePasswordVisibility('signup-password', this)"
+                            aria-label="Show password" aria-pressed="false"
+                            class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-stone-500 hover:text-terracotta transition-colors">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
                 <button type="submit"
                     class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] transition-colors">
@@ -1447,7 +1461,7 @@
             PT
         </div>
         <div class="flex-1">
-            <h4 class="font-serif text-base italic text-gold">Preteem Concierge</h4>
+            <h4 class="font-serif text-base italic text-gold">Preetam Concierge</h4>
             <p id="toast-message" class="text-xs text-stone-200 mt-0.5 leading-relaxed"></p>
         </div>
         <button onclick="hideToast()" aria-label="Dismiss Notification" class="text-stone-400 hover:text-white">
@@ -1488,46 +1502,46 @@
                 {
                     dId: 'REG-201',
                     dSource: 'Hubballi (HBX)',
-                    dDestination: 'Munnar & Alleppey, Kerala',
+                    dDestination: 'Maharashtra',
                     dDate: '2026-12-26',
                     cId: 'CUST-1001',
                     season: 'Sep – Mar • 25°C',
                     bentoSpan: 'lg:col-span-7 md:col-span-2',
-                    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85',
-                    description: 'Road travel through Munnar and Alleppey with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/1280px-Mumbai_03-2016_30_Gateway_of_India.jpg',
+                    description: 'Road travel from Hubballi to Maharashtra with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-202',
-                    dSource: 'Bengaluru (BLR)',
-                    dDestination: 'Udaipur & Jaipur, Rajasthan',
+                    dSource: 'Hubballi (HBX)',
+                    dDestination: 'Mysore',
                     dDate: '2027-01-14',
                     cId: 'CUST-1002',
                     season: 'Oct – Mar • 24°C',
                     bentoSpan: 'lg:col-span-5 md:col-span-1',
-                    image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=85',
-                    description: 'Road travel across Udaipur and Jaipur with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/1280px-Mysore_Palace_Morning.jpg',
+                    description: 'Road travel from Hubballi to Mysore with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-203',
-                    dSource: 'New Delhi (DEL)',
-                    dDestination: 'Leh & Pangong, Ladakh',
+                    dSource: 'Hubballi (HBX)',
+                    dDestination: 'Udupi',
                     dDate: '2027-05-18',
                     cId: 'CUST-1003',
                     season: 'May – Sep • 16°C',
                     bentoSpan: 'lg:col-span-4 md:col-span-1',
-                    image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=85',
-                    description: 'Road travel across Khardung La, Nubra, and Pangong with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Udupi_Sri_Krishna_Matha_Temple.jpg/1280px-Udupi_Sri_Krishna_Matha_Temple.jpg',
+                    description: 'Road travel from Hubballi to Udupi with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-204',
-                    dSource: 'Mumbai (BOM)',
-                    dDestination: 'Maldives Overwater Atolls',
+                    dSource: 'Hubballi (HBX)',
+                    dDestination: 'Kerala',
                     dDate: '2027-02-08',
                     cId: 'CUST-1042',
                     season: 'Nov – Apr • 29°C',
                     bentoSpan: 'lg:col-span-4 md:col-span-1',
-                    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85',
-                    description: 'Private overwater pool villas, seaplane transfers, and sunset dolphin lagoon cruises.'
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kerala_backwaters%2C_Houseboat%2C_India.jpg/1280px-Kerala_backwaters%2C_Houseboat%2C_India.jpg',
+                    description: 'Road travel from Hubballi to Kerala with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-205',
@@ -1608,7 +1622,7 @@
                     tourType: 'Backwater Wellness',
                     amount: 38500,
                     dId: 'REG-201',
-                    route: 'Hubballi (HBX) → Munnar & Alleppey, Kerala',
+                    route: 'Hubballi (HBX) → Maharashtra',
                     dDate: '2026-12-26'
                 },
                 {
@@ -1620,7 +1634,7 @@
                     tourType: 'Royal Heritage',
                     amount: 54000,
                     dId: 'REG-202',
-                    route: 'Bengaluru (BLR) → Udaipur & Jaipur, Rajasthan',
+                    route: 'Hubballi (HBX) → Mysore',
                     dDate: '2027-01-14'
                 }
             ],
@@ -1631,7 +1645,7 @@
                     cId: 'CUST-1001',
                     cName: 'Siddharth & Neha Deshmukh',
                     rating: 5,
-                    comment: 'Preteem arranged our Hubballi-to-Kerala road trip, Munnar tea estate stay, and private Alleppey houseboat effortlessly.',
+                    comment: 'Preetam arranged our Hubballi-to-Maharashtra road trip with a comfortable vehicle and smooth driver support.',
                     verifiedByAdmin: true,
                     verifiedAdminId: 'ADM-01'
                 },
@@ -1641,7 +1655,7 @@
                     cId: 'CUST-1002',
                     cName: 'Dr. Rajesh Kulkarni',
                     rating: 5,
-                    comment: 'Every palace hotel in Udaipur and Jaipur had extraordinary character and punctual chauffeured transfers.',
+                    comment: 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
                     verifiedByAdmin: true,
                     verifiedAdminId: 'ADM-01'
                 },
@@ -1651,7 +1665,7 @@
                     cId: 'CUST-1042',
                     cName: 'Aarav Sharma',
                     rating: 5,
-                    comment: 'The Ladakh road trip was well planned, with a comfortable 4x4, careful driver, and smooth arrangements at every stop.',
+                    comment: 'The Hubballi-to-Udupi road trip was well planned with a comfortable vehicle and smooth arrangements.',
                     verifiedByAdmin: false,
                     verifiedAdminId: null
                 }
@@ -1675,7 +1689,7 @@
             activeView: 'storefront' // 'storefront' | 'admin'
         };
 
-        const ROAD_TRIP_REGION_IDS = ['REG-201', 'REG-202', 'REG-203'];
+        const ROAD_TRIP_REGION_IDS = ['REG-201', 'REG-202', 'REG-203', 'REG-204'];
         const ROAD_TRIP_PACKAGE_IDS = ['PKG-501', 'PKG-502', 'PKG-503'];
 
         let store = loadStore();
@@ -1683,7 +1697,7 @@
         let activeRegion = {
             dId: 'REG-201',
             dSource: 'Hubballi (HBX)',
-            dDestination: 'Munnar & Alleppey, Kerala',
+            dDestination: 'Maharashtra',
             dDate: ''
         };
         let activeTourTypeFilter = 'all';
@@ -1724,19 +1738,40 @@
                         }
                     };
                     const reviewUpdates = {
-                        'REV-801': 'Preetam arranged our Hubballi-to-Kerala road trip with a comfortable car and smooth driver support.',
-                        'REV-802': 'The Rajasthan road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
-                        'REV-803': 'The Ladakh road trip was well planned, with a comfortable 4x4, careful driver, and smooth arrangements at every stop.'
+                        'REV-801': 'Preetam arranged our Hubballi-to-Maharashtra road trip with a comfortable car and smooth driver support.',
+                        'REV-802': 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
+                        'REV-803': 'The Hubballi-to-Udupi road trip was well planned with a comfortable vehicle and smooth arrangements.'
                     };
                     const regionUpdates = {
-                        'REG-201': 'Road travel through Munnar and Alleppey with a suitable vehicle. Accommodation is arranged separately by the customer.',
-                        'REG-202': 'Road travel across Udaipur and Jaipur with a suitable vehicle. Accommodation is arranged separately by the customer.',
-                        'REG-203': 'Road travel across Khardung La, Nubra, and Pangong with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        'REG-201': {
+                            dSource: 'Hubballi (HBX)',
+                            dDestination: 'Maharashtra',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/1280px-Mumbai_03-2016_30_Gateway_of_India.jpg',
+                            description: 'Road travel from Hubballi to Maharashtra with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        },
+                        'REG-202': {
+                            dSource: 'Hubballi (HBX)',
+                            dDestination: 'Mysore',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/1280px-Mysore_Palace_Morning.jpg',
+                            description: 'Road travel from Hubballi to Mysore with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        },
+                        'REG-203': {
+                            dSource: 'Hubballi (HBX)',
+                            dDestination: 'Udupi',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Udupi_Sri_Krishna_Matha_Temple.jpg/1280px-Udupi_Sri_Krishna_Matha_Temple.jpg',
+                            description: 'Road travel from Hubballi to Udupi with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        },
+                        'REG-204': {
+                            dSource: 'Hubballi (HBX)',
+                            dDestination: 'Kerala',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kerala_backwaters%2C_Houseboat%2C_India.jpg/1280px-Kerala_backwaters%2C_Houseboat%2C_India.jpg',
+                            description: 'Road travel from Hubballi to Kerala with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        }
                     };
 
                     parsed.regions = (parsed.regions || []).map(region => ({
                         ...region,
-                        description: regionUpdates[region.dId] || region.description
+                        ...(regionUpdates[region.dId] || {})
                     }));
                     parsed.packages = (parsed.packages || []).map(pkg => ({
                         ...pkg,
@@ -1748,7 +1783,10 @@
                     }));
                     parsed.bookings = (parsed.bookings || []).map(booking => ({
                         ...booking,
-                        pkgTitle: packageUpdates[booking.pId]?.title || booking.pkgTitle
+                        pkgTitle: packageUpdates[booking.pId]?.title || booking.pkgTitle,
+                        route: regionUpdates[booking.dId]
+                            ? `Hubballi (HBX) → ${regionUpdates[booking.dId].dDestination}`
+                            : booking.route
                     }));
                     localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(parsed));
                     return parsed;
@@ -2034,6 +2072,16 @@
             }
         }
 
+        function togglePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+            button.setAttribute('aria-pressed', String(showPassword));
+            button.innerHTML = `<i data-lucide="${showPassword ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+            lucide.createIcons();
+        }
+
         // SMART ROLE DETECTION ON UNIFIED SIGN IN
         document.getElementById('signin-form').addEventListener('submit', (e) => {
             e.preventDefault();
@@ -2098,7 +2146,7 @@
                     : identifier.replace(/\b\w/g, l => l.toUpperCase());
                 matchedCustomer = {
                     cId: `CUST-${Math.floor(1050 + Math.random() * 8900)}`,
-                    cName: derivedName || 'Preteem Traveler',
+                    cName: derivedName || 'Preetam Traveler',
                     cEmail: identifier.includes('@') ? identifier : `${identifier.toLowerCase()}@preteemguest.in`,
                     login: identifier,
                     password
@@ -2208,7 +2256,7 @@
                 const imgUrl = reg.image || 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85';
                 return `
                     <article onclick="selectRegionCard('${reg.dId}')" class="${spanClass} cursor-pointer relative rounded-3xl overflow-hidden group shadow-editorial hover:shadow-editorial-lg transition-all duration-500 border-2 ${isSelected ? 'border-terracotta ring-4 ring-terracotta/20' : 'border-obsidian/10'} bg-obsidian">
-                        <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/101512/C8965A?text=Preteem+Region';" alt="${reg.dDestination}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85">
+                        <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/101512/C8965A?text=Preetam+Region';" alt="${reg.dDestination}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/35 to-transparent"></div>
 
                         <div class="absolute top-4 right-4 flex items-center justify-between gap-2">
@@ -2242,7 +2290,7 @@
                 return `
                     <article class="bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-500 flex flex-col group">
                         <div class="relative h-60 overflow-hidden">
-                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/17201A/C8965A?text=Preteem+Vehicle';" alt="${pkg.title} road-trip vehicle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/17201A/C8965A?text=Preetam+Vehicle';" alt="${pkg.title} road-trip vehicle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
                             <div class="absolute top-4 right-4 flex items-center gap-2">
                                 <span class="px-3 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">
@@ -2579,7 +2627,7 @@
                 reviewId: `REV-${Math.floor(804 + Math.random() * 190)}`,
                 pId,
                 cId: state.role === 'customer' && state.customer ? state.customer.cId : 'CUST-GUEST',
-                cName: state.role === 'customer' && state.customer ? state.customer.cName : 'Verified Preteem Guest',
+                cName: state.role === 'customer' && state.customer ? state.customer.cName : 'Verified Preetam Guest',
                 rating,
                 comment,
                 verifiedByAdmin: false,
@@ -2928,7 +2976,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Preteem_Bookings_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `Preetam_Bookings_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast(`Exported ${store.bookings.length} booking records to CSV.`);
