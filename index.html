@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preetam Tours & Travels | Bespoke Domestic & International Journeys</title>
+    <title>Preetam Tours & Travels | Road Trips with Reliable Cars</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
@@ -166,12 +166,12 @@
                 <a href="#region-section" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Region</a>
                 <a href="#packages" onclick="ensureStorefrontView()"
-                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Packages</a>
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Vehicles</a>
                 <a href="#estimator" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Tailor
                     Trip</a>
                 <a href="#my-bookings" onclick="ensureStorefrontView()"
-                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Bookings</a>
+                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Vehicle Requests</a>
                 <a href="#reviews" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Reviews</a>
                 <a href="#email-section" onclick="ensureStorefrontView()"
@@ -212,7 +212,7 @@
 
                 <!-- Booked Packages Counter -->
                 <a id="nav-bookings-pill" href="#my-bookings" onclick="ensureStorefrontView()"
-                    aria-label="Customer Bookings"
+                    aria-label="Vehicle Requests"
                     class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i data-lucide="briefcase" class="w-4 h-4"></i>
                     <span id="bookings-badge"
@@ -236,7 +236,7 @@
             <div class="overflow-y-auto pr-1">
                 <div class="flex items-center justify-between pb-6 border-b border-white/10">
                     <div>
-                        <span class="font-serif text-2xl italic text-gold block leading-none">Preteem</span>
+                        <span class="font-serif text-2xl italic text-gold block leading-none">Preetam</span>
                         <span class="text-[9px] uppercase tracking-[0.26em] text-stone-400">Tours & Travels</span>
                     </div>
                     <button id="close-drawer-btn" aria-label="Close Menu"
@@ -250,16 +250,16 @@
                         Region & Route</a>
                     <a href="#packages" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">02.
-                        Tour Packages</a>
+                        Vehicle Options</a>
                     <a href="#estimator" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">03.
                         Tailor Your Journey</a>
                     <a href="#my-bookings" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04.
-                        Customer Bookings</a>
+                        Vehicle Requests</a>
                     <a href="#reviews" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05.
-                        Package Reviews</a>
+                        Road Trip Reviews</a>
                     <a href="#email-section" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">06.
                         Send Email</a>
@@ -290,13 +290,16 @@
         <!-- ==================== 2. FULL-BLEED EDITORIAL HERO & REGION ROUTE SELECTOR ==================== -->
         <section id="home"
             class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
-            <!-- Ken Burns Animated Background Photography -->
+            <!-- Google Maps location background -->
             <div class="absolute inset-0 z-0 overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=2200&q=85"
-                    onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/101512/C8965A?text=Preteem+Tours+%26+Travels';"
-                    alt="Serene turquoise coastal sanctuary at golden hour"
-                    class="w-full h-full object-cover object-center animate-ken-burns opacity-75">
-                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/55 to-obsidian"></div>
+                <iframe
+                    src="https://www.google.com/maps?q=Hubballi%2C%20Karnataka&z=12&output=embed"
+                    title="Map showing Hubballi, Karnataka"
+                    loading="eager"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-full border-0 pointer-events-none opacity-70"
+                    aria-hidden="true"></iframe>
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/65 to-obsidian"></div>
             </div>
 
             <!-- Editorial Centerpiece -->
@@ -309,108 +312,48 @@
 
                 <h1
                     class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
-                    Curated Regions, Bespoke <span class="italic font-normal text-gold">Packages</span> & Seamless
-                    Journeys
+                    Curated Road Trips, Reliable <span class="italic font-normal text-gold">Vehicles</span> & Comfortable
+                    Car Travel
                 </h1>
 
                 <p
                     class="text-sm sm:text-lg text-stone-200/90 max-w-2xl mx-auto mb-9 font-normal leading-relaxed animate-fade-up">
-                    Choose your departure source, destination, and travel date to unlock tailored packages.
+                    We arrange road trips with the right car for your group. Call, message, or book your journey with us.
                 </p>
 
-                <!-- Floating 5-Column Glassmorphic Region Bar (Region Entity: D-id, D-Source, D-Destination, D-Date, C-id) -->
+                <!-- Quick contact and booking actions -->
                 <div
-                    class="max-w-6xl mx-auto bg-obsidian/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-editorial-lg border border-white/15 ring-1 ring-inset ring-white/10 text-left animate-fade-up">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-gold">Choose Region &
-                                Route</span>
-                        </div>
-                    </div>
-
-                    <form id="region-search-form"
-                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch">
-                        <!-- D-Source -->
-                        <div
-                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-source"
-                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="map-pin"
-                                        class="w-3.5 h-3.5"></i> Departure</span>
-                            </label>
-                            <select id="d-source"
-                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
-                                <option value="Hubballi (HBX)" selected>Hubballi</option>
-                                <option value="Bengaluru (BLR)">Bengaluru</option>
-                                <option value="Mumbai (BOM)">Mumbai</option>
-                                <option value="New Delhi (DEL)">New Delhi</option>
-                                <option value="Goa (GOI)">Goa</option>
-                            </select>
-                        </div>
-
-                        <!-- D-Destination -->
-                        <div
-                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-destination"
-                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="compass"
-                                        class="w-3.5 h-3.5"></i> Destination</span>
-                            </label>
-                            <select id="d-destination"
-                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [&>option]:text-obsidian">
-                                <option value="Munnar & Alleppey, Kerala">Munnar & Alleppey, Kerala</option>
-                                <option value="Udaipur & Jaipur, Rajasthan">Udaipur & Jaipur, Rajasthan</option>
-                                <option value="Leh & Pangong, Ladakh">Leh & Pangong, Ladakh</option>
-                                <option value="Maldives Overwater Atolls">Maldives Overwater Atolls</option>
-                                <option value="Swiss Alps & Lucerne">Swiss Alps & Lucerne</option>
-                                <option value="Bali Ubud & Uluwatu">Bali Ubud & Uluwatu</option>
-                            </select>
-                        </div>
-
-                        <!-- D-Date -->
-                        <div
-                            class="bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <label for="d-date"
-                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="calendar"
-                                        class="w-3.5 h-3.5"></i> Travel Date</span>
-                            </label>
-                            <input type="date" id="d-date" required
-                                class="w-full bg-transparent text-white font-medium text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 rounded cursor-pointer [color-scheme:dark] tabular-nums">
-                        </div>
-
-                        <!-- Customer C-id Display -->
-                        <div onclick="openUnifiedAuthModal('signin')"
-                            class="cursor-pointer bg-white/5 hover:bg-white/10 px-4 py-3 rounded-2xl border border-white/10 transition-colors flex flex-col justify-center">
-                            <div
-                                class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1">
-                                <span class="flex items-center gap-1.5"><i data-lucide="user-check"
-                                        class="w-3.5 h-3.5"></i> Account</span>
-                            </div>
-                            <p id="region-customer-display" class="text-white font-medium text-sm truncate">Guest (Click
-                                to Sign In)</p>
-                        </div>
-
-                        <!-- Submit Choose Region CTA -->
-                        <button type="submit"
+                    class="max-w-4xl mx-auto bg-obsidian/85 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-editorial-lg border border-white/15 ring-1 ring-inset ring-white/10 animate-fade-up">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a href="tel:+919845072190"
                             class="w-full min-h-[58px] bg-terracotta hover:bg-terracotta-dark text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl shadow-lg shadow-terracotta/30 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-                            <span>Choose Region</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>Call Now</span>
+                        </a>
+                        <a href="https://wa.me/919845072190" target="_blank" rel="noopener noreferrer"
+                            class="w-full min-h-[58px] bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl shadow-lg flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <button type="button" onclick="openTripRequestModal()"
+                            class="w-full min-h-[58px] bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs uppercase tracking-[0.15em] rounded-2xl flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            <span>Book Now</span>
                         </button>
-                    </form>
+                    </div>
                 </div>
             </div>
 
             <!-- Bottom Editorial Scroll Indicator -->
             <div
                 class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400 border-t border-white/10">
-                <span class="uppercase tracking-[0.2em]">Customer • Region • Package • Review • Admin • Email</span>
+                <span class="uppercase tracking-[0.2em]">Customer • Road Route • Vehicle • Review • Admin • Email</span>
                 <a href="#region-section"
                     class="hidden sm:inline-flex items-center gap-2 text-gold hover:text-white transition-colors uppercase tracking-[0.2em]">
                     <span>Explore Regions</span>
                     <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
                 </a>
-                <span class="uppercase tracking-[0.2em]">Preteem Concierge 24/7</span>
+                <span class="uppercase tracking-[0.2em]">Preetam Concierge 24/7</span>
             </div>
         </section>
 
@@ -420,8 +363,8 @@
                 <div class="flex items-center gap-8 px-4 text-xs uppercase tracking-[0.26em] font-medium">
                     <span>Customer Portal</span> <span class="text-terracotta">✦</span>
                     <span>Region & Route Selection</span> <span class="text-terracotta">✦</span>
-                    <span>Curated Tour Packages </span> <span class="text-terracotta">✦</span>
-                    <span>Verified Package Reviews </span> <span class="text-terracotta">✦</span>
+                    <span>Road Trip Vehicles </span> <span class="text-terracotta">✦</span>
+                    <span>Verified Road Trip Reviews </span> <span class="text-terracotta">✦</span>
                     <span>Admin Management </span> <span class="text-terracotta">✦</span>
                     <span>Direct Email Concierge </span> <span class="text-terracotta">✦</span>
                 </div>
@@ -429,8 +372,8 @@
                     aria-hidden="true">
                     <span>Customer Portal </span> <span class="text-terracotta">✦</span>
                     <span>Region & Route Selection </span> <span class="text-terracotta">✦</span>
-                    <span>Curated Tour Packages </span> <span class="text-terracotta">✦</span>
-                    <span>Verified Package Reviews </span> <span class="text-terracotta">✦</span>
+                    <span>Road Trip Vehicles </span> <span class="text-terracotta">✦</span>
+                    <span>Verified Road Trip Reviews </span> <span class="text-terracotta">✦</span>
                     <span>Admin Management </span> <span class="text-terracotta">✦</span>
                     <span>Direct Email Concierge </span> <span class="text-terracotta">✦</span>
                 </div>
@@ -447,13 +390,13 @@
                                 Route Atlas</span>
                         </div>
                         <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3 leading-tight">
-                            Choose Your <span class="italic font-normal text-terracotta">Region</span>
+                            Choose Your <span class="italic font-normal text-terracotta">Road Route</span>
                         </h2>
                         <p class="text-stone-600 mt-2 max-w-2xl text-sm sm:text-base">
-                            Select any curated region route below to assign,<code
+                            Select a road route below to choose your <code
                                 class="text-terracotta font-semibold">Source</code>, and <code
                                 class="text-terracotta font-semibold">Destination</code> to your session and filter
-                            matching Packages.
+                            vehicle travel options. Accommodation is not included.
                         </p>
                     </div>
 
@@ -486,16 +429,15 @@
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">02. Curated
-                                Packages</span>
+                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">02. Road Trip
+                                Vehicle Options</span>
                         </div>
                         <h2 class="font-serif text-4xl sm:text-5xl font-medium text-obsidian mt-3">
-                            Signature Tour <span class="italic font-normal text-terracotta">Packages</span>
+                            Vehicle <span class="italic font-normal text-terracotta">Travel Options</span>
                         </h2>
                         <p class="text-stone-600 mt-2 max-w-xl text-sm sm:text-base">
-                            Filter by <code class="text-terracotta font-semibold">Tour-Type</code>, save to your
-                            shortlist, or click <strong>Book Package</strong> to create a <code
-                                class="text-terracotta font-semibold">Customer ↔ Package</code> reservation.
+                            Choose a road-trip route and car. Charges cover vehicle travel only; hotels, villas,
+                            rooms, meals, and other trip expenses are not included.
                         </p>
                     </div>
 
@@ -503,22 +445,15 @@
                     <div id="tour-type-filters" class="flex flex-wrap gap-2">
                         <button data-tour-type="all"
                             class="tour-filter-btn active px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-obsidian text-white shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">All
-                            Tour-Types</button>
-                        <button data-tour-type="Backwater Wellness"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Backwater
-                            Wellness</button>
-                        <button data-tour-type="Royal Heritage"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Royal
-                            Heritage</button>
-                        <button data-tour-type="Alpine Expedition"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Alpine
-                            Expedition</button>
-                        <button data-tour-type="Coastal Retreat"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Coastal
-                            Retreat</button>
-                        <button data-tour-type="International Luxe"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">International
-                            Luxe</button>
+                            Vehicles</button>
+                        <button data-tour-type="Family MPV"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Innova
+                            Crysta</button>
+                        <button data-tour-type="SUV"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">SUV</button>
+                        <button data-tour-type="Group Vehicle"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Tempo
+                            Traveller</button>
                     </div>
                 </div>
 
@@ -540,22 +475,21 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6">
                         <div>
-                            <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">03. Bespoke Cost
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">03. Vehicle Fare
                                 Estimator</span>
                             <h2 class="font-serif text-4xl sm:text-5xl font-medium text-white mt-2 leading-tight">
-                                Tailor Your <span class="italic font-normal text-gold">Journey</span>
+                                Estimate Your <span class="italic font-normal text-gold">Car Fare</span>
                             </h2>
                             <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-xl">
-                                Dial in your preferred <code class="text-gold">Tour-Type</code>, trip duration, and
-                                comfort tier to calculate an instant per-guest package estimate (<code
-                                    class="text-gold">Amount</code>).
+                                Choose your road trip, duration, and car type to estimate the vehicle travel charge.
+                                Accommodation and meals are excluded.
                             </p>
                         </div>
 
                         <!-- Vibe / Tour-Type Selector -->
                         <div>
                             <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">1.
-                                Select Journey Vibe (Tour-Type)</label>
+                                Select Road Trip</label>
                             <div id="est-vibe-pills" class="flex flex-wrap gap-2">
                                 <button type="button" data-vibe="Backwater Wellness" data-base="6500"
                                     class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-md transition-all">Backwater
@@ -566,12 +500,6 @@
                                 <button type="button" data-vibe="Alpine Expedition" data-base="7800"
                                     class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Alpine
                                     Expedition</button>
-                                <button type="button" data-vibe="Coastal Retreat" data-base="18500"
-                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">Coastal
-                                    Retreat</button>
-                                <button type="button" data-vibe="International Luxe" data-base="21000"
-                                    class="est-vibe-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-stone-200 hover:bg-white/20 transition-all">International
-                                    Luxe</button>
                             </div>
                         </div>
 
@@ -592,25 +520,25 @@
                         <!-- Comfort Tier Selector -->
                         <div>
                             <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-gold mb-2.5">3.
-                                Hospitality Tier</label>
+                                Car Type</label>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <button type="button" data-tier="Signature Boutique" data-mult="1.0"
+                                <button type="button" data-tier="Sedan" data-mult="1.0"
                                     onclick="selectEstTier(this)"
                                     class="est-tier-btn p-3.5 rounded-2xl bg-white/15 border border-gold text-left transition-all">
-                                    <span class="block text-xs font-bold text-white">Signature Boutique</span>
-                                    <span class="text-[11px] text-stone-300">Handpicked 4★–5★ stays</span>
+                                    <span class="block text-xs font-bold text-white">Sedan</span>
+                                    <span class="text-[11px] text-stone-300">Comfortable car for small groups</span>
                                 </button>
-                                <button type="button" data-tier="Royal Luxury" data-mult="1.45"
+                                <button type="button" data-tier="SUV" data-mult="1.45"
                                     onclick="selectEstTier(this)"
                                     class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
-                                    <span class="block text-xs font-bold text-white">Royal Luxury</span>
-                                    <span class="text-[11px] text-stone-300">Palaces, suites & private SUV</span>
+                                    <span class="block text-xs font-bold text-white">SUV</span>
+                                    <span class="text-[11px] text-stone-300">Extra space for families</span>
                                 </button>
-                                <button type="button" data-tier="Private Elite" data-mult="1.95"
+                                <button type="button" data-tier="Tempo Traveller" data-mult="1.95"
                                     onclick="selectEstTier(this)"
                                     class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
-                                    <span class="block text-xs font-bold text-white">Private Elite</span>
-                                    <span class="text-[11px] text-stone-300">VIP concierge & priority transfers</span>
+                                    <span class="block text-xs font-bold text-white">Tempo Traveller</span>
+                                    <span class="text-[11px] text-stone-300">For larger groups</span>
                                 </button>
                             </div>
                         </div>
@@ -623,7 +551,7 @@
                             <div class="flex items-center justify-between border-b border-white/10 pb-4">
                                 <div>
                                     <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Estimated
-                                        Package Amount</span>
+                                        Vehicle Fare</span>
                                     <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Backwater
                                         Wellness • 6 Days</h3>
                                 </div>
@@ -633,23 +561,23 @@
                                 <p id="est-total-amount"
                                     class="font-serif text-4xl sm:text-5xl font-bold text-gold tabular-nums">₹39,000</p>
                                 <p id="est-per-day-note" class="text-xs text-stone-300 mt-1 tabular-nums">Approx. ₹6,500
-                                    / day per guest • Includes curated stay & transfers</p>
+                                    / day • Vehicle and driver travel charge only</p>
                             </div>
 
                             <ul class="space-y-2 text-xs text-stone-200 border-t border-white/10 pt-4">
                                 <li class="flex items-center gap-2"><i data-lucide="check"
-                                        class="w-4 h-4 text-gold shrink-0"></i> Linked Region Route </li>
+                                        class="w-4 h-4 text-gold shrink-0"></i> Selected Road Route</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check"
-                                        class="w-4 h-4 text-gold shrink-0"></i> Dedicated Preteem Travel Coordinator
+                                        class="w-4 h-4 text-gold shrink-0"></i> Vehicle and driver arranged for the route
                                 </li>
                                 <li class="flex items-center gap-2"><i data-lucide="check"
-                                        class="w-4 h-4 text-gold shrink-0"></i> Verified Partner Properties & 24/7
-                                    Support</li>
+                                        class="w-4 h-4 text-gold shrink-0"></i> Accommodation and meals are not included
+                                </li>
                             </ul>
 
                             <button type="button" onclick="bookEstimatedPackage()"
                                 class="w-full py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-gold-glow transition-all flex items-center justify-center gap-2">
-                                <span>Book This Custom Estimate</span>
+                                <span>Request This Vehicle Fare</span>
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -665,10 +593,10 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">04. Customer ↔
-                                Package Ledger</span>
+                                Vehicle Request Ledger</span>
                         </div>
                         <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian mt-2">
-                            My Confirmed <span class="italic font-normal text-terracotta">Bookings</span>
+                            My Vehicle <span class="italic font-normal text-terracotta">Requests</span>
                         </h2>
                     </div>
                     <button onclick="openUnifiedAuthModal('signin')"
@@ -691,7 +619,7 @@
                     <div
                         class="lg:col-span-5 bg-obsidian/85 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-editorial-lg ring-1 ring-inset ring-white/10">
                         <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span class="text-gold font-bold text-xs uppercase tracking-[0.24em]">05. Submit Package
+                            <span class="text-gold font-bold text-xs uppercase tracking-[0.24em]">05. Submit Road Trip
                                 Review</span>
                         </div>
                         <h3 class="font-serif text-3xl font-medium text-white mb-2">Share Your Journey</h3>
@@ -701,7 +629,7 @@
                             <div>
                                 <label for="review-package-select"
                                     class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Select
-                                    Package *</label>
+                                    Road Trip *</label>
                                 <select id="review-package-select" required
                                     class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm focus:outline-none focus:border-gold [&>option]:text-obsidian">
                                     <!-- Populated via JS -->
@@ -732,7 +660,7 @@
                                     class="block text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">Comment
                                     *</label>
                                 <textarea id="review-comment" rows="3" required
-                                    placeholder="Describe your stay, private transfers, and Preetam concierge experience..."
+                                    placeholder="Describe your road trip, car, driver, and Preetam concierge experience..."
                                     class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400 focus:outline-none focus:border-gold"></textarea>
                             </div>
 
@@ -749,7 +677,7 @@
                             <div>
                                 <span class="text-gold font-bold text-xs uppercase tracking-[0.28em]">Verified
                                     Chronicles</span>
-                                <h3 class="font-serif text-3xl sm:text-5xl font-medium mt-1">Guest Reviews</h3>
+                                <h3 class="font-serif text-3xl sm:text-5xl font-medium mt-1">Road Trip Reviews</h3>
                             </div>
 
                         </div>
@@ -782,8 +710,8 @@
                             </div>
                         </a>
                         <p class="text-sm text-stone-400 leading-relaxed">
-                            Tailor-made domestic & international journeys engineered with transparent package pricing,
-                            verified customer reviews, and 24/7 concierge support.
+                            Reliable road-trip vehicles with transparent travel fares, verified customer reviews, and
+                            24/7 concierge support. Accommodation and meals are not included.
                         </p>
                         <div class="text-xs text-stone-400 space-y-1.5">
                             <p class="flex items-center gap-2"><i data-lucide="map-pin"
@@ -800,12 +728,12 @@
                         <ul class="space-y-2.5 text-sm text-stone-400">
                             <li><a href="#region-section" class="hover:text-gold transition-colors">Region & Routes
                                     </a></li>
-                            <li><a href="#packages" class="hover:text-gold transition-colors">Tour Packages </a></li>
-                            <li><a href="#estimator" class="hover:text-gold transition-colors">Journey Estimator</a>
+                            <li><a href="#packages" class="hover:text-gold transition-colors">Vehicle Options </a></li>
+                            <li><a href="#estimator" class="hover:text-gold transition-colors">Vehicle Fare Estimator</a>
                             </li>
-                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Customer Bookings
+                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Vehicle Requests
                                     </a></li>
-                            <li><a href="#reviews" class="hover:text-gold transition-colors">Package Reviews </a></li>
+                            <li><a href="#reviews" class="hover:text-gold transition-colors">Road Trip Reviews </a></li>
                             <li><button onclick="openUnifiedAuthModal('signin')"
                                     class="hover:text-gold transition-colors">Unified Sign In </button></li>
                         </ul>
@@ -1090,7 +1018,6 @@
                                 <thead>
                                     <tr
                                         class="bg-ivory border-b border-obsidian/10 text-[10px] font-bold uppercase tracking-wider text-stone-600">
-                                        <th class="py-3.5 px-4">P-id</th>
                                         <th class="py-3.5 px-4">Package & Tour-Type</th>
                                         <th class="py-3.5 px-4">Region</th>
                                         <th class="py-3.5 px-4">Amount</th>
@@ -1272,13 +1199,13 @@
                             class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
                             <span class="block text-[10px] font-bold uppercase tracking-wider text-terracotta">Customer
                                 Demo</span>
-                            <span class="font-mono text-[11px]">CUST-1042 • Aarav</span>
+                            <span class="text-[11px]">Aarav</span>
                         </button>
                         <button type="button" onclick="fillUnifiedDemo('admin')"
                             class="px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
                             <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-700">Admin
                                 Demo</span>
-                            <span class="font-mono text-[11px]">ADM-01 • Director</span>
+                            <span class="text-[11px]">Director</span>
                         </button>
                     </div>
                 </div>
@@ -1332,6 +1259,115 @@
     </div>
 
     <!-- =========================================================================
+         TRIP REQUEST MODAL
+         ========================================================================= -->
+    <div id="trip-request-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
+        <div
+            class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
+            <button type="button" onclick="closeTripRequestModal()" aria-label="Close Trip Request"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="mb-5 pr-8">
+                <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Plan Your Journey</span>
+                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Booking Request</h3>
+                <p class="text-sm text-stone-600 mt-1">Share your road-trip details and continue on WhatsApp. We will
+                    arrange the most suitable car.</p>
+            </div>
+            <form id="trip-request-form" class="space-y-4">
+                <div>
+                    <label for="trip-customer-name"
+                        class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
+                        Name *</label>
+                    <input type="text" id="trip-customer-name" required autocomplete="name"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                </div>
+                <div>
+                    <label for="trip-contact-number"
+                        class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Contact
+                        Number *</label>
+                    <input type="tel" id="trip-contact-number" required autocomplete="tel" inputmode="tel"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="trip-pickup"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Pickup
+                            Location *</label>
+                        <input type="text" id="trip-pickup" required autocomplete="street-address"
+                            placeholder="Enter pickup location"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    </div>
+                    <div>
+                        <label for="trip-destination"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Destination
+                            *</label>
+                        <input type="text" id="trip-destination" required placeholder="Enter destination"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="trip-trip-type"
+                        class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Type of
+                        Trip *</label>
+                    <select id="trip-trip-type" required
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                        <option value="">Select trip type</option>
+                        <option value="One-way">One-way</option>
+                        <option value="Round trip">Round trip</option>
+                        <option value="Local rental">Local rental</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="trip-date-from"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Travel
+                            From *</label>
+                        <input type="date" id="trip-date-from" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm tabular-nums">
+                    </div>
+                    <div>
+                        <label for="trip-date-to"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Travel
+                            To *</label>
+                        <input type="date" id="trip-date-to" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm tabular-nums">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="trip-vehicle-type"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Car
+                            Type *</label>
+                        <select id="trip-vehicle-type" required
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                            <option value="">Select vehicle</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Tempo Traveller">Tempo Traveller</option>
+                            <option value="Innova Crysta">Innova Crysta</option>
+                            <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="trip-passengers"
+                            class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Number
+                            of Passengers *</label>
+                        <input type="number" id="trip-passengers" required min="1" max="100" step="1" value="1"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Send Booking Request on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================================
          BOOK PACKAGE MODAL (Relationship: Customer C-id <-> Book <-> Package P-id)
          ========================================================================= -->
     <div id="booking-modal"
@@ -1350,7 +1386,9 @@
                     <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer
                          — Book — Package </span>
                 </div>
-                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Book Tour Package</h3>
+                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Request a Vehicle</h3>
+                <p class="text-sm text-stone-600 mt-1">The quoted amount covers vehicle travel only, not accommodation,
+                    meals, or the complete trip.</p>
             </div>
 
             <div class="bg-obsidian text-white p-4 rounded-2xl mb-5 space-y-1 border border-gold/25">
@@ -1395,7 +1433,7 @@
                 </div>
                 <button type="submit"
                     class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-colors">
-                    Confirm Package Booking
+                    Confirm Vehicle Request
                 </button>
             </form>
         </div>
@@ -1456,7 +1494,7 @@
                     season: 'Sep – Mar • 25°C',
                     bentoSpan: 'lg:col-span-7 md:col-span-2',
                     image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85',
-                    description: 'Misty cardamom tea plantations in Munnar paired with overnight luxury teakwood houseboats in Alleppey.'
+                    description: 'Road travel through Munnar and Alleppey with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-202',
@@ -1467,7 +1505,7 @@
                     season: 'Oct – Mar • 24°C',
                     bentoSpan: 'lg:col-span-5 md:col-span-1',
                     image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=85',
-                    description: 'Lake Pichola marble palaces, Amber Fort ramparts, and royal courtyard hospitality.'
+                    description: 'Road travel across Udaipur and Jaipur with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-203',
@@ -1478,7 +1516,7 @@
                     season: 'May – Sep • 16°C',
                     bentoSpan: 'lg:col-span-4 md:col-span-1',
                     image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=85',
-                    description: 'High-altitude Himalayan passes, Nubra Valley dunes, and turquoise Pangong Tso glamping.'
+                    description: 'Road travel across Khardung La, Nubra, and Pangong with a suitable vehicle. Accommodation is arranged separately by the customer.'
                 },
                 {
                     dId: 'REG-204',
@@ -1506,36 +1544,36 @@
             packages: [
                 {
                     pId: 'PKG-501',
-                    title: 'Kerala Hills & Backwater Sanctuary',
-                    tourType: 'Backwater Wellness',
+                    title: 'Innova Crysta',
+                    tourType: 'Family MPV',
                     amount: 38500,
                     dId: 'REG-201',
                     cId: 'CUST-1001',
                     duration: '6 Days / 5 Nights',
-                    image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Colonial tea estate resort in Munnar plus private air-conditioned houseboat cruise in Alleppey.'
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg',
+                    summary: 'Comfortable 6–7 seat MPV for family road trips. Accommodation, meals, and other expenses are not included.'
                 },
                 {
                     pId: 'PKG-502',
-                    title: 'Royal Rajputana Palace Circuit',
-                    tourType: 'Royal Heritage',
+                    title: 'Premium SUV',
+                    tourType: 'SUV',
                     amount: 54000,
                     dId: 'REG-202',
                     cId: 'CUST-1002',
                     duration: '7 Days / 6 Nights',
-                    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Heritage palace stays across Udaipur & Jaipur with private chauffeured SUV and sunset lake boat.'
+                    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
                 },
                 {
                     pId: 'PKG-503',
-                    title: 'Ladakh & Pangong High-Pass Trail',
-                    tourType: 'Alpine Expedition',
+                    title: 'Tempo Traveller',
+                    tourType: 'Group Vehicle',
                     amount: 46900,
                     dId: 'REG-203',
                     cId: 'CUST-1003',
                     duration: '6 Days / 5 Nights',
-                    image: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Expedition 4x4 across Khardung La, Nubra desert camp, and heated lakefront cottages at Pangong.'
+                    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85',
+                    summary: 'Comfortable group vehicle for larger families and teams. Accommodation, meals, and other expenses are not included.'
                 },
                 {
                     pId: 'PKG-504',
@@ -1593,7 +1631,7 @@
                     cId: 'CUST-1001',
                     cName: 'Siddharth & Neha Deshmukh',
                     rating: 5,
-                    comment: 'Preteem arranged our Hubballi-to-Kerala flight, Munnar tea estate stay, and private Alleppey houseboat effortlessly.',
+                    comment: 'Preteem arranged our Hubballi-to-Kerala road trip, Munnar tea estate stay, and private Alleppey houseboat effortlessly.',
                     verifiedByAdmin: true,
                     verifiedAdminId: 'ADM-01'
                 },
@@ -1609,11 +1647,11 @@
                 },
                 {
                     reviewId: 'REV-803',
-                    pId: 'PKG-504',
+                    pId: 'PKG-503',
                     cId: 'CUST-1042',
                     cName: 'Aarav Sharma',
                     rating: 5,
-                    comment: 'Overwater villa in Baa Atoll was unforgettable—seaplane transfer and sunset dinner were handled seamlessly.',
+                    comment: 'The Ladakh road trip was well planned, with a comfortable 4x4, careful driver, and smooth arrangements at every stop.',
                     verifiedByAdmin: false,
                     verifiedAdminId: null
                 }
@@ -1637,6 +1675,9 @@
             activeView: 'storefront' // 'storefront' | 'admin'
         };
 
+        const ROAD_TRIP_REGION_IDS = ['REG-201', 'REG-202', 'REG-203'];
+        const ROAD_TRIP_PACKAGE_IDS = ['PKG-501', 'PKG-502', 'PKG-503'];
+
         let store = loadStore();
         let shortlistIds = loadShortlist();
         let activeRegion = {
@@ -1650,7 +1691,7 @@
             vibe: 'Backwater Wellness',
             baseRate: 6500,
             days: 6,
-            tier: 'Signature Boutique',
+            tier: 'Sedan',
             mult: 1.0,
             totalAmount: 39000
         };
@@ -1660,7 +1701,58 @@
         function loadStore() {
             try {
                 const saved = localStorage.getItem(UNIFIED_STORAGE_KEY);
-                if (saved) return JSON.parse(saved);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    const packageUpdates = {
+                        'PKG-501': {
+                            title: 'Innova Crysta',
+                            tourType: 'Family MPV',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg',
+                            summary: 'Comfortable 6–7 seat MPV for family road trips. Accommodation, meals, and other expenses are not included.'
+                        },
+                        'PKG-502': {
+                            title: 'Premium SUV',
+                            tourType: 'SUV',
+                            image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
+                            summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
+                        },
+                        'PKG-503': {
+                            title: 'Tempo Traveller',
+                            tourType: 'Group Vehicle',
+                            image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85',
+                            summary: 'Comfortable group vehicle for larger families and teams. Accommodation, meals, and other expenses are not included.'
+                        }
+                    };
+                    const reviewUpdates = {
+                        'REV-801': 'Preteem arranged our Hubballi-to-Kerala road trip with a comfortable car and smooth driver support.',
+                        'REV-802': 'The Rajasthan road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
+                        'REV-803': 'The Ladakh road trip was well planned, with a comfortable 4x4, careful driver, and smooth arrangements at every stop.'
+                    };
+                    const regionUpdates = {
+                        'REG-201': 'Road travel through Munnar and Alleppey with a suitable vehicle. Accommodation is arranged separately by the customer.',
+                        'REG-202': 'Road travel across Udaipur and Jaipur with a suitable vehicle. Accommodation is arranged separately by the customer.',
+                        'REG-203': 'Road travel across Khardung La, Nubra, and Pangong with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                    };
+
+                    parsed.regions = (parsed.regions || []).map(region => ({
+                        ...region,
+                        description: regionUpdates[region.dId] || region.description
+                    }));
+                    parsed.packages = (parsed.packages || []).map(pkg => ({
+                        ...pkg,
+                        ...(packageUpdates[pkg.pId] || {})
+                    }));
+                    parsed.reviews = (parsed.reviews || []).map(review => ({
+                        ...review,
+                        comment: reviewUpdates[review.reviewId] || review.comment
+                    }));
+                    parsed.bookings = (parsed.bookings || []).map(booking => ({
+                        ...booking,
+                        pkgTitle: packageUpdates[booking.pId]?.title || booking.pkgTitle
+                    }));
+                    localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(parsed));
+                    return parsed;
+                }
             } catch (_) { }
             localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(defaultStore));
             return JSON.parse(JSON.stringify(defaultStore));
@@ -1689,10 +1781,14 @@
             const defaultDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
             const dDateInput = document.getElementById('d-date');
-            dDateInput.min = today;
-            dDateInput.value = defaultDate;
+            if (dDateInput) {
+                dDateInput.min = today;
+                dDateInput.value = defaultDate;
+            }
             activeRegion.dDate = defaultDate;
             document.getElementById('book-ddate').min = today;
+            document.getElementById('trip-date-from').min = today;
+            document.getElementById('trip-date-to').min = today;
 
             // Restore active session if valid
             try {
@@ -1783,7 +1879,7 @@
                 authBtn.classList.add('bg-emerald-950/85', 'border-emerald-400/50', 'text-emerald-200');
                 authIcon.setAttribute('data-lucide', 'shield-check');
                 authIcon.className = 'w-3.5 h-3.5 text-emerald-400 shrink-0';
-                authLabel.textContent = `${state.admin.aId} • ${state.admin.aName}`;
+                authLabel.textContent = state.admin.aName;
 
                 signoutBtn.classList.remove('hidden');
                 signoutBtn.classList.add('inline-flex');
@@ -1798,17 +1894,17 @@
                     switchIcon.setAttribute('data-lucide', 'layout-dashboard');
                 }
 
-                mobileAuthBtn.textContent = `${state.admin.aId} (Admin)`;
+                mobileAuthBtn.textContent = `${state.admin.aName} (Admin)`;
                 mobileSwitchBtn.classList.remove('hidden');
                 mobileSignoutBtn.classList.remove('hidden');
 
-                heroPill.textContent = `A-id: ${state.admin.aId} (${state.admin.aName})`;
-                regionCustDisplay.textContent = `Admin: ${state.admin.aId}`;
+                if (heroPill) heroPill.textContent = `A-id: ${state.admin.aId} (${state.admin.aName})`;
+                if (regionCustDisplay)                 regionCustDisplay.textContent = state.admin.aName;
             } else if (state.role === 'customer' && state.customer) {
                 authBtn.classList.add('bg-white/15', 'border-gold/40', 'text-white');
                 authIcon.setAttribute('data-lucide', 'user-check');
                 authIcon.className = 'w-3.5 h-3.5 text-gold shrink-0';
-                authLabel.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+                authLabel.textContent = state.customer.cName;
 
                 signoutBtn.classList.remove('hidden');
                 signoutBtn.classList.add('inline-flex');
@@ -1816,12 +1912,11 @@
                 viewSwitchBtn.classList.add('hidden');
                 viewSwitchBtn.classList.remove('inline-flex');
 
-                mobileAuthBtn.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+                mobileAuthBtn.textContent = state.customer.cName;
                 mobileSwitchBtn.classList.add('hidden');
                 mobileSignoutBtn.classList.remove('hidden');
 
-                heroPill.textContent = `C-id: ${state.customer.cId} (${state.customer.cName})`;
-                regionCustDisplay.textContent = `${state.customer.cId} • ${state.customer.cName}`;
+                if (regionCustDisplay)                 regionCustDisplay.textContent = state.customer.cName;
             } else {
                 authBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'border-white/15', 'text-white');
                 authIcon.setAttribute('data-lucide', 'user');
@@ -1838,8 +1933,7 @@
                 mobileSwitchBtn.classList.add('hidden');
                 mobileSignoutBtn.classList.add('hidden');
 
-                heroPill.textContent = 'C-id: Guest';
-                regionCustDisplay.textContent = 'Guest (Click to Sign In)';
+                if (regionCustDisplay) regionCustDisplay.textContent = 'Guest (Click to Sign In)';
             }
 
             const relevantBookings = state.role === 'customer' && state.customer
@@ -2079,29 +2173,16 @@
         }
 
         // ==================== REGION & PACKAGE STOREFRONT LOGIC ====================
-        document.getElementById('region-search-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const dSource = document.getElementById('d-source').value;
-            const dDestination = document.getElementById('d-destination').value;
-            const dDate = document.getElementById('d-date').value;
-
-            const matchedReg = store.regions.find(r => r.dDestination === dDestination) || store.regions[0];
-            activeRegion = { dId: matchedReg.dId, dSource, dDestination, dDate };
-
-            updateRegionBanner();
-            renderRegionsBento();
-            document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
-            showToast(`Region Chosen (${activeRegion.dId}): ${dSource} → ${dDestination} on ${dDate}.`);
-        });
-
         function selectRegionCard(dId) {
             const reg = store.regions.find(r => r.dId === dId);
             if (!reg) return;
-            const currentSource = document.getElementById('d-source').value || reg.dSource;
-            const currentDate = document.getElementById('d-date').value;
+            const sourceInput = document.getElementById('d-source');
+            const dateInput = document.getElementById('d-date');
+            const currentSource = sourceInput ? sourceInput.value : activeRegion.dSource || reg.dSource;
+            const currentDate = dateInput ? dateInput.value : activeRegion.dDate;
 
             const destSelect = document.getElementById('d-destination');
-            if ([...destSelect.options].some(o => o.value === reg.dDestination)) {
+            if (destSelect && [...destSelect.options].some(o => o.value === reg.dDestination)) {
                 destSelect.value = reg.dDestination;
             }
             activeRegion = { dId: reg.dId, dSource: currentSource, dDestination: reg.dDestination, dDate: currentDate };
@@ -2111,22 +2192,17 @@
         }
 
         function updateRegionBanner() {
-            const cIdText = state.role === 'customer' && state.customer
-                ? state.customer.cId
-                : state.role === 'admin' && state.admin
-                    ? state.admin.aId
-                    : 'Guest';
-            document.getElementById('active-region-id-badge').textContent = `Active D-id: ${activeRegion.dId}`;
-            document.getElementById('banner-d-id').textContent = `D-id: ${activeRegion.dId}`;
-            document.getElementById('banner-route-text').textContent = `${activeRegion.dSource} → ${activeRegion.dDestination}`;
-            document.getElementById('banner-d-date').textContent = activeRegion.dDate;
-            document.getElementById('banner-c-id').textContent = cIdText;
+            const bannerRouteText = document.getElementById('banner-route-text');
+            const bannerDate = document.getElementById('banner-d-date');
+            if (bannerRouteText) bannerRouteText.textContent = `${activeRegion.dSource} → ${activeRegion.dDestination}`;
+            if (bannerDate) bannerDate.textContent = activeRegion.dDate;
         }
 
         function renderRegionsBento() {
             const grid = document.getElementById('regions-bento');
-            const activeIdLabel = state.role === 'customer' && state.customer ? state.customer.cId : 'Guest';
-            grid.innerHTML = store.regions.map((reg, idx) => {
+            grid.innerHTML = store.regions
+                .filter(reg => ROAD_TRIP_REGION_IDS.includes(reg.dId))
+                .map((reg, idx) => {
                 const isSelected = activeRegion.dId === reg.dId;
                 const spanClass = reg.bentoSpan || (idx === 0 ? 'lg:col-span-7 md:col-span-2' : 'lg:col-span-4 md:col-span-1');
                 const imgUrl = reg.image || 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85';
@@ -2135,10 +2211,7 @@
                         <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/101512/C8965A?text=Preteem+Region';" alt="${reg.dDestination}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/35 to-transparent"></div>
 
-                        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                            <span class="er-chip px-3 py-1 rounded-full bg-obsidian/85 border border-gold/40 text-gold font-mono text-[10px] font-bold">
-                                D-id: ${reg.dId} • C-id: ${activeIdLabel}
-                            </span>
+                        <div class="absolute top-4 right-4 flex items-center justify-between gap-2">
                             <span class="px-3 py-1 rounded-full ${isSelected ? 'bg-terracotta text-white' : 'bg-white/15 text-white'} backdrop-blur-md text-[10px] uppercase tracking-wider font-bold">
                                 ${isSelected ? '✓ Active Region' : (reg.season || 'Oct – Mar')}
                             </span>
@@ -2146,7 +2219,7 @@
 
                         <div class="absolute bottom-5 left-5 right-5 text-white">
                             <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
-                                D-Source: ${reg.dSource} → D-Destination
+                                From: ${reg.dSource} → To
                             </p>
                             <h3 class="font-serif text-2xl sm:text-3xl font-semibold mt-0.5">${reg.dDestination}</h3>
                             <p class="text-xs text-stone-300 mt-1 line-clamp-2">${reg.description || 'Curated regional circuit with private transfers.'}</p>
@@ -2159,10 +2232,8 @@
         function renderPackagesGrid() {
             const grid = document.getElementById('packages-grid');
             const filtered = activeTourTypeFilter === 'all'
-                ? store.packages
-                : store.packages.filter(p => p.tourType === activeTourTypeFilter);
-
-            const activeCustId = state.role === 'customer' && state.customer ? state.customer.cId : 'Guest';
+                ? store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId))
+                : store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId) && p.tourType === activeTourTypeFilter);
 
             grid.innerHTML = filtered.map(pkg => {
                 const linkedReg = store.regions.find(r => r.dId === pkg.dId) || store.regions[0];
@@ -2171,11 +2242,8 @@
                 return `
                     <article class="bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-500 flex flex-col group">
                         <div class="relative h-60 overflow-hidden">
-                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/17201A/C8965A?text=Preteem+Package';" alt="${pkg.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/17201A/C8965A?text=Preteem+Vehicle';" alt="${pkg.title} road-trip vehicle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
-                            <span class="er-chip absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/90 border border-gold/40 text-gold font-mono text-[10px] font-bold">
-                                P-id: ${pkg.pId} • C-id: ${activeCustId}
-                            </span>
                             <div class="absolute top-4 right-4 flex items-center gap-2">
                                 <span class="px-3 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">
                                     ${pkg.tourType}
@@ -2186,7 +2254,6 @@
                             </div>
                             <div class="absolute bottom-4 left-5 right-5 text-white flex items-center justify-between text-xs tabular-nums">
                                 <span>${pkg.duration || '5 Days / 4 Nights'}</span>
-                                <span class="er-chip font-mono text-gold">Region: ${pkg.dId}</span>
                             </div>
                         </div>
 
@@ -2201,11 +2268,11 @@
 
                             <div class="pt-4 border-t border-obsidian/10 flex items-center justify-between gap-3">
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Amount</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Vehicle Fare Only</span>
                                     <span class="font-serif text-2xl sm:text-3xl font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</span>
                                 </div>
                                 <button onclick="openBookingModal('${pkg.pId}')" class="px-5 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.15em] font-bold transition-colors shadow-md">
-                                    Book Package
+                                    Request Vehicle
                                 </button>
                             </div>
                         </div>
@@ -2259,15 +2326,15 @@
 
         function renderShortlistDrawer() {
             const container = document.getElementById('shortlist-items-container');
-            const savedPkgs = store.packages.filter(p => shortlistIds.includes(p.pId));
+            const savedPkgs = store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId) && shortlistIds.includes(p.pId));
             if (savedPkgs.length === 0) {
-                container.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-obsidian/10 text-center text-xs text-stone-500">No packages shortlisted yet. Tap the heart icon on any tour package.</div>`;
+                container.innerHTML = `<div class="p-6 rounded-2xl bg-ivory border border-obsidian/10 text-center text-xs text-stone-500">No road trips shortlisted yet. Tap the heart icon on any vehicle option.</div>`;
                 return;
             }
             container.innerHTML = savedPkgs.map(pkg => `
                 <div class="p-4 rounded-2xl bg-white border border-obsidian/10 shadow-sm flex items-center justify-between gap-3">
                     <div class="min-w-0">
-                        <span class="er-chip font-mono text-[10px] font-bold text-terracotta">${pkg.pId} • ${pkg.tourType}</span>
+                        <span class="text-[10px] font-bold text-terracotta">${pkg.tourType}</span>
                         <h4 class="font-serif text-lg font-semibold text-obsidian truncate">${pkg.title}</h4>
                         <p class="font-serif text-base font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</p>
                     </div>
@@ -2317,8 +2384,7 @@
             document.getElementById('est-days-label').textContent = `${days} Days / ${nights} Nights`;
             document.getElementById('est-summary-title').textContent = `${estimatorConfig.vibe} • ${days} Days`;
             document.getElementById('est-total-amount').textContent = `₹${total.toLocaleString('en-IN')}`;
-            document.getElementById('est-per-day-note').textContent = `Approx. ₹${perDay.toLocaleString('en-IN')} / day (${estimatorConfig.tier}) • Includes stay & transfers`;
-            document.getElementById('est-linked-region').textContent = activeRegion.dId;
+            document.getElementById('est-per-day-note').textContent = `Approx. ₹${perDay.toLocaleString('en-IN')} / day (${estimatorConfig.tier}) • Vehicle and driver fare only`;
         }
 
         function bookEstimatedPackage() {
@@ -2328,11 +2394,59 @@
 
         // BOOK PACKAGE MODAL
         const bookingModal = document.getElementById('booking-modal');
+        const tripRequestModal = document.getElementById('trip-request-modal');
+
+        function openTripRequestModal() {
+            tripRequestModal.classList.remove('hidden');
+            tripRequestModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeTripRequestModal() {
+            tripRequestModal.classList.add('hidden');
+            tripRequestModal.classList.remove('flex');
+        }
+
+        document.getElementById('trip-date-from').addEventListener('change', (e) => {
+            const tripDateTo = document.getElementById('trip-date-to');
+            tripDateTo.min = e.target.value;
+            if (tripDateTo.value && tripDateTo.value < e.target.value) {
+                tripDateTo.value = e.target.value;
+            }
+        });
+
+        document.getElementById('trip-request-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const customerName = document.getElementById('trip-customer-name').value.trim();
+            const contactNumber = document.getElementById('trip-contact-number').value.trim();
+            const pickup = document.getElementById('trip-pickup').value.trim();
+            const destination = document.getElementById('trip-destination').value.trim();
+            const tripType = document.getElementById('trip-trip-type').value;
+            const dateFrom = document.getElementById('trip-date-from').value;
+            const dateTo = document.getElementById('trip-date-to').value;
+            const vehicleType = document.getElementById('trip-vehicle-type').value;
+            const passengers = document.getElementById('trip-passengers').value;
+            const message = [
+                'Hello, I would like to request a road-trip vehicle.',
+                `Customer name: ${customerName}`,
+                `Contact number: ${contactNumber}`,
+                `Pickup location: ${pickup}`,
+                `Destination: ${destination}`,
+                `Type of trip: ${tripType}`,
+                `Travel dates: ${dateFrom} to ${dateTo}`,
+                `Car type: ${vehicleType}`,
+                `Number of passengers: ${passengers}`,
+                'Service scope: Vehicle travel charge only. Accommodation, rooms, villas, meals, and other trip expenses are not included.'
+            ].join('\n');
+
+            window.open(`https://wa.me/919845072190?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+            closeTripRequestModal();
+        });
 
         function openBookingModal(pId, customAmount = null, customLabel = null) {
             if (state.role !== 'customer' || !state.customer) {
                 openUnifiedAuthModal('signin');
-                showToast('Please sign in or create a Customer account (C-id) to book a package.');
+                showToast('Please sign in or create a Customer account to request a vehicle.');
                 return;
             }
 
@@ -2394,7 +2508,7 @@
             saveStore();
             syncAllUI();
             closeBookingModal();
-            showToast(`Booking Confirmed! ${cId} booked ${pkg.pId} (₹${finalAmt.toLocaleString('en-IN')}) for ${dDate}.`);
+            showToast(`Vehicle request confirmed! ${cId} requested ${pkg.pId} (₹${finalAmt.toLocaleString('en-IN')}) for ${dDate}.`);
         });
 
         function renderBookingsLedger() {
@@ -2406,8 +2520,8 @@
             if (list.length === 0) {
                 container.innerHTML = `
                     <div class="col-span-full bg-ivory border border-obsidian/10 rounded-3xl p-8 text-center">
-                        <p class="font-serif text-2xl text-obsidian">No Packages Booked Yet</p>
-                        <p class="text-xs sm:text-sm text-stone-600 mt-1">Sign in as a Customer and click <strong>Book Package</strong> on any tour above.</p>
+                        <p class="font-serif text-2xl text-obsidian">No Vehicle Requests Yet</p>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">Sign in as a Customer and request a vehicle for a road trip above.</p>
                     </div>
                 `;
                 return;
@@ -2415,14 +2529,11 @@
 
             container.innerHTML = list.map(b => `
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="er-chip px-2.5 py-1 rounded-full bg-obsidian text-gold font-mono text-[10px] font-bold">
-                            C-id: ${b.cId} ↔ P-id: ${b.pId}
-                        </span>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Booked</span>
+                    <div class="flex items-center justify-end">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">Requested</span>
                     </div>
                     <h4 class="font-serif text-2xl font-semibold text-obsidian">${b.pkgTitle}</h4>
-                    <p class="text-xs text-stone-600"><strong>Region (${b.dId}):</strong> ${b.route}</p>
+                    <p class="text-xs text-stone-600"><strong>Route:</strong> ${b.route}</p>
                     <p class="text-xs text-stone-600 tabular-nums"><strong>D-Date:</strong> ${b.dDate} • <strong>Tour-Type:</strong> ${b.tourType}</p>
                     <div class="pt-3 border-t border-obsidian/10 flex items-center justify-between">
                         <span class="text-xs text-stone-500">Customer: ${b.cName}</span>
@@ -2435,8 +2546,10 @@
         // REVIEWS SECTION
         function populateReviewPackageDropdown() {
             const select = document.getElementById('review-package-select');
-            select.innerHTML = store.packages.map(p => `
-                <option value="${p.pId}">${p.pId} — ${p.title} (${p.tourType})</option>
+            select.innerHTML = store.packages
+                .filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId))
+                .map(p => `
+                <option value="${p.pId}">${p.title} (${p.tourType})</option>
             `).join('');
         }
 
@@ -2457,6 +2570,7 @@
         document.getElementById('review-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const pId = document.getElementById('review-package-select').value;
+            const pkg = store.packages.find(p => p.pId === pId);
             const rating = parseInt(document.getElementById('review-rating-value').value, 10);
             const comment = document.getElementById('review-comment').value.trim();
             if (!comment) return;
@@ -2476,12 +2590,14 @@
             saveStore();
             document.getElementById('review-comment').value = '';
             renderReviewsList();
-            showToast(`Review Published (${newReview.reviewId}) for Package ${pId}!`);
+            showToast(`Review published for ${pkg ? pkg.title : 'this road trip'}!`);
         });
 
         function renderReviewsList() {
             const container = document.getElementById('reviews-list-container');
-            container.innerHTML = store.reviews.map(rev => {
+            container.innerHTML = store.reviews
+                .filter(rev => ROAD_TRIP_PACKAGE_IDS.includes(rev.pId))
+                .map(rev => {
                 const pkg = store.packages.find(p => p.pId === rev.pId);
                 const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
                 const verifierId = rev.verifiedAdminId || 'ADM-01';
@@ -2489,9 +2605,6 @@
                     <div class="bg-obsidian/80 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="er-chip px-2.5 py-0.5 rounded bg-terracotta/30 border border-gold/40 text-gold font-mono text-[10px] font-bold">
-                                    Review-id: ${rev.reviewId} → For → ${rev.pId}
-                                </span>
                                 <span class="text-gold text-sm tracking-wider">${stars}</span>
                             </div>
                             <span class="text-[11px] ${rev.verifiedByAdmin ? 'text-emerald-400' : 'text-stone-400'}">
@@ -2500,8 +2613,8 @@
                         </div>
                         <p class="font-serif text-lg italic text-stone-100">“${rev.comment}”</p>
                         <div class="flex items-center justify-between text-xs text-stone-400 pt-1">
-                            <span>By <strong>${rev.cName}</strong> (<code class="text-gold">${rev.cId}</code>)</span>
-                            <span>Package: ${pkg ? pkg.title : rev.pId}</span>
+                            <span>By <strong>${rev.cName}</strong></span>
+                            <span>${pkg ? pkg.title : 'Road Trip'}</span>
                         </div>
                     </div>
                 `;
@@ -2541,7 +2654,7 @@
             if (!assertAdminRole()) return;
 
             document.getElementById('admin-banner-identity').innerHTML =
-                `Logged in as <strong class="text-gold">${state.admin.aId}</strong> • ${state.admin.aName} (${state.admin.aEmail})`;
+                `Logged in as <strong class="text-gold">${state.admin.aName}</strong> (${state.admin.aEmail})`;
 
             const totalRev = store.bookings.reduce((s, b) => s + Number(b.amount || 0), 0);
             const pendingReviews = store.reviews.filter(r => !r.verifiedByAdmin).length;
@@ -2553,8 +2666,8 @@
 
             document.getElementById('admin-er-integrity-cards').innerHTML = [
                 { rel: 'Admin → Manage → Review', val: `${store.reviews.length} Reviews`, sub: `${pendingReviews} pending approval` },
-                { rel: 'Customer → Book → Package', val: `${store.bookings.length} Bookings`, sub: `${store.customers.length} active C-id accounts` },
-                { rel: 'Region → Choose → Package', val: `${store.regions.length} Corridors`, sub: `${store.packages.length} active P-id packages` },
+                { rel: 'Customer → Request → Vehicle', val: `${store.bookings.length} Requests`, sub: `${store.customers.length} active customers` },
+                { rel: 'Route → Choose → Vehicle', val: `${store.regions.length} Corridors`, sub: `${store.packages.length} active vehicle options` },
                 { rel: 'Customer → Send → Email', val: `${store.emails.length} Inquiries`, sub: `${store.emails.filter(e => e.status === 'Open').length} open E-id threads` }
             ].map(item => `
                 <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
@@ -2651,17 +2764,16 @@
 
         function renderAdminPackagesTab() {
             const didSelect = document.getElementById('adm-pkg-did');
-            didSelect.innerHTML = store.regions.map(r => `<option value="${r.dId}">${r.dId} (${r.dDestination})</option>`).join('');
+            didSelect.innerHTML = store.regions.map(r => `<option value="${r.dId}">${r.dDestination}</option>`).join('');
 
             const tbody = document.getElementById('adm-packages-tbody');
             tbody.innerHTML = store.packages.map(pkg => `
                 <tr class="hover:bg-alabaster/70">
-                    <td class="py-3.5 px-4 font-mono text-xs font-bold text-terracotta">${pkg.pId}</td>
                     <td class="py-3.5 px-4">
                         <p class="font-serif text-base font-semibold text-obsidian">${pkg.title}</p>
                         <span class="text-[11px] text-stone-500">${pkg.tourType}</span>
                     </td>
-                    <td class="py-3.5 px-4 font-mono text-xs">${pkg.dId}</td>
+                    <td class="py-3.5 px-4 text-xs">${store.regions.find(r => r.dId === pkg.dId)?.dDestination || 'Road route'}</td>
                     <td class="py-3.5 px-4 font-serif text-base font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</td>
                     <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
                         <button onclick="editAdminPackage('${pkg.pId}')" class="px-3 py-1 rounded-lg bg-ivory hover:bg-obsidian text-obsidian hover:text-white text-xs font-semibold">Edit</button>
@@ -2744,11 +2856,11 @@
                 <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col justify-between gap-3">
                     <div>
                         <div class="flex items-center justify-between text-xs font-mono">
-                            <span class="font-bold text-terracotta">${rev.reviewId} → ${rev.pId}</span>
+                            <span class="font-bold text-terracotta">${store.packages.find(p => p.pId === rev.pId)?.title || 'Road Trip'}</span>
                             <span class="text-amber-600 font-bold">${rev.rating}★</span>
                         </div>
                         <p class="font-serif text-lg italic text-obsidian mt-1">“${rev.comment}”</p>
-                        <span class="text-[11px] text-stone-500">Customer: ${rev.cName} (${rev.cId})</span>
+                        <span class="text-[11px] text-stone-500">Customer: ${rev.cName}</span>
                     </div>
                     <div class="pt-3 border-t border-obsidian/10 flex items-center justify-between">
                         <span class="text-[11px] font-semibold ${rev.verifiedByAdmin ? 'text-emerald-700' : 'text-amber-700'}">
@@ -2789,7 +2901,6 @@
         function renderAdminBookingsTab() {
             document.getElementById('adm-customers-grid').innerHTML = store.customers.map(c => `
                 <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
-                    <span class="font-mono text-xs font-bold text-terracotta">${c.cId}</span>
                     <p class="font-serif text-lg font-semibold text-obsidian">${c.cName}</p>
                     <p class="text-xs text-stone-500 truncate">${c.cEmail}</p>
                 </div>
@@ -2798,9 +2909,9 @@
             document.getElementById('adm-bookings-tbody').innerHTML = store.bookings.map(b => `
                 <tr>
                     <td class="py-3.5 px-4 font-mono text-xs font-bold">${b.bookingRef}</td>
-                    <td class="py-3.5 px-4 text-xs"><strong class="text-terracotta font-mono">${b.cId}</strong> • ${b.cName}</td>
-                    <td class="py-3.5 px-4 text-xs"><strong class="font-mono">${b.pId}</strong> • ${b.pkgTitle}</td>
-                    <td class="py-3.5 px-4 text-xs">${b.dId} (${b.route})</td>
+                    <td class="py-3.5 px-4 text-xs">${b.cName}</td>
+                    <td class="py-3.5 px-4 text-xs">${b.pkgTitle}</td>
+                    <td class="py-3.5 px-4 text-xs">${b.route}</td>
                     <td class="py-3.5 px-4 text-xs tabular-nums">${b.dDate}</td>
                     <td class="py-3.5 px-4 text-right font-serif text-base font-bold text-terracotta tabular-nums">₹${Number(b.amount).toLocaleString('en-IN')}</td>
                 </tr>
@@ -2826,7 +2937,6 @@
         function renderAdminRegionsAndEmailsTab() {
             document.getElementById('adm-regions-list').innerHTML = store.regions.map(r => `
                 <div class="p-3.5 rounded-2xl bg-alabaster border border-obsidian/10">
-                    <span class="font-mono text-xs font-bold text-terracotta">${r.dId}</span>
                     <p class="font-serif text-base font-semibold text-obsidian">${r.dSource} → ${r.dDestination}</p>
                     <span class="text-[11px] text-stone-500">${r.season || 'Year-Round'}</span>
                 </div>
@@ -2907,12 +3017,14 @@
         window.addEventListener('click', (e) => {
             if (e.target === unifiedAuthModal) closeUnifiedAuthModal();
             if (e.target === bookingModal) closeBookingModal();
+            if (e.target === tripRequestModal) closeTripRequestModal();
         });
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeUnifiedAuthModal();
                 closeBookingModal();
+                closeTripRequestModal();
                 closeShortlistDrawer();
                 closeMobileDrawer();
             }
