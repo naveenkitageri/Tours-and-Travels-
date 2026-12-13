@@ -1457,21 +1457,21 @@
 
     <!-- ==================== UNIFIED ROLE-BASED ER JAVASCRIPT ==================== -->
     <script>
-        const UNIFIED_STORAGE_KEY = 'preteem_unified_er_v3';
-        const SESSION_ROLE_KEY = 'preteem_active_session_v3';
+        const UNIFIED_STORAGE_KEY = 'preetam_unified_er_v3';
+        const SESSION_ROLE_KEY = 'preetam_active_session_v3';
 
         // AUTHORIZED ADMIN DIRECTORY (Admin: A-id PK, A-name, A-email + Security Passcode)
         const AUTHORIZED_ADMINS = [
             {
                 aId: 'ADM-01',
                 aName: 'Vikramaditya Rao',
-                aEmail: 'admin@preteemtours.in',
-                passcode: 'PRETEEM@2026'
+                aEmail: 'admin@preetamtours.in',
+                passcode: 'PREETAM@2026'
             },
             {
                 aId: 'ADM-02',
                 aName: 'Ananya Kulkarni',
-                aEmail: 'curator@preteemtours.in',
+                aEmail: 'curator@preetamtours.in',
                 passcode: 'ADMIN#101'
             }
         ];
@@ -1724,7 +1724,7 @@
                         }
                     };
                     const reviewUpdates = {
-                        'REV-801': 'Preteem arranged our Hubballi-to-Kerala road trip with a comfortable car and smooth driver support.',
+                        'REV-801': 'Preetam arranged our Hubballi-to-Kerala road trip with a comfortable car and smooth driver support.',
                         'REV-802': 'The Rajasthan road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
                         'REV-803': 'The Ladakh road trip was well planned, with a comfortable 4x4, careful driver, and smooth arrangements at every stop.'
                     };
@@ -1764,7 +1764,7 @@
 
         function loadShortlist() {
             try {
-                const raw = localStorage.getItem('preteem_shortlist_v1');
+                const raw = localStorage.getItem('preetam_shortlist_v1');
                 return raw ? JSON.parse(raw) : ['PKG-501'];
             } catch (_) {
                 return ['PKG-501'];
@@ -1772,7 +1772,7 @@
         }
 
         function saveShortlist() {
-            localStorage.setItem('preteem_shortlist_v1', JSON.stringify(shortlistIds));
+            localStorage.setItem('preetam_shortlist_v1', JSON.stringify(shortlistIds));
         }
 
         // INITIALIZATION
