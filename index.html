@@ -451,9 +451,6 @@
                             Crysta</button>
                         <button data-tour-type="SUV"
                             class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">SUV</button>
-                        <button data-tour-type="Group Vehicle"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Tempo
-                            Traveller</button>
                     </div>
                 </div>
 
@@ -533,12 +530,6 @@
                                     class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
                                     <span class="block text-xs font-bold text-white">SUV</span>
                                     <span class="text-[11px] text-stone-300">Extra space for families</span>
-                                </button>
-                                <button type="button" data-tier="Tempo Traveller" data-mult="1.95"
-                                    onclick="selectEstTier(this)"
-                                    class="est-tier-btn p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-white/30 text-left transition-all">
-                                    <span class="block text-xs font-bold text-white">Tempo Traveller</span>
-                                    <span class="text-[11px] text-stone-300">For larger groups</span>
                                 </button>
                             </div>
                         </div>
@@ -1388,7 +1379,6 @@
                             <option value="">Select vehicle</option>
                             <option value="Sedan">Sedan</option>
                             <option value="SUV">SUV</option>
-                            <option value="Tempo Traveller">Tempo Traveller</option>
                             <option value="Innova Crysta">Innova Crysta</option>
                             <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
                         </select>
@@ -1608,17 +1598,6 @@
                     summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
                 },
                 {
-                    pId: 'PKG-503',
-                    title: 'Tempo Traveller',
-                    tourType: 'Group Vehicle',
-                    amount: 46900,
-                    dId: 'REG-203',
-                    cId: 'CUST-1003',
-                    duration: '6 Days / 5 Nights',
-                    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Comfortable group vehicle for larger families and teams. Accommodation, meals, and other expenses are not included.'
-                },
-                {
                     pId: 'PKG-504',
                     title: 'Maldives Baa Atoll Overwater Escape',
                     tourType: 'Coastal Retreat',
@@ -1687,16 +1666,6 @@
                     comment: 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
                     verifiedByAdmin: true,
                     verifiedAdminId: 'ADM-01'
-                },
-                {
-                    reviewId: 'REV-803',
-                    pId: 'PKG-503',
-                    cId: 'CUST-1042',
-                    cName: 'Aarav Sharma',
-                    rating: 5,
-                    comment: 'The Hubballi-to-Udupi road trip was well planned with a comfortable vehicle and smooth arrangements.',
-                    verifiedByAdmin: false,
-                    verifiedAdminId: null
                 }
             ],
             emails: [
@@ -1719,7 +1688,7 @@
         };
 
         const ROAD_TRIP_REGION_IDS = ['REG-201', 'REG-202', 'REG-203', 'REG-204'];
-        const ROAD_TRIP_PACKAGE_IDS = ['PKG-501', 'PKG-502', 'PKG-503'];
+        const ROAD_TRIP_PACKAGE_IDS = ['PKG-501', 'PKG-502'];
 
         let store = loadStore();
         let shortlistIds = loadShortlist();
@@ -1759,18 +1728,11 @@
                             tourType: 'SUV',
                             image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
                             summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
-                        },
-                        'PKG-503': {
-                            title: 'Tempo Traveller',
-                            tourType: 'Group Vehicle',
-                            image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1000&q=85',
-                            summary: 'Comfortable group vehicle for larger families and teams. Accommodation, meals, and other expenses are not included.'
                         }
                     };
                     const reviewUpdates = {
                         'REV-801': 'Preetam arranged our Hubballi-to-Maharashtra road trip with a comfortable car and smooth driver support.',
-                        'REV-802': 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
-                        'REV-803': 'The Hubballi-to-Udupi road trip was well planned with a comfortable vehicle and smooth arrangements.'
+                        'REV-802': 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.'
                     };
                     const regionUpdates = {
                         'REG-201': {
@@ -1806,18 +1768,18 @@
                     parsed.packages = (parsed.packages || []).map(pkg => ({
                         ...pkg,
                         ...(packageUpdates[pkg.pId] || {})
-                    }));
+                    })).filter(pkg => pkg.pId !== 'PKG-503');
                     parsed.reviews = (parsed.reviews || []).map(review => ({
                         ...review,
                         comment: reviewUpdates[review.reviewId] || review.comment
-                    }));
+                    })).filter(review => review.pId !== 'PKG-503');
                     parsed.bookings = (parsed.bookings || []).map(booking => ({
                         ...booking,
                         pkgTitle: packageUpdates[booking.pId]?.title || booking.pkgTitle,
                         route: regionUpdates[booking.dId]
                             ? `Hubballi (HBX) → ${regionUpdates[booking.dId].dDestination}`
                             : booking.route
-                    }));
+                    })).filter(booking => booking.pId !== 'PKG-503');
                     localStorage.setItem(UNIFIED_STORAGE_KEY, JSON.stringify(parsed));
                     return parsed;
                 }
