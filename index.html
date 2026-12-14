@@ -162,7 +162,7 @@
             </a>
 
             <!-- Desktop Navigation Links mapped to ER Entities -->
-            <nav id="desktop-storefront-links" class="hidden xl:flex items-center space-x-6">
+            <nav id="desktop-storefront-links" class="hidden xl:flex items-center space-x-4">
                 <a href="#region-section" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Region</a>
                 <a href="#packages" onclick="ensureStorefrontView()"
@@ -183,9 +183,9 @@
 
                 <!-- Admin Mode View Switcher (Visible ONLY when state.role === 'admin') -->
                 <button id="nav-admin-view-switch" onclick="toggleAdminStorefrontView()"
-                    class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-[11px] font-bold uppercase tracking-wider shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-[10px] font-bold uppercase tracking-wide shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <i id="nav-view-switch-icon" data-lucide="store" class="w-3.5 h-3.5"></i>
-                    <span id="nav-view-switch-label">Customer View</span>
+                    <span id="nav-view-switch-label" class="truncate max-w-[88px]">Customer View</span>
                 </button>
 
                 <!-- Unified Sign In / Sign Up Button OR Active Role Badge -->
@@ -816,6 +816,35 @@
                 </div>
             </div>
 
+            <div class="bg-white rounded-2xl p-5 border border-obsidian/10 shadow-editorial">
+                <form id="admin-date-filter-form" onsubmit="applyAdminDateFilter(); return false;"
+                    class="flex flex-col sm:flex-row sm:items-end gap-3">
+                    <div class="flex-1">
+                        <label for="admin-date-from"
+                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date from</label>
+                        <input type="date" id="admin-date-from"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    </div>
+                    <div class="flex-1">
+                        <label for="admin-date-to"
+                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date to</label>
+                        <input type="date" id="admin-date-to"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
+                    </div>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                        Apply dates
+                    </button>
+                    <button type="button" onclick="clearAdminDateFilter()"
+                        class="px-5 py-2.5 rounded-full bg-white border border-obsidian/15 text-obsidian text-xs font-bold uppercase tracking-wider hover:bg-ivory transition-colors">
+                        Clear
+                    </button>
+                </form>
+                <p id="admin-date-filter-message" aria-live="polite" class="text-xs text-stone-500 mt-3">
+                    Showing bookings for all travel dates.
+                </p>
+            </div>
+
             <!-- 4 Executive KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
@@ -1442,7 +1471,7 @@
                 <div>
                     <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
                         Email  *</label>
-                    <input type="email" id="book-cemail" required placeholder="aarav@preteemguest.in"
+                    <input type="email" id="book-cemail" required placeholder="aarav@preetamtours.in"
                         class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                 </div>
                 <button type="submit"
@@ -1496,7 +1525,7 @@
                 { cId: 'CUST-1001', cName: 'Siddharth Deshmukh', cEmail: 'siddharth@deshmukh.in', login: 'siddharth', password: 'user123' },
                 { cId: 'CUST-1002', cName: 'Dr. Rajesh Kulkarni', cEmail: 'rkulkarni@hospital.org', login: 'rajesh', password: 'user123' },
                 { cId: 'CUST-1003', cName: 'Ananya Rao', cEmail: 'ananya.rao@studio.co', login: 'ananya', password: 'user123' },
-                { cId: 'CUST-1042', cName: 'Aarav Sharma', cEmail: 'aarav@preteemguest.in', login: 'aarav', password: 'preteem2026' }
+                { cId: 'CUST-1042', cName: 'Aarav Sharma', cEmail: 'aarav@preetamtours.in', login: 'aarav', password: 'preetam2026' }
             ],
             regions: [
                 {
@@ -1711,6 +1740,7 @@
         };
         let adminRevChart = null;
         let adminTypeChart = null;
+        let adminDateRange = { from: '', to: '' };
 
         function loadStore() {
             try {
@@ -2704,17 +2734,22 @@
             document.getElementById('admin-banner-identity').innerHTML =
                 `Logged in as <strong class="text-gold">${state.admin.aName}</strong> (${state.admin.aEmail})`;
 
-            const totalRev = store.bookings.reduce((s, b) => s + Number(b.amount || 0), 0);
+            const filteredBookings = getFilteredAdminBookings();
+            const totalRev = filteredBookings.reduce((s, b) => s + Number(b.amount || 0), 0);
             const pendingReviews = store.reviews.filter(r => !r.verifiedByAdmin).length;
+            const customerIds = new Set(filteredBookings.map(b => b.cId));
+            const customerCount = adminDateRange.from || adminDateRange.to
+                ? store.customers.filter(customer => customerIds.has(customer.cId)).length
+                : store.customers.length;
 
             document.getElementById('adm-kpi-revenue').textContent = `₹${totalRev.toLocaleString('en-IN')}`;
             document.getElementById('adm-kpi-packages').textContent = store.packages.length;
-            document.getElementById('adm-kpi-cust-book').textContent = `${store.customers.length} / ${store.bookings.length}`;
+            document.getElementById('adm-kpi-cust-book').textContent = `${customerCount} / ${filteredBookings.length}`;
             document.getElementById('adm-kpi-pending-reviews').textContent = pendingReviews;
 
             document.getElementById('admin-er-integrity-cards').innerHTML = [
                 { rel: 'Admin → Manage → Review', val: `${store.reviews.length} Reviews`, sub: `${pendingReviews} pending approval` },
-                { rel: 'Customer → Request → Vehicle', val: `${store.bookings.length} Requests`, sub: `${store.customers.length} active customers` },
+                { rel: 'Customer → Request → Vehicle', val: `${filteredBookings.length} Requests`, sub: `${customerCount} active customers` },
                 { rel: 'Route → Choose → Vehicle', val: `${store.regions.length} Corridors`, sub: `${store.packages.length} active vehicle options` },
                 { rel: 'Customer → Send → Email', val: `${store.emails.length} Inquiries`, sub: `${store.emails.filter(e => e.status === 'Open').length} open E-id threads` }
             ].map(item => `
@@ -2725,14 +2760,57 @@
                 </div>
             `).join('');
 
-            renderAdminCharts();
+            document.getElementById('admin-date-from').value = adminDateRange.from;
+            document.getElementById('admin-date-to').value = adminDateRange.to;
+            const filterMessage = document.getElementById('admin-date-filter-message');
+            filterMessage.textContent = adminDateRange.from || adminDateRange.to
+                ? `Showing ${filteredBookings.length} booking${filteredBookings.length === 1 ? '' : 's'} for travel dates ${adminDateRange.from || 'any'} to ${adminDateRange.to || 'any'}.`
+                : 'Showing bookings for all travel dates.';
+            filterMessage.classList.remove('text-red-600');
+            filterMessage.classList.add('text-stone-500');
+
+            renderAdminCharts(filteredBookings);
             renderAdminPackagesTab();
             renderAdminReviewsTab();
-            renderAdminBookingsTab();
+            renderAdminBookingsTab(filteredBookings);
             renderAdminRegionsAndEmailsTab();
         }
 
-        function renderAdminCharts() {
+        function getFilteredAdminBookings() {
+            return store.bookings.filter(booking => {
+                const travelDate = booking.dDate || '';
+                if ((adminDateRange.from || adminDateRange.to) && !/^\d{4}-\d{2}-\d{2}$/.test(travelDate)) {
+                    return false;
+                }
+                return (!adminDateRange.from || travelDate >= adminDateRange.from)
+                    && (!adminDateRange.to || travelDate <= adminDateRange.to);
+            });
+        }
+
+        function applyAdminDateFilter() {
+            if (!assertAdminRole()) return;
+
+            const from = document.getElementById('admin-date-from').value;
+            const to = document.getElementById('admin-date-to').value;
+            const message = document.getElementById('admin-date-filter-message');
+            if (from && to && from > to) {
+                message.textContent = 'The start date must be on or before the end date.';
+                message.classList.remove('text-stone-500');
+                message.classList.add('text-red-600');
+                return;
+            }
+
+            adminDateRange = { from, to };
+            renderAdminDashboard();
+        }
+
+        function clearAdminDateFilter() {
+            if (!assertAdminRole()) return;
+            adminDateRange = { from: '', to: '' };
+            renderAdminDashboard();
+        }
+
+        function renderAdminCharts(bookings) {
             const revCanvas = document.getElementById('adminRevenueChart');
             const typeCanvas = document.getElementById('adminTourTypeChart');
             if (!revCanvas || !typeCanvas || typeof Chart === 'undefined') return;
@@ -2740,15 +2818,28 @@
             if (adminRevChart) adminRevChart.destroy();
             if (adminTypeChart) adminTypeChart.destroy();
 
-            const liveLakhs = +(store.bookings.reduce((s, b) => s + Number(b.amount || 0), 0) / 100000).toFixed(2);
+            const monthlyRevenue = {};
+            bookings.forEach(booking => {
+                const month = (booking.dDate || '').slice(0, 7);
+                if (/^\d{4}-\d{2}$/.test(month)) {
+                    monthlyRevenue[month] = (monthlyRevenue[month] || 0) + Number(booking.amount || 0);
+                }
+            });
+            const revenueMonths = Object.keys(monthlyRevenue).sort();
 
             adminRevChart = new Chart(revCanvas, {
                 type: 'line',
                 data: {
-                    labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec (Live)'],
+                    labels: revenueMonths.map(month => {
+                        const [year, monthNumber] = month.split('-').map(Number);
+                        return new Date(year, monthNumber - 1, 1).toLocaleDateString('en-IN', {
+                            month: 'short',
+                            year: 'numeric'
+                        });
+                    }),
                     datasets: [{
                         label: 'Revenue (₹ Lakhs)',
-                        data: [1.4, 1.85, 2.1, 2.4, 2.75, liveLakhs],
+                        data: revenueMonths.map(month => +(monthlyRevenue[month] / 100000).toFixed(2)),
                         borderColor: '#C27446',
                         backgroundColor: 'rgba(194, 116, 70, 0.14)',
                         borderWidth: 3,
@@ -2946,30 +3037,37 @@
             showToast(`Admin (${state.admin.aId}) deleted review ${reviewId}.`);
         }
 
-        function renderAdminBookingsTab() {
-            document.getElementById('adm-customers-grid').innerHTML = store.customers.map(c => `
+        function renderAdminBookingsTab(bookings) {
+            const customerIds = new Set(bookings.map(booking => booking.cId));
+            const customers = adminDateRange.from || adminDateRange.to
+                ? store.customers.filter(customer => customerIds.has(customer.cId))
+                : store.customers;
+            document.getElementById('adm-customers-grid').innerHTML = customers.map(c => `
                 <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
                     <p class="font-serif text-lg font-semibold text-obsidian">${c.cName}</p>
                     <p class="text-xs text-stone-500 truncate">${c.cEmail}</p>
                 </div>
             `).join('');
 
-            document.getElementById('adm-bookings-tbody').innerHTML = store.bookings.map(b => `
-                <tr>
-                    <td class="py-3.5 px-4 font-mono text-xs font-bold">${b.bookingRef}</td>
-                    <td class="py-3.5 px-4 text-xs">${b.cName}</td>
-                    <td class="py-3.5 px-4 text-xs">${b.pkgTitle}</td>
-                    <td class="py-3.5 px-4 text-xs">${b.route}</td>
-                    <td class="py-3.5 px-4 text-xs tabular-nums">${b.dDate}</td>
-                    <td class="py-3.5 px-4 text-right font-serif text-base font-bold text-terracotta tabular-nums">₹${Number(b.amount).toLocaleString('en-IN')}</td>
-                </tr>
-            `).join('');
+            document.getElementById('adm-bookings-tbody').innerHTML = bookings.length
+                ? bookings.map(b => `
+                    <tr>
+                        <td class="py-3.5 px-4 font-mono text-xs font-bold">${b.bookingRef}</td>
+                        <td class="py-3.5 px-4 text-xs">${b.cName}</td>
+                        <td class="py-3.5 px-4 text-xs">${b.pkgTitle}</td>
+                        <td class="py-3.5 px-4 text-xs">${b.route}</td>
+                        <td class="py-3.5 px-4 text-xs tabular-nums">${b.dDate}</td>
+                        <td class="py-3.5 px-4 text-right font-serif text-base font-bold text-terracotta tabular-nums">₹${Number(b.amount).toLocaleString('en-IN')}</td>
+                    </tr>
+                `).join('')
+                : '<tr><td colspan="6" class="py-8 px-4 text-center text-sm text-stone-500">No bookings match the selected travel dates.</td></tr>';
         }
 
         function exportBookingsCSV() {
             if (!assertAdminRole()) return;
             const headers = ['BookingRef', 'C-id', 'CustomerName', 'P-id', 'PackageTitle', 'D-id', 'Route', 'D-Date', 'AmountINR'];
-            const rows = store.bookings.map(b => [
+            const bookings = getFilteredAdminBookings();
+            const rows = bookings.map(b => [
                 b.bookingRef, b.cId, `"${b.cName}"`, b.pId, `"${b.pkgTitle}"`, b.dId, `"${b.route}"`, b.dDate, b.amount
             ].join(','));
             const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -2979,7 +3077,7 @@
             a.download = `Preetam_Bookings_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast(`Exported ${store.bookings.length} booking records to CSV.`);
+            showToast(`Exported ${bookings.length} booking records to CSV.`);
         }
 
         function renderAdminRegionsAndEmailsTab() {
