@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<html lang="en" class="scroll-smooth overflow-x-hidden">
 
 <head>
     <meta charset="UTF-8">
@@ -192,10 +191,8 @@
                 <!-- Admin Sign In Button OR Active Role Badge -->
                 <button id="nav-unified-auth-btn" onclick="openUnifiedAuthModal('signin')"
                     class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]">
-                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]">
                     <i id="nav-auth-icon" data-lucide="user" class="w-3.5 h-3.5 text-gold shrink-0"></i>
                     <span id="nav-auth-label" class="truncate">Admin Sign In</span>
-                    <span id="nav-auth-label" class="hidden sm:inline truncate">Admin Sign In</span>
                 </button>
 
                 <!-- Sign Out Button (Visible when logged in as Customer or Admin) -->
@@ -293,7 +290,6 @@
         <!-- ==================== 2. FULL-BLEED EDITORIAL HERO & REGION ROUTE SELECTOR ==================== -->
         <section id="home"
             class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
-            class="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-32 pb-8 sm:pb-12 overflow-hidden bg-obsidian">
             <!-- Google Maps location background -->
             <div class="absolute inset-0 z-0 overflow-hidden">
                 <iframe
@@ -316,7 +312,6 @@
 
                 <h1
                     class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
-                    class="font-serif text-3xl sm:text-5xl lg:text-[5.2rem] font-medium text-white leading-[1.06] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
                     Curated Road Trips, Reliable <span class="italic font-normal text-gold">Vehicles</span> & Comfortable
                     Car Travel
                 </h1>
@@ -1210,10 +1205,8 @@
          ========================================================================= -->
     <div id="trip-request-modal"
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-        class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
         <div
             class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
-            class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-editorial-lg relative my-4 sm:my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
             <button type="button" onclick="closeTripRequestModal()" aria-label="Close Trip Request"
                 class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
@@ -1320,10 +1313,8 @@
          ========================================================================= -->
     <div id="booking-modal"
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
-        class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md overflow-y-auto">
         <div
             class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-editorial-lg relative my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
-            class="bg-alabaster text-obsidian rounded-3xl max-w-lg w-full p-5 sm:p-8 shadow-editorial-lg relative my-4 sm:my-8 border border-gold/30 ring-1 ring-inset ring-white/60">
             <button onclick="closeBookingModal()" aria-label="Close Booking Modal"
                 class="absolute top-5 right-5 w-10 h-10 rounded-full bg-ivory hover:bg-obsidian hover:text-white text-obsidian flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
@@ -1392,7 +1383,6 @@
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast"
         class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full bg-obsidian text-white p-4 rounded-2xl shadow-editorial-lg border border-gold/40 flex items-start gap-3.5">
-        class="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm sm:w-full bg-obsidian text-white p-4 rounded-2xl shadow-editorial-lg border border-gold/40 flex items-start gap-3.5">
         <div
             class="w-9 h-9 rounded-full bg-terracotta/20 text-gold flex items-center justify-center shrink-0 mt-0.5 font-serif font-bold text-sm">
             PT
@@ -1820,7 +1810,6 @@
             const regionCustDisplay = document.getElementById('region-customer-display');
 
             authBtn.className = 'inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full border text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]';
-            authBtn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full border text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold max-w-[165px] sm:max-w-[230px]';
 
             if (state.role === 'admin' && state.admin) {
                 authBtn.classList.add('bg-emerald-950/85', 'border-emerald-400/50', 'text-emerald-200');
