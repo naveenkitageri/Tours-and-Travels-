@@ -170,8 +170,6 @@
                 <a href="#estimator" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Tailor
                     Trip</a>
-                <a href="#my-bookings" onclick="ensureStorefrontView()"
-                    class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Vehicle Requests</a>
                 <a href="#reviews" onclick="ensureStorefrontView()"
                     class="text-xs uppercase tracking-[0.15em] font-medium text-stone-300 hover:text-gold transition-colors">Reviews</a>
                 <a href="#email-section" onclick="ensureStorefrontView()"
@@ -210,15 +208,6 @@
                         class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
                 </button>
 
-                <!-- Booked Packages Counter -->
-                <a id="nav-bookings-pill" href="#my-bookings" onclick="ensureStorefrontView()"
-                    aria-label="Vehicle Requests"
-                    class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-terracotta hover:bg-terracotta-dark text-white flex items-center justify-center shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
-                    <i data-lucide="briefcase" class="w-4 h-4"></i>
-                    <span id="bookings-badge"
-                        class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-obsidian border border-gold text-gold text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
-                </a>
-
                 <!-- Mobile Drawer Button -->
                 <button id="mobile-menu-btn" aria-label="Open Navigation Menu"
                     class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold">
@@ -254,14 +243,11 @@
                     <a href="#estimator" onclick="ensureStorefrontView()"
                         class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">03.
                         Tailor Your Journey</a>
-                    <a href="#my-bookings" onclick="ensureStorefrontView()"
-                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04.
-                        Vehicle Requests</a>
                     <a href="#reviews" onclick="ensureStorefrontView()"
-                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05.
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">04.
                         Road Trip Reviews</a>
                     <a href="#email-section" onclick="ensureStorefrontView()"
-                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">06.
+                        class="mobile-nav-link block py-2.5 px-4 rounded-2xl text-base font-serif hover:bg-white/5 hover:text-gold transition-colors">05.
                         Send Email</a>
                 </nav>
             </div>
@@ -547,27 +533,6 @@
             </div>
         </section>
 
-        <!-- ==================== 5. MY BOOKINGS (Customer C-id <-> Book <-> Package P-id & Region D-id) ==================== -->
-        <section id="my-bookings" class="py-20 sm:py-24 bg-alabaster border-b border-obsidian/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-terracotta font-bold text-xs uppercase tracking-[0.28em]">04. Customer ↔
-                                Vehicle Request Ledger</span>
-                        </div>
-                        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-obsidian mt-2">
-                            My Vehicle <span class="italic font-normal text-terracotta">Requests</span>
-                        </h2>
-                    </div>
-                </div>
-
-                <div id="bookings-ledger-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Dynamically populated with booked packages -->
-                </div>
-            </div>
-        </section>
-
         <!-- ==================== 6. REVIEWS SECTION (Review-id, Rating, Comment, C-id -> For -> Package P-id) ==================== -->
         <section id="reviews" class="py-20 sm:py-28 bg-alabaster text-obsidian relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -688,8 +653,6 @@
                             <li><a href="#packages" class="hover:text-gold transition-colors">Vehicle Options </a></li>
                             <li><a href="#estimator" class="hover:text-gold transition-colors">Vehicle Fare Estimator</a>
                             </li>
-                            <li><a href="#my-bookings" class="hover:text-gold transition-colors">Vehicle Requests
-                                    </a></li>
                             <li><a href="#reviews" class="hover:text-gold transition-colors">Road Trip Reviews </a></li>
                             <li><button onclick="openUnifiedAuthModal('signin')"
                                     class="hover:text-gold transition-colors">Admin Sign In</button></li>
@@ -1875,7 +1838,8 @@
             const relevantBookings = state.role === 'customer' && state.customer
                 ? store.bookings.filter(b => b.cId === state.customer.cId)
                 : store.bookings;
-            document.getElementById('bookings-badge').textContent = relevantBookings.length;
+            const bookingsBadge = document.getElementById('bookings-badge');
+            if (bookingsBadge) bookingsBadge.textContent = relevantBookings.length;
             document.getElementById('shortlist-badge').textContent = shortlistIds.length;
         }
 
@@ -2330,6 +2294,7 @@
 
         function renderBookingsLedger() {
             const container = document.getElementById('bookings-ledger-container');
+            if (!container) return;
             const list = state.role === 'customer' && state.customer
                 ? store.bookings.filter(b => b.cId === state.customer.cId)
                 : store.bookings;
