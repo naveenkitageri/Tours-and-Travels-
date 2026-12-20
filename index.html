@@ -278,13 +278,9 @@
             class="relative min-h-screen flex flex-col justify-between pt-28 sm:pt-32 pb-10 sm:pb-12 overflow-hidden bg-obsidian">
             <!-- Google Maps location background -->
             <div class="absolute inset-0 z-0 overflow-hidden">
-                <iframe
-                    src="https://www.google.com/maps?q=Hubballi%2C%20Karnataka&z=12&output=embed"
-                    title="Map showing Hubballi, Karnataka"
-                    loading="eager"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    class="w-full h-full border-0 pointer-events-none opacity-70"
-                    aria-hidden="true"></iframe>
+                <iframe src="https://www.google.com/maps?q=Hubballi%2C%20Karnataka&z=12&output=embed"
+                    title="Map showing Hubballi, Karnataka" loading="eager" referrerpolicy="no-referrer-when-downgrade"
+                    class="w-full h-full border-0 pointer-events-none opacity-70" aria-hidden="true"></iframe>
                 <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/65 to-obsidian"></div>
             </div>
 
@@ -298,13 +294,15 @@
 
                 <h1
                     class="font-serif text-4xl sm:text-6xl lg:text-[5.2rem] font-medium text-white leading-[1.04] tracking-tight max-w-5xl mx-auto mb-5 animate-fade-up">
-                    Curated Road Trips, Reliable <span class="italic font-normal text-gold">Vehicles</span> & Comfortable
+                    Curated Road Trips, Reliable <span class="italic font-normal text-gold">Vehicles</span> &
+                    Comfortable
                     Car Travel
                 </h1>
 
                 <p
                     class="text-sm sm:text-lg text-stone-200/90 max-w-2xl mx-auto mb-9 font-normal leading-relaxed animate-fade-up">
-                    We arrange road trips with the right car for your group. Call, message, or book your journey with us.
+                    We arrange road trips with the right car for your group. Call, message, or book your journey with
+                    us.
                 </p>
 
                 <!-- Quick contact and booking actions -->
@@ -382,7 +380,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-bold">Selected Region
                                     Route</span>
-                                    
+
                             </div>
                             <p id="banner-route-text" class="font-serif text-xl text-white mt-0.5">Hubballi (HBX) →
                                 Maharashtra</p>
@@ -421,11 +419,16 @@
                         <button data-tour-type="all"
                             class="tour-filter-btn active px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-obsidian text-white shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">All
                             Vehicles</button>
+                        <button data-tour-type="Sedan"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Sedan</button>
                         <button data-tour-type="Family MPV"
                             class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Innova
                             Crysta</button>
                         <button data-tour-type="SUV"
-                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">SUV</button>
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Ertiga</button>
+                        <button data-tour-type="Group Van"
+                            class="tour-filter-btn px-4 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-semibold bg-white text-obsidian border border-obsidian/10 hover:bg-obsidian hover:text-white transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">Tempo
+                            Traveller</button>
                     </div>
                 </div>
 
@@ -465,8 +468,10 @@
                                 Select Car Type</label>
                             <select id="est-car-select" onchange="recalcEstimator()"
                                 class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/20 text-white text-sm font-medium focus:outline-none focus:border-gold [&>option]:bg-obsidian [&>option]:text-white">
-                                <option value="Maruti Suzuki Swift" data-rate="10">Maruti Suzuki Swift — ₹10 / km</option>
-                                <option value="Sedan (Dzire / Etios)" data-rate="12" selected>Sedan (Dzire / Etios) — ₹12 / km</option>
+                                <option value="Maruti Suzuki Swift" data-rate="10">Maruti Suzuki Swift — ₹10 / km
+                                </option>
+                                <option value="Sedan (Dzire / Etios)" data-rate="12" selected>Sedan (Dzire / Etios) —
+                                    ₹12 / km</option>
                                 <option value="SUV (Ertiga / XUV)" data-rate="16">SUV (Ertiga / XUV) — ₹16 / km</option>
                                 <option value="Innova Crysta" data-rate="18">Innova Crysta — ₹18 / km</option>
                                 <option value="Tempo Traveller" data-rate="24">Tempo Traveller — ₹24 / km</option>
@@ -479,8 +484,8 @@
                                 <label for="est-distance-input"
                                     class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">2. Enter
                                     Distance (km)</label>
-                                <span id="est-rate-badge"
-                                    class="text-xs font-semibold text-gold tabular-nums">₹12 / km</span>
+                                <span id="est-rate-badge" class="text-xs font-semibold text-gold tabular-nums">₹12 /
+                                    km</span>
                             </div>
                             <div class="relative">
                                 <input type="number" id="est-distance-input" min="1" step="1" value="100"
@@ -500,7 +505,8 @@
                                 <div>
                                     <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-bold">Total
                                         Travel Charges</span>
-                                    <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Sedan (Dzire / Etios) • 100 km</h3>
+                                    <h3 id="est-summary-title" class="font-serif text-2xl text-white mt-0.5">Sedan
+                                        (Dzire / Etios) • 100 km</h3>
                                 </div>
                             </div>
 
@@ -515,7 +521,8 @@
                                 <li class="flex items-center gap-2"><i data-lucide="check"
                                         class="w-4 h-4 text-gold shrink-0"></i> Selected Road Route</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check"
-                                        class="w-4 h-4 text-gold shrink-0"></i> Vehicle and driver arranged for the route
+                                        class="w-4 h-4 text-gold shrink-0"></i> Vehicle and driver arranged for the
+                                    route
                                 </li>
                                 <li class="flex items-center gap-2"><i data-lucide="check"
                                         class="w-4 h-4 text-gold shrink-0"></i> Accommodation and meals are not included
@@ -545,7 +552,7 @@
                                 Review</span>
                         </div>
                         <h3 class="font-serif text-3xl font-medium text-white mb-2">Share Your Journey</h3>
-                        
+
 
                         <form id="review-form" class="space-y-4">
                             <div>
@@ -588,7 +595,7 @@
 
                             <button type="submit"
                                 class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-[0.18em] shadow-lg transition-all">
-                                Publish Review 
+                                Publish Review
                             </button>
                         </form>
                     </div>
@@ -649,9 +656,10 @@
                             Navigation</h4>
                         <ul class="space-y-2.5 text-sm text-stone-400">
                             <li><a href="#region-section" class="hover:text-gold transition-colors">Region & Routes
-                                    </a></li>
+                                </a></li>
                             <li><a href="#packages" class="hover:text-gold transition-colors">Vehicle Options </a></li>
-                            <li><a href="#estimator" class="hover:text-gold transition-colors">Vehicle Fare Estimator</a>
+                            <li><a href="#estimator" class="hover:text-gold transition-colors">Vehicle Fare
+                                    Estimator</a>
                             </li>
                             <li><a href="#reviews" class="hover:text-gold transition-colors">Road Trip Reviews </a></li>
                             <li><button onclick="openUnifiedAuthModal('signin')"
@@ -666,7 +674,8 @@
                             <h4 class="text-white font-semibold text-xs uppercase tracking-[0.2em]">Send Concierge Email
                             </h4>
                         </div>
-                        <p class="text-xs text-stone-400 mb-4">Submit your contact details to generate a tracked inquiry.</p>
+                        <p class="text-xs text-stone-400 mb-4">Submit your contact details to generate a tracked
+                            inquiry.</p>
                         <form id="email-entity-form" class="space-y-3">
                             <div>
                                 <input type="text" id="e-contact-input" required
@@ -711,7 +720,7 @@
                             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Authorized Admin Session
                         </span>
-                        
+
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl font-medium text-white leading-tight">
                         Preetam <span class="italic text-gold">Executive Command</span>
@@ -741,13 +750,15 @@
                     class="flex flex-col sm:flex-row sm:items-end gap-3">
                     <div class="flex-1">
                         <label for="admin-date-from"
-                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date from</label>
+                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date
+                            from</label>
                         <input type="date" id="admin-date-from"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                     </div>
                     <div class="flex-1">
                         <label for="admin-date-to"
-                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date to</label>
+                            class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Travel date
+                            to</label>
                         <input type="date" id="admin-date-to"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                     </div>
@@ -789,7 +800,7 @@
                     </div>
                     <p id="adm-kpi-packages"
                         class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0</p>
-                    
+
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
@@ -801,7 +812,7 @@
                     </div>
                     <p id="adm-kpi-cust-book"
                         class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tabular-nums">0 / 0</p>
-                    
+
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 border border-obsidian/10 shadow-editorial">
@@ -855,11 +866,11 @@
                 <div class="p-4 sm:p-6 bg-ivory border-b border-obsidian/10 flex flex-wrap items-center gap-2">
                     <button onclick="switchAdminSubTab('packages')" data-admtab="packages"
                         class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        02. Packages 
+                        02. Packages
                     </button>
                     <button onclick="switchAdminSubTab('reviews')" data-admtab="reviews"
                         class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        03. Reviews 
+                        03. Reviews
                     </button>
                     <button onclick="switchAdminSubTab('bookings')" data-admtab="bookings"
                         class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
@@ -867,7 +878,7 @@
                     </button>
                     <button onclick="switchAdminSubTab('regions-emails')" data-admtab="regions-emails"
                         class="adm-subtab-btn px-4 py-2.5 rounded-full bg-white text-obsidian border border-obsidian/10 text-xs font-bold uppercase tracking-wider transition-all">
-                        05. Regions  & Emails 
+                        05. Regions & Emails
                     </button>
                 </div>
 
@@ -935,7 +946,7 @@
                                     <div>
                                         <label
                                             class="block text-[10px] font-bold uppercase tracking-wider text-stone-600 mb-1">Region
-                                             *</label>
+                                            *</label>
                                         <select id="adm-pkg-did"
                                             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm"></select>
                                     </div>
@@ -984,8 +995,8 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h4 class="font-serif text-2xl font-semibold text-obsidian">Customer Reviews Moderation (<span
                                 id="adm-rev-total" class="tabular-nums">0</span>)</h4>
-                        <span class="er-chip font-mono text-xs text-terracotta">Admin  — Manage — Review
-                            </span>
+                        <span class="er-chip font-mono text-xs text-terracotta">Admin — Manage — Review
+                        </span>
                     </div>
                     <div id="adm-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
@@ -1019,8 +1030,8 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4 bg-obsidian text-white rounded-2xl p-5 h-fit">
                             <h4 class="font-serif text-xl font-semibold text-gold mb-1">Add Region Corridor</h4>
-                            <p class="text-xs text-stone-300 mb-4">Creates a new <code
-                                    class="text-gold">Region </code> route.</p>
+                            <p class="text-xs text-stone-300 mb-4">Creates a new <code class="text-gold">Region </code>
+                                route.</p>
                             <form id="adm-add-region-form" class="space-y-3">
                                 <input type="text" id="adm-reg-source" required
                                     placeholder="D-Source (e.g., Hubballi HBX)"
@@ -1032,7 +1043,7 @@
                                     class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm placeholder:text-stone-400">
                                 <button type="submit"
                                     class="w-full py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-bold text-xs uppercase tracking-wider">
-                                    Add Region 
+                                    Add Region
                                 </button>
                             </form>
                         </div>
@@ -1096,7 +1107,8 @@
             <div class="mb-5 pr-8">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Admin Portal</span>
-                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Authorized Personnel</span>
+                    <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Authorized
+                        Personnel</span>
                 </div>
                 <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Admin Sign In</h3>
                 <p class="text-xs text-stone-500 mt-0.5">Administrator access only.</p>
@@ -1112,7 +1124,8 @@
             <!-- ADMIN SIGN IN FORM -->
             <form id="signin-form" class="space-y-4">
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Admin Email or
+                    <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Admin
+                        Email or
                         Account ID *</label>
                     <input type="text" id="signin-login" required placeholder="admin@preetamtours.in or ADM-01"
                         class="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-sm focus:outline-none focus:border-terracotta">
@@ -1137,7 +1150,8 @@
 
                 <!-- Quick-Fill Admin Demo Credential -->
                 <div class="pt-3 border-t border-obsidian/10 space-y-2">
-                    <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-stone-400 block">Quick-Fill Admin
+                    <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-stone-400 block">Quick-Fill
+                        Admin
                         Credentials</span>
                     <button type="button" onclick="fillUnifiedDemo('admin')"
                         class="w-full px-3 py-2 rounded-xl bg-ivory hover:bg-obsidian hover:text-white text-left transition-colors border border-obsidian/10">
@@ -1219,7 +1233,6 @@
                     <select id="trip-trip-type" required
                         class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                         <option value="">Select trip type</option>
-                        <option value="One-way">One-way</option>
                         <option value="Round trip">Round trip</option>
                         <option value="Local rental">Local rental</option>
                     </select>
@@ -1248,10 +1261,11 @@
                         <select id="trip-vehicle-type" required
                             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                             <option value="">Select vehicle</option>
-                            <option value="Sedan">Sedan</option>
-                            <option value="SUV">SUV</option>
-                            <option value="Innova Crysta">Innova Crysta</option>
-                            <option value="Maruti Suzuki Swift">Maruti Suzuki Swift</option>
+                            <option value="Etios (4 Seater)">Etios (4 Seater)</option>
+                            <option value="Dzire (4 Seater)">Dzire (4 Seater)</option>
+                            <option value="Innova Crysta">Innova Crysta (7 seater)</option>
+                            <option value="Ertiga (7 Seater)">Ertiga (7 Seater)</option>
+                            <option value="Tempo Traveller (12+1)">Tempo Traveller (12+1)</option>
                         </select>
                     </div>
                     <div>
@@ -1288,7 +1302,7 @@
                     <span class="text-terracotta font-bold text-xs uppercase tracking-[0.22em]">Confirm
                         Reservation</span>
                     <span class="er-chip px-2 py-0.5 rounded bg-obsidian text-gold font-mono text-[10px]">Customer
-                         — Book — Package </span>
+                        — Book — Package </span>
                 </div>
                 <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Request a Vehicle</h3>
                 <p class="text-sm text-stone-600 mt-1">The quoted amount covers vehicle travel only, not accommodation,
@@ -1318,20 +1332,20 @@
                     <div>
                         <label
                             class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Departure
-                            Date  *</label>
+                            Date *</label>
                         <input type="date" id="book-ddate" required
                             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-xs tabular-nums">
                     </div>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
-                        Name  *</label>
+                        Name *</label>
                     <input type="text" id="book-cname" required placeholder="Aarav Sharma"
                         class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold uppercase tracking-[0.16em] text-stone-600 mb-1">Customer
-                        Email  *</label>
+                        Email *</label>
                     <input type="email" id="book-cemail" required placeholder="aarav@preetamtours.in"
                         class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm">
                 </div>
@@ -1447,49 +1461,70 @@
             ],
             packages: [
                 {
+                    pId: 'PKG-506',
+                    title: 'Etios',
+                    tourType: 'Sedan',
+                    capacity: '4 Passengers',
+                    ratePerKm: 12,
+                    amount: 6000,
+                    dId: 'REG-201',
+                    cId: 'CUST-1001',
+                    duration: '4 Passengers',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Toyota_Etios_1.5_XS_Sedan_2015.jpg/1280px-Toyota_Etios_1.5_XS_Sedan_2015.jpg',
+                    summary: 'Reliable 4-passenger AC sedan for comfortable city and outstation road trips. Accommodation, meals, and other expenses are not included.'
+                },
+                {
+                    pId: 'PKG-507',
+                    title: 'Dzire',
+                    tourType: 'Sedan',
+                    capacity: '4 Passengers',
+                    ratePerKm: 12,
+                    amount: 6000,
+                    dId: 'REG-203',
+                    cId: 'CUST-1003',
+                    duration: '4 Passengers',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Maruti_Suzuki_Dzire_VXi_VVT.JPG/1280px-Maruti_Suzuki_Dzire_VXi_VVT.JPG',
+                    summary: 'Fuel-efficient 4-passenger compact sedan ideal for small families and highway travel. Accommodation, meals, and other expenses are not included.'
+                },
+                {
                     pId: 'PKG-501',
                     title: 'Innova Crysta',
                     tourType: 'Family MPV',
-                    amount: 38500,
+                    capacity: '7 Passengers',
+                    ratePerKm: 18,
+                    amount: 9000,
                     dId: 'REG-201',
                     cId: 'CUST-1001',
-                    duration: '6 Days / 5 Nights',
+                    duration: '7 Passengers',
                     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg',
-                    summary: 'Comfortable 6–7 seat MPV for family road trips. Accommodation, meals, and other expenses are not included.'
+                    summary: 'Comfortable 7-passenger MPV for family road trips and long-distance travel. Accommodation, meals, and other expenses are not included.'
                 },
                 {
                     pId: 'PKG-502',
-                    title: 'Premium SUV',
+                    title: 'Ertiga',
                     tourType: 'SUV',
-                    amount: 54000,
+                    capacity: '7 Passengers',
+                    ratePerKm: 16,
+                    amount: 8000,
                     dId: 'REG-202',
                     cId: 'CUST-1002',
-                    duration: '7 Days / 6 Nights',
-                    image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
+                    duration: '7 Passengers',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2022_Suzuki_Ertiga_GX_Hybrid.jpg/1280px-2022_Suzuki_Ertiga_GX_Hybrid.jpg',
+                    summary: 'Spacious 7-passenger MPV/SUV suited for families and weekend highway getaways. Accommodation, meals, and other expenses are not included.'
                 },
                 {
-                    pId: 'PKG-504',
-                    title: 'Maldives Baa Atoll Overwater Escape',
-                    tourType: 'Coastal Retreat',
-                    amount: 118000,
+                    pId: 'PKG-508',
+                    title: 'Tempo Traveller',
+                    tourType: 'Group Van',
+                    capacity: '12+1 Passengers',
+                    ratePerKm: 24,
+                    amount: 12000,
                     dId: 'REG-204',
                     cId: 'CUST-1042',
-                    duration: '5 Days / 4 Nights',
-                    image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'Overwater pool villa with floating breakfast, speedboat transfers, and candlelit beach dinner.'
+                    duration: '12+1 Passengers',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Force_Traveller_Luxury.jpg/1280px-Force_Traveller_Luxury.jpg',
+                    summary: 'Spacious 12+1 seater group traveller for large families and group road trips. Accommodation, meals, and other expenses are not included.'
                 },
-                {
-                    pId: 'PKG-505',
-                    title: 'Swiss Glacier Express & Lucerne Luxe',
-                    tourType: 'International Luxe',
-                    amount: 165000,
-                    dId: 'REG-205',
-                    cId: 'CUST-1003',
-                    duration: '8 Days / 7 Nights',
-                    image: 'https://images.unsplash.com/photo-1527668752968-14dc70a27c95?auto=format&fit=crop&w=1000&q=85',
-                    summary: 'First-class Swiss rail pass, Jungfraujoch excursion, and 4-star lakefront boutique hotels.'
-                }
             ],
             bookings: [
                 {
@@ -1559,8 +1594,7 @@
         };
 
         const ROAD_TRIP_REGION_IDS = ['REG-201', 'REG-202', 'REG-203', 'REG-204'];
-        const ROAD_TRIP_PACKAGE_IDS = ['PKG-501', 'PKG-502'];
-
+        const ROAD_TRIP_PACKAGE_IDS = ['PKG-506', 'PKG-507', 'PKG-501', 'PKG-502', 'PKG-508'];
         let store = loadStore();
         let shortlistIds = loadShortlist();
         let activeRegion = {
@@ -1586,47 +1620,55 @@
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     const packageUpdates = {
+                        'PKG-506': {
+                            title: 'Etios',
+                            tourType: 'Sedan',
+                            capacity: '4 Passengers',
+                            ratePerKm: 12,
+                            amount: 6000,
+                            duration: '4 Passengers',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Toyota_Etios_1.5_XS_Sedan_2015.jpg/1280px-Toyota_Etios_1.5_XS_Sedan_2015.jpg',
+                            summary: 'Reliable 4-passenger AC sedan for comfortable city and outstation road trips. Accommodation, meals, and other expenses are not included.'
+                        },
+                        'PKG-507': {
+                            title: 'Dzire',
+                            tourType: 'Sedan',
+                            capacity: '4 Passengers',
+                            ratePerKm: 12,
+                            amount: 6000,
+                            duration: '4 Passengers',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Maruti_Suzuki_Dzire_VXi_VVT.JPG/1280px-Maruti_Suzuki_Dzire_VXi_VVT.JPG',
+                            summary: 'Fuel-efficient 4-passenger compact sedan ideal for small families and highway travel. Accommodation, meals, and other expenses are not included.'
+                        },
                         'PKG-501': {
                             title: 'Innova Crysta',
                             tourType: 'Family MPV',
+                            capacity: '7 Passengers',
+                            ratePerKm: 18,
+                            amount: 9000,
+                            duration: '7 Passengers',
                             image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg',
-                            summary: 'Comfortable 6–7 seat MPV for family road trips. Accommodation, meals, and other expenses are not included.'
+                            summary: 'Comfortable 7-passenger MPV for family road trips and long-distance travel. Accommodation, meals, and other expenses are not included.'
                         },
                         'PKG-502': {
-                            title: 'Premium SUV',
+                            title: 'Ertiga',
                             tourType: 'SUV',
-                            image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85',
-                            summary: 'Spacious SUV for families and long-distance road trips. Accommodation, meals, and other expenses are not included.'
-                        }
-                    };
-                    const reviewUpdates = {
-                        'REV-801': 'Preetam arranged our Hubballi-to-Maharashtra road trip with a comfortable car and smooth driver support.',
-                        'REV-802': 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.'
-                    };
-                    const regionUpdates = {
-                        'REG-201': {
-                            dSource: 'Hubballi (HBX)',
-                            dDestination: 'Maharashtra',
-                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/1280px-Mumbai_03-2016_30_Gateway_of_India.jpg',
-                            description: 'Road travel from Hubballi to Maharashtra with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                            capacity: '7 Passengers',
+                            ratePerKm: 16,
+                            amount: 8000,
+                            duration: '7 Passengers',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2022_Suzuki_Ertiga_GX_Hybrid.jpg/1280px-2022_Suzuki_Ertiga_GX_Hybrid.jpg',
+                            summary: 'Spacious 7-passenger MPV/SUV suited for families and weekend highway getaways. Accommodation, meals, and other expenses are not included.'
                         },
-                        'REG-202': {
-                            dSource: 'Hubballi (HBX)',
-                            dDestination: 'Mysore',
-                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/1280px-Mysore_Palace_Morning.jpg',
-                            description: 'Road travel from Hubballi to Mysore with a suitable vehicle. Accommodation is arranged separately by the customer.'
-                        },
-                        'REG-203': {
-                            dSource: 'Hubballi (HBX)',
-                            dDestination: 'Udupi',
-                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Udupi_Sri_Krishna_Matha_Temple.jpg/1280px-Udupi_Sri_Krishna_Matha_Temple.jpg',
-                            description: 'Road travel from Hubballi to Udupi with a suitable vehicle. Accommodation is arranged separately by the customer.'
-                        },
-                        'REG-204': {
-                            dSource: 'Hubballi (HBX)',
-                            dDestination: 'Kerala',
-                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kerala_backwaters%2C_Houseboat%2C_India.jpg/1280px-Kerala_backwaters%2C_Houseboat%2C_India.jpg',
-                            description: 'Road travel from Hubballi to Kerala with a suitable vehicle. Accommodation is arranged separately by the customer.'
+                        'PKG-508': {
+                            title: 'Tempo Traveller',
+                            tourType: 'Group Van',
+                            capacity: '12+1 Passengers',
+                            ratePerKm: 24,
+                            amount: 12000,
+                            duration: '12+1 Passengers',
+                            image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Force_Traveller_Luxury.jpg/1280px-Force_Traveller_Luxury.jpg',
+                            summary: 'Spacious 12+1 seater group traveller for large families and group road trips. Accommodation, meals, and other expenses are not included.'
                         }
                     };
 
@@ -1638,6 +1680,12 @@
                         ...pkg,
                         ...(packageUpdates[pkg.pId] || {})
                     })).filter(pkg => pkg.pId !== 'PKG-503');
+                    ROAD_TRIP_PACKAGE_IDS.forEach(reqId => {
+                        if (!parsed.packages.some(p => p.pId === reqId)) {
+                            const seedPkg = defaultStore.packages.find(p => p.pId === reqId);
+                            if (seedPkg) parsed.packages.push(JSON.parse(JSON.stringify(seedPkg)));
+                        }
+                    });
                     parsed.reviews = (parsed.reviews || []).map(review => ({
                         ...review,
                         comment: reviewUpdates[review.reviewId] || review.comment
@@ -1798,7 +1846,7 @@
                 mobileSignoutBtn.classList.remove('hidden');
 
                 if (heroPill) heroPill.textContent = `A-id: ${state.admin.aId} (${state.admin.aName})`;
-                if (regionCustDisplay)                 regionCustDisplay.textContent = state.admin.aName;
+                if (regionCustDisplay) regionCustDisplay.textContent = state.admin.aName;
             } else if (state.role === 'customer' && state.customer) {
                 authBtn.classList.add('bg-white/15', 'border-gold/40', 'text-white');
                 authIcon.setAttribute('data-lucide', 'user-check');
@@ -1815,7 +1863,7 @@
                 mobileSwitchBtn.classList.add('hidden');
                 mobileSignoutBtn.classList.remove('hidden');
 
-                if (regionCustDisplay)                 regionCustDisplay.textContent = state.customer.cName;
+                if (regionCustDisplay) regionCustDisplay.textContent = state.customer.cName;
             } else {
                 authBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'border-white/15', 'text-white');
                 authIcon.setAttribute('data-lucide', 'user');
@@ -2002,10 +2050,10 @@
             grid.innerHTML = store.regions
                 .filter(reg => ROAD_TRIP_REGION_IDS.includes(reg.dId))
                 .map((reg, idx) => {
-                const isSelected = activeRegion.dId === reg.dId;
-                const spanClass = reg.bentoSpan || (idx === 0 ? 'lg:col-span-7 md:col-span-2' : 'lg:col-span-4 md:col-span-1');
-                const imgUrl = reg.image || 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85';
-                return `
+                    const isSelected = activeRegion.dId === reg.dId;
+                    const spanClass = reg.bentoSpan || (idx === 0 ? 'lg:col-span-7 md:col-span-2' : 'lg:col-span-4 md:col-span-1');
+                    const imgUrl = reg.image || 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=85';
+                    return `
                     <article onclick="selectRegionCard('${reg.dId}')" class="${spanClass} cursor-pointer relative rounded-3xl overflow-hidden group shadow-editorial hover:shadow-editorial-lg transition-all duration-500 border-2 ${isSelected ? 'border-terracotta ring-4 ring-terracotta/20' : 'border-obsidian/10'} bg-obsidian">
                         <img src="${imgUrl}" onerror="this.onerror=null;this.src='https://placehold.co/900x600/101512/C8965A?text=Preetam+Region';" alt="${reg.dDestination}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-85">
                         <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/35 to-transparent"></div>
@@ -2025,19 +2073,30 @@
                         </div>
                     </article>
                 `;
-            }).join('');
+                }).join('');
         }
 
         function renderPackagesGrid() {
             const grid = document.getElementById('packages-grid');
-            const filtered = activeTourTypeFilter === 'all'
+            const filtered = (activeTourTypeFilter === 'all'
                 ? store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId))
-                : store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId) && p.tourType === activeTourTypeFilter);
+                : store.packages.filter(p => ROAD_TRIP_PACKAGE_IDS.includes(p.pId) && p.tourType === activeTourTypeFilter))
+                .sort((a, b) => ROAD_TRIP_PACKAGE_IDS.indexOf(a.pId) - ROAD_TRIP_PACKAGE_IDS.indexOf(b.pId));
 
             grid.innerHTML = filtered.map(pkg => {
                 const linkedReg = store.regions.find(r => r.dId === pkg.dId) || store.regions[0];
                 const imgUrl = pkg.image || 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85';
                 const isSaved = shortlistIds.includes(pkg.pId);
+                const capacityLabel = pkg.capacity || pkg.duration || '4 Passengers';
+                const fareHtml = pkg.ratePerKm
+                    ? `₹${Number(pkg.ratePerKm).toLocaleString('en-IN')}<span class="text-sm font-sans font-medium text-stone-500"> / km</span>`
+                    : `₹${Number(pkg.amount).toLocaleString('en-IN')}`;
+                const modalLabel = pkg.ratePerKm
+                    ? `${pkg.title} (${capacityLabel} • ₹${pkg.ratePerKm}/km, 500 km est.)`
+                    : null;
+                const bookingClick = modalLabel
+                    ? `openBookingModal('${pkg.pId}', null, '${modalLabel}')`
+                    : `openBookingModal('${pkg.pId}')`;
                 return `
                     <article class="bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-editorial hover:shadow-editorial-lg hover:-translate-y-1 transition-all duration-500 flex flex-col group">
                         <div class="relative h-60 overflow-hidden">
@@ -2052,7 +2111,10 @@
                                 </button>
                             </div>
                             <div class="absolute bottom-4 left-5 right-5 text-white flex items-center justify-between text-xs tabular-nums">
-                                <span>${pkg.duration || '5 Days / 4 Nights'}</span>
+                                <span class="inline-flex items-center gap-1.5 font-semibold">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-gold"></i>
+                                    ${capacityLabel}
+                                </span>
                             </div>
                         </div>
 
@@ -2062,15 +2124,19 @@
                                     Route: ${activeRegion.dSource} → <strong class="text-obsidian">${linkedReg ? linkedReg.dDestination : activeRegion.dDestination}</strong>
                                 </div>
                                 <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">${pkg.title}</h3>
+                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ivory border border-obsidian/10 text-xs font-semibold text-obsidian mb-3 tabular-nums">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-terracotta shrink-0"></i>
+                                    <span>Capacity: ${capacityLabel}</span>
+                                </div>
                                 <p class="text-stone-600 text-sm leading-relaxed mb-5">${pkg.summary}</p>
                             </div>
 
                             <div class="pt-4 border-t border-obsidian/10 flex items-center justify-between gap-3">
                                 <div>
                                     <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Vehicle Fare Only</span>
-                                    <span class="font-serif text-2xl sm:text-3xl font-bold text-obsidian tabular-nums">₹${Number(pkg.amount).toLocaleString('en-IN')}</span>
+                                    <span class="font-serif text-2xl sm:text-3xl font-bold text-obsidian lining-nums tabular-nums">${fareHtml}</span>
                                 </div>
-                                <button onclick="openBookingModal('${pkg.pId}')" class="px-5 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.15em] font-bold transition-colors shadow-md">
+                                <button onclick="${bookingClick}" class="px-5 py-3 rounded-full bg-obsidian hover:bg-terracotta text-white text-xs uppercase tracking-[0.15em] font-bold transition-colors shadow-md">
                                     Request Vehicle
                                 </button>
                             </div>
@@ -2380,10 +2446,10 @@
             container.innerHTML = store.reviews
                 .filter(rev => ROAD_TRIP_PACKAGE_IDS.includes(rev.pId))
                 .map(rev => {
-                const pkg = store.packages.find(p => p.pId === rev.pId);
-                const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
-                const verifierId = rev.verifiedAdminId || 'ADM-01';
-                return `
+                    const pkg = store.packages.find(p => p.pId === rev.pId);
+                    const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+                    const verifierId = rev.verifiedAdminId || 'ADM-01';
+                    return `
                     <div class="bg-obsidian/80 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
@@ -2400,7 +2466,7 @@
                         </div>
                     </div>
                 `;
-            }).join('');
+                }).join('');
         }
 
         // EMAIL ENTITY FORM
