@@ -1577,7 +1577,7 @@
                     comment: 'The Hubballi-to-Mysore road trip was well planned with a punctual chauffeur and comfortable vehicle throughout.',
                     verifiedByAdmin: true,
                     verifiedAdminId: 'ADM-01'
-                }
+                },
                 {
                     reviewId: 'REV-803',
                     pId: 'PKG-506',
@@ -3203,7 +3203,8 @@
             `).join('');
         }
 
-        document.getElementById('adm-add-region-form').addEventListener('submit', (e) => {
+        const admAddRegionForm = document.getElementById('adm-add-region-form');
+        if (admAddRegionForm) admAddRegionForm.addEventListener('submit', (e) => {
             e.preventDefault();
             if (!assertAdminRole()) return;
             const dSource = document.getElementById('adm-reg-source').value.trim();
