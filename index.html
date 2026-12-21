@@ -3136,18 +3136,22 @@
         }
 
         function renderAdminBookingsTab(bookings) {
+            const custGrid = document.getElementById('adm-customers-grid');
+            const bookingsTbody = document.getElementById('adm-bookings-tbody');
+            if (!custGrid || !bookingsTbody) return;
+
             const customerIds = new Set(bookings.map(booking => booking.cId));
             const customers = adminDateRange.from || adminDateRange.to
                 ? store.customers.filter(customer => customerIds.has(customer.cId))
                 : store.customers;
-            document.getElementById('adm-customers-grid').innerHTML = customers.map(c => `
+            custGrid.innerHTML = customers.map(c => `
                 <div class="p-4 rounded-2xl bg-alabaster border border-obsidian/10">
                     <p class="font-serif text-lg font-semibold text-obsidian">${c.cName}</p>
                     <p class="text-xs text-stone-500 truncate">${c.cEmail}</p>
                 </div>
             `).join('');
 
-            document.getElementById('adm-bookings-tbody').innerHTML = bookings.length
+            bookingsTbody.innerHTML = bookings.length
                 ? bookings.map(b => `
                     <tr>
                         <td class="py-3.5 px-4 font-mono text-xs font-bold">${b.bookingRef}</td>
@@ -3179,14 +3183,18 @@
         }
 
         function renderAdminRegionsAndEmailsTab() {
-            document.getElementById('adm-regions-list').innerHTML = store.regions.map(r => `
+            const regionsList = document.getElementById('adm-regions-list');
+            const emailsList = document.getElementById('adm-emails-list');
+            if (!regionsList || !emailsList) return;
+
+            regionsList.innerHTML = store.regions.map(r => `
                 <div class="p-3.5 rounded-2xl bg-alabaster border border-obsidian/10">
                     <p class="font-serif text-base font-semibold text-obsidian">${r.dSource} → ${r.dDestination}</p>
                     <span class="text-[11px] text-stone-500">${r.season || 'Year-Round'}</span>
                 </div>
             `).join('');
 
-            document.getElementById('adm-emails-list').innerHTML = store.emails.map(em => `
+            emailsList.innerHTML = store.emails.map(em => `
                 <div class="p-3.5 rounded-2xl bg-alabaster border border-obsidian/10 flex flex-col justify-between gap-2">
                     <div>
                         <div class="flex items-center justify-between text-[11px] font-mono">
